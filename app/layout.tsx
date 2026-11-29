@@ -26,7 +26,7 @@ const mono = IBM_Plex_Mono({
 // choice nothing is stamped and CSS follows prefers-color-scheme.
 const themeScript = `try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}`;
 
-const title = `${site.name} — ${site.title}`;
+const title = `${site.name} | ${site.title} | Tallinn, EU Remote`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),

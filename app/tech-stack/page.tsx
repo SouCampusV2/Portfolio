@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import { HomeLink } from "@/components/HomeLink";
 import { site } from "@/content/site";
 import { Reveal } from "@/components/Reveal";
 import { SkillLegend, TechChip } from "@/components/TechIcon";
@@ -35,13 +35,12 @@ export default function TechStackPage() {
   const groups = other.length ? [...site.tech, { category: "Other", items: other }] : site.tech;
   return (
     <main id="main" className="mx-auto max-w-6xl px-4 pb-20 pt-10 sm:px-6 sm:pt-14 lg:px-8">
-      <Link
-        href="/"
+      <HomeLink
         className="group inline-flex items-center gap-1.5 text-sm text-muted transition-colors hover:text-ink"
       >
         <ArrowLeft className="size-3.5 transition-transform group-hover:-translate-x-0.5" />
         Back to home
-      </Link>
+      </HomeLink>
 
       <h1 className="mt-8 text-[clamp(2.25rem,6vw,3.75rem)] font-semibold leading-none tracking-[-0.03em]">
         Tech stack

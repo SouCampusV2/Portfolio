@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
 import { site } from "@/content/site";
+import { HomeLink } from "@/components/HomeLink";
 import { Reveal } from "@/components/Reveal";
 import { PreviewVideo } from "@/components/PreviewVideo";
 import { TechChip } from "@/components/TechIcon";
@@ -59,13 +59,13 @@ export default function SouCampusCaseStudy() {
     <>
       <Intro />
       <main id="main" className="mx-auto max-w-6xl px-4 pb-10 pt-10 sm:px-6 sm:pt-14 lg:px-8">
-        <Link
-          href="/#projects"
+        <HomeLink
+          hash="#projects"
           className="group inline-flex items-center gap-1.5 text-sm text-muted transition-colors hover:text-ink"
         >
           <ArrowLeft className="size-3.5 transition-transform group-hover:-translate-x-0.5" />
           All projects
-        </Link>
+        </HomeLink>
 
         <header className="mt-8">
           <p className="font-mono text-xs font-medium uppercase tracking-[0.14em] text-accent">

@@ -11,8 +11,8 @@ import { useEffect, useState } from "react";
  */
 export function HeaderFrame({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
-  // Only the home page starts on a cover; this keeps the first paint right.
-  const [overCover, setOverCover] = useState(pathname === "/");
+  // Only the home pages start on a cover; this keeps the first paint right.
+  const [overCover, setOverCover] = useState(["/", "/product", "/engineering"].includes(pathname));
 
   useEffect(() => {
     const cover = document.querySelector("[data-cover-top]");

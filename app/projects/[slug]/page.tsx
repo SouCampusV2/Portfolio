@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { site, type CaseFigure, type CaseStudy } from "@/content/site";
 import { Reveal } from "@/components/Reveal";
 import { DIAGRAMS } from "@/components/diagrams";
+import { HomeLink } from "@/components/HomeLink";
 import { ArrowLeft, ArrowUpRight } from "@/components/ui";
 
 /**
@@ -71,10 +71,10 @@ export default async function CaseStudyPage({ params }: Props) {
 
   return (
     <main id="main" className="mx-auto max-w-6xl px-4 pb-20 pt-10 sm:px-6 sm:pt-14 lg:px-8">
-      <Link href="/#projects" className="group inline-flex items-center gap-1.5 text-sm text-muted transition-colors hover:text-ink">
+      <HomeLink hash="#projects" className="group inline-flex items-center gap-1.5 text-sm text-muted transition-colors hover:text-ink">
         <ArrowLeft className="size-3.5 transition-transform group-hover:-translate-x-0.5" />
         All projects
-      </Link>
+      </HomeLink>
 
       <header className="mt-8">
         <p className={`${mono} text-accent`}>Case study</p>

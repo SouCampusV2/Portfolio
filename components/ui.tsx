@@ -7,7 +7,12 @@ import {
   DownloadSimple,
 } from "@phosphor-icons/react/dist/ssr";
 import { site } from "@/content/site";
+import { navFor, variants } from "@/content/variants";
 import { HeaderFrame } from "@/components/HeaderFrame";
+import { HomeLink } from "@/components/HomeLink";
+import { MainNav } from "@/components/MainNav";
+
+const navs = Object.fromEntries(Object.values(variants).map((v) => [v.path, navFor(v)]));
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { VisitorPill } from "@/components/VisitorPill";
 
@@ -79,25 +84,16 @@ export function SiteHeader() {
   return (
     <HeaderFrame>
       <div className="mx-auto flex h-[60px] max-w-6xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
-        <Link
-          href="/"
+        <HomeLink
           aria-label={`${site.name}, home`}
-          title="Yevhenii Stavytskyi · SouCampus"
+          title={site.name}
           className="grid h-9 shrink-0 place-items-center rounded-full border border-line px-3 font-mono text-xs font-medium tracking-[0.06em] transition-colors hover:border-accent hover:text-accent"
         >
           YSS
-        </Link>
+        </HomeLink>
         <nav aria-label="Main" className="flex min-w-0 items-center gap-1 sm:gap-3">
           {/* On phones the links scroll sideways instead of wrapping. */}
-          <ul className="nav-scroll flex items-center gap-1 overflow-x-auto whitespace-nowrap text-sm text-muted">
-            {site.nav.map((item) => (
-              <li key={item.href}>
-                <Link className="block rounded-full px-3 py-1.5 transition-colors hover:bg-ink/10 hover:text-ink" href={item.href}>
-                  {item.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
+          <MainNav navs={navs} />
           <span aria-hidden="true" className="mx-1 h-4 w-px shrink-0 bg-line" />
           <ThemeToggle />
         </nav>

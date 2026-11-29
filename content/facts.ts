@@ -1,0 +1,66 @@
+/**
+ * Every number and date that appears in more than one place on the site.
+ * The home pages, case studies and project cards read them from here, so a
+ * number is changed once and never disagrees with itself.
+ *
+ * Ranges use a hyphen (4-5), not a dash.
+ */
+export const facts = {
+  proceedit: {
+    name: "Proceedit",
+    what: "fintech startup, AI market analytics",
+    place: "Barcelona, remote",
+    period: "Jan 2025 – Jun 2026",
+    years: "1.5 years",
+    // Official path inside the company, oldest first.
+    path: [
+      { role: "Full Stack Developer", period: "Jan – Aug 2025" },
+      { role: "Frontend Supervisor", period: "Aug 2025 – Mar 2026" },
+      { role: "Head of Application Unit", period: "Mar – Jun 2026" },
+    ],
+    team: "6-7",
+    screens: "100+",
+    screensOwn: "~50",
+    iterationsBefore: "4-5",
+    iterationsAfter: "1-2",
+    builds: "50+",
+    bugReports: "100+",
+    testers: "30",
+    reportingCut: "~30%",
+    rampBefore: "3 weeks",
+    rampAfter: "2 weeks",
+    interns: "~15",
+    pageSpeedBefore: "70",
+    pageSpeedAfter: "88",
+    pageWeightCut: "40%",
+  },
+  cmi: {
+    users: "~200",
+    release: "March 2026",
+    firstVersion: "6 months",
+  },
+  soucampus: {
+    since: "Jun 2026",
+    // TODO(Yevhenii): check the visitor number in Google Analytics.
+    visitors: "2,000+",
+    visitorsPeriod: "first 6 months",
+    orderClients: "3",
+    mapSales: "5",
+    tests: "~350",
+    pageSpeed: "100 / 99",
+    seo: "100",
+  },
+  botcampus: { tests: "175", orders: "3" },
+  scanner: { tests: "40" },
+  freelance: { since: "2018", clients: "85+" },
+  hiring: { before: "24", after: "2", cut: "91.6%" },
+  crossdesk: { days: "2", team: "three", place: "4th" },
+  soutools: {
+    tools: "~10",
+    builders: "10",
+    taskBefore: "30 min",
+    taskAfter: "2 min",
+    buildBefore: "3-4 hours",
+    buildAfter: "15-30 min",
+  },
+} as const;

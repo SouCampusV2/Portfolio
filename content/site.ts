@@ -66,6 +66,8 @@ export type Job = {
   period: string;
   /** One line under the title. */
   summary: string;
+  /** Small line under the summary, e.g. the official titles inside a company. */
+  path?: string;
   /** For a company with several positions: one row per position, newest first. */
   roles?: Role[];
   /** Label above `highlights` when `roles` are present. */
@@ -165,14 +167,14 @@ export const siteUrl = process.env.NEXT_PUBLIC_SITE_URL
 
 export const site = {
   name: "Yevhenii Stavytskyi",
-  title: "Junior Full-Stack Developer",
-  // The one positioning line: hero, <title> and meta description all use it.
+  // The main page's role and line. Every home page has its own in content/variants.ts.
+  title: "Product & Software Engineer",
   tagline:
-    "Junior full-stack developer in Tallinn. I build with TypeScript and PostgreSQL, I'm learning Java and Spring Boot, and I want to work on software that moves money.",
-  location: "Tallinn, Estonia",
+    "Product engineer with Product Owner experience at a fintech startup. Roadmaps, backlog and releases, design in Figma, front end and AI automation. Tallinn, EU Remote.",
+  location: "Tallinn, Estonia | EU Remote",
   avatar: "/portrait.webp",
-  // The general CV (public/). Replace the file to update it; keep the name.
-  cvHref: "/CV_Yevhenii_Stavytskyi.pdf",
+  // The main CV (public/). Every home page names its own CV in content/variants.ts.
+  cvHref: "/Yevhenii_Stavytskyi_Product_Engineer_CV.pdf",
 
   // Words in the bio that become links (first occurrence only).
   aboutLinks: {
@@ -182,7 +184,7 @@ export const site = {
 
   about: [
     "I got my first paid Minecraft build in 2018, and years of briefs, deadlines and revisions taught me to deliver what the client actually asked for.",
-    "Since 2025 I do the same with software: I led the front end of a mobile app that shipped to both stores at proceedit, and I build a marketplace with payments and database-level access control on my own.",
+    "Since 2025 I do the same with software: I led the front end of a mobile app that shipped to both stores at Proceedit, and I build a marketplace with payments and database-level access control on my own.",
     "Now I'm looking for a junior developer role at a bank or fintech in Tallinn.",
   ],
 
@@ -211,7 +213,7 @@ export const site = {
     {
       label: "Automation",
       value: "24 → 2 min",
-      context: "HR admin time per candidate, bachelor's thesis built for proceedit",
+      context: "HR admin time per candidate, bachelor's thesis built for Proceedit",
       href: "/projects/onboarding-automation",
     },
     {
@@ -239,7 +241,8 @@ export const site = {
         ["Period", "Jun 2026 – present"],
         ["Stack", "Next.js, TypeScript, Supabase (PostgreSQL, RLS), Stripe, Vercel"],
         ["Checked", "Security audit: RLS policies, Stripe webhook signatures, file uploads"],
-        ["Speed", "PageSpeed 100 desktop / 90 mobile"],
+        ["Tests", "About 350 automated tests in CI on every push"],
+        ["Speed", "PageSpeed 100 desktop / 99 mobile, SEO 100"],
         ["Payments", "Stripe checkout is built, not switched on yet"],
         ["Result", "3 custom-order clients, 5 maps sold directly"],
       ],
@@ -289,7 +292,7 @@ export const site = {
           href: "https://play.google.com/store/apps/details?id=com.mycompany.cticontinuoustradinginsightsapplication",
         },
       ],
-      // Promo screens made by proceedit's designer.
+      // Promo screens made by Proceedit's designer.
       media: {
         kind: "slides",
         images: [
@@ -329,7 +332,7 @@ export const site = {
       title: "Hiring and onboarding automation",
       // Thesis "Automated System for Onboarding in a Medium-Sized Company"
       // (University of Tartu, 2026).
-      line: "My bachelor's thesis, built for proceedit: n8n takes a candidate from the application email to the first working day.",
+      line: "My bachelor's thesis, built for Proceedit: n8n takes a candidate from the application email to the first working day.",
       rows: [
         ["Result", "HR admin time per candidate: 24 → 2 minutes (−91.6%)"],
         ["Stack", "n8n, OpenAI, Gmail / Google Workspace, Jira"],
@@ -345,7 +348,7 @@ export const site = {
     },
     {
       slug: "proceedit-website",
-      title: "proceedit website",
+      title: "Proceedit website",
       line: "The company website on Shopify. I am a co-author: part of the front end and the design.",
       rows: [
         ["Result", "Desktop PageSpeed 70 → 88, page weight −40%"],
@@ -359,7 +362,7 @@ export const site = {
         kind: "video",
         src: "/projects/proceedit-hd.mp4",
         poster: "/projects/proceedit-hd-poster.webp",
-        alt: "Screen recording: the proceedit website landing page",
+        alt: "Screen recording: the Proceedit website landing page",
       },
     },
     {
@@ -395,7 +398,8 @@ export const site = {
         ["Platform", "Java add-on for the Axiom editor (Fabric)"],
         ["Releases", "Built and released through GitHub Actions, with auto-update"],
         ["Stack", "Java 21, Fabric, Axiom API, GitHub Actions"],
-        ["Interest", "4 builders have asked about it"],
+        ["Result", "A 30-minute task takes 2 minutes; a full build 15-30 min instead of 3-4 hours"],
+        ["Users", "10 builders use it; not on sale yet"],
       ],
       tags: ["Java", "Fabric", "GitHub Actions", "Python", "PowerShell"],
       caseStudy: "/projects/soutools",
@@ -403,6 +407,25 @@ export const site = {
         kind: "list",
         label: "Axiom add-on",
         items: ["Floating Rock", "Carved Rock", "Palette Brush", "Ocean Floor", "Bushes"],
+      },
+    },
+    {
+      slug: "soucampus-scanner",
+      title: "soucampus-scanner",
+      line: "A separate service that checks every map uploaded to SouCampus before the listing goes live: archive safety, what is inside, antivirus.",
+      rows: [
+        ["My part", "Built it alone; security audit done"],
+        ["Stack", "Java 21, Spring Boot, ClamAV"],
+        ["Checked", "40 JUnit tests"],
+        ["Rule", "If the service is down, the file is rejected, not let through"],
+        ["Status", "Built and audited; deploy in Docker on the VPS is next"],
+      ],
+      tags: ["Java", "Spring Boot", "Docker"],
+      caseStudy: "/soucampus",
+      media: {
+        kind: "list",
+        label: "Upload check",
+        items: ["Upload", "Archive safety", "What is inside", "ClamAV", "Verdict"],
       },
     },
     // TODO: fourth flagship slot is reserved for the Java project (transfers API).
@@ -431,12 +454,12 @@ export const site = {
     },
   },
 
-  // Newest first. proceedit: only dated facts sit under a role; the rest goes
+  // Newest first. Proceedit: only dated facts sit under a role; the rest goes
   // under "Across the whole time".
   experience: [
     {
-      role: "Founder & sole engineer",
-      org: "SouCampus",
+      role: "Founder & Sole Engineer",
+      org: "SouCampus Builds",
       period: "Jun 2026 – Present",
       summary: "A marketplace and studio site for Minecraft builds, built alone from architecture to production.",
       highlights: [
@@ -445,14 +468,15 @@ export const site = {
         "Authentication and the database on Supabase (PostgreSQL), with row-level security deciding who reads each row.",
         "Stripe checkout is built; payments are not switched on yet.",
         "Ran a security audit before the relaunch: row-level security policies, Stripe webhook signatures and file uploads.",
-        "PageSpeed 100 on desktop and 90 on mobile in production.",
+        "About 350 automated tests run in CI on every push.",
+        "PageSpeed 100 on desktop and 99 on mobile in production, SEO 100.",
         "The site has already brought 3 custom-order clients; 5 maps sold directly.",
       ],
       tech: ["TypeScript", "Next.js", "React", "Node.js", "Tailwind CSS", "Motion", "Supabase (PostgreSQL)", "Stripe", "Google Analytics", "REST APIs", "GitHub", "Vercel"],
     },
     {
       role: "Full Stack Developer → Head of Application Unit",
-      org: "proceedit",
+      org: "Proceedit",
       period: "Jan 2025 – Jun 2026",
       summary: "Fintech company (AI market analytics), Barcelona, remote. Three positions between January 2025 and June 2026.",
       roles: [
@@ -489,6 +513,9 @@ export const site = {
       // TODO: move each line under the right position once the dates are known.
       highlightsLabel: "Across the whole time",
       highlights: [
+        "Ran Figma UX reviews of every design: iterations per design went from 4-5 to 1-2.",
+        "Approved 50+ builds through TestFlight and Google Play testing and handled about half of 100+ bug reports from 30 internal and external testers.",
+        "Created hiring test tasks and onboarding guides: new hires worked on their own after 2 weeks instead of 3. Trained about 15 interns.",
         "Co-author of the company website on Shopify (Liquid): desktop PageSpeed 70 → 88, page weight −40%.",
         "Built the hiring and onboarding automation for the company as my bachelor's thesis (n8n, OpenAI, Gmail / Google Workspace, Jira): HR admin time per candidate 24 → 2 minutes.",
       ],
@@ -504,10 +531,10 @@ export const site = {
       tech: ["YouScan", "Excel", "Word"],
     },
     {
-      role: "Freelance Minecraft Level Designer",
+      role: "Freelance Minecraft Level Designer & Tool Developer",
       org: "Self-employed",
       period: "2018 – Present",
-      summary: "Multiplayer maps and structures for clients worldwide; first paid build in 2018.",
+      summary: "Maps and structures for 85+ clients worldwide; first paid build in 2018.",
       // TODO: confirm/extend: pricing & scoping orders, deadlines, leading other builders, Discord community.
       highlights: [
         "English has been my working language with clients since 2018.",
@@ -524,12 +551,12 @@ export const site = {
     {
       level: "In production",
       note: "Runs in products people use",
-      items: ["TypeScript", "Next.js", "React", "PostgreSQL", "Supabase", "Stripe", "Tailwind CSS", "Vercel", "Flutter", "FlutterFlow", "Shopify"],
+      items: ["TypeScript", "Next.js", "React", "PostgreSQL", "Supabase", "Stripe", "Tailwind CSS", "Vercel", "Flutter", "FlutterFlow", "Shopify", "Docker", "GitHub Actions"],
     },
     {
       level: "Used in projects",
       note: "Built something real with it",
-      items: ["Node.js", "n8n", "OpenAI API", "REST APIs", "GraphQL", "Liquid", "Figma", "Git"],
+      items: ["Node.js", "SQLite", "n8n", "OpenAI API", "Claude API", "REST APIs", "GraphQL", "Liquid", "Figma", "Git"],
     },
     {
       level: "Learning now",
@@ -590,8 +617,8 @@ export const site = {
     // Used a lot / right now
     TypeScript: { level: "core", note: "Every day: SouCampus, Crossdesk and this site" },
     JavaScript: { level: "core", note: "Every web project, plus custom logic in n8n" },
-    HTML: { level: "core", note: "Every web project; refactored legacy markup at proceedit" },
-    CSS: { level: "core", note: "Every web project; refactored legacy styles at proceedit" },
+    HTML: { level: "core", note: "Every web project; refactored legacy markup at Proceedit" },
+    CSS: { level: "core", note: "Every web project; refactored legacy styles at Proceedit" },
     React: { level: "core", note: "SouCampus, Crossdesk and this site" },
     "Next.js": { level: "core", note: "SouCampus, Crossdesk and this site (App Router)" },
     "Node.js": { level: "core", note: "Server side of SouCampus and Crossdesk" },
@@ -601,28 +628,28 @@ export const site = {
     "Supabase (PostgreSQL)": { level: "core", note: "Auth, database and row-level security in SouCampus" },
     PostgreSQL: { level: "core", note: "Through Supabase in SouCampus and Crossdesk" },
     Stripe: { level: "core", note: "Checkout in SouCampus (built, not switched on yet)" },
-    Flutter: { level: "core", note: "Front end of the CMI app at proceedit, from Jun 2025" },
-    FlutterFlow: { level: "core", note: "Front end of the CMI app at proceedit, from Jun 2025" },
-    n8n: { level: "core", note: "Internal automations at proceedit and my bachelor's thesis" },
-    Figma: { level: "core", note: "From design concepts to the CMI app and the proceedit site" },
-    Shopify: { level: "core", note: "proceedit corporate website" },
+    Flutter: { level: "core", note: "Front end of the CMI app at Proceedit, from Jun 2025" },
+    FlutterFlow: { level: "core", note: "Front end of the CMI app at Proceedit, from Jun 2025" },
+    n8n: { level: "core", note: "Internal automations at Proceedit and my bachelor's thesis" },
+    Figma: { level: "core", note: "From design concepts to the CMI app and the Proceedit site" },
+    Shopify: { level: "core", note: "Proceedit corporate website" },
     Git: { level: "core", note: "Every project" },
     GitHub: { level: "core", note: "Every project; team workflow on Crossdesk" },
     npm: { level: "core", note: "Every JavaScript project" },
     Vercel: { level: "core", note: "Deploys SouCampus, Crossdesk and this site" },
-    Jira: { level: "core", note: "Delivery tracking at proceedit" },
+    Jira: { level: "core", note: "Delivery tracking at Proceedit" },
     "Google Analytics": { level: "core", note: "Set up and used on SouCampus" },
     "REST APIs": { level: "core", note: "SouCampus back end; integrations in n8n" },
     "Google Play": { level: "core", note: "Published the CMI app" },
     "App Store": { level: "core", note: "Published the CMI app" },
     "OpenAI API": { level: "core", note: "AI agent that parses job applications in my n8n thesis" },
-    "SEO Optimization": { level: "core", note: "Restructured content and code on the proceedit site" },
+    "SEO Optimization": { level: "core", note: "Restructured content and code on the Proceedit site" },
     "Google Sheets": { level: "core", note: "The data layer of my n8n onboarding system" },
     Gmail: { level: "core", note: "Triggers and emails in my n8n onboarding system" },
     "Google Calendar": { level: "core", note: "Automatic interview booking in my n8n onboarding system" },
     "Google Drive": { level: "core", note: "Contracts and access sharing in my n8n onboarding system" },
-    "Team leadership": { level: "core", note: "Head of Application Unit at proceedit: up to 10 people at a time" },
-    "Stakeholder coordination": { level: "core", note: "Daily work with designers, developers, business, marketing and the CEO at proceedit" },
+    "Team leadership": { level: "core", note: "Head of Application Unit at Proceedit: up to 10 people at a time" },
+    "Stakeholder coordination": { level: "core", note: "Daily work with designers, developers, business, marketing and the CEO at Proceedit" },
     "Client support": { level: "core", note: "Years of Minecraft client work, from request to delivery" },
     "Ticket handling": { level: "core", note: "Client requests and revisions through tickets" },
     "Client communication (English)": { level: "core", note: "Daily with clients from many countries" },
@@ -638,25 +665,25 @@ export const site = {
     "C++": { level: "familiar", note: "Learned earlier; not used in recent projects" },
     "Vue.js": { level: "familiar", note: "Tried it; React is my main framework" },
     MySQL: { level: "familiar", note: "Learned earlier; PostgreSQL is my main database" },
-    SQLite: { level: "familiar", note: "Learned earlier; small projects" },
+    SQLite: { level: "familiar", note: "The database of BotCampus, my Discord bot" },
     Kubernetes: { level: "familiar", note: "Learning now" },
-    Docker: { level: "familiar", note: "Learned the basics; not in production yet" },
-    "GitHub Actions": { level: "familiar", note: "Basic CI workflows" },
+    Docker: { level: "core", note: "BotCampus runs in Docker on my VPS" },
+    "GitHub Actions": { level: "core", note: "CI on every push: ~350 tests on SouCampus, 175 on BotCampus" },
     "Make.com": { level: "familiar", note: "Evaluated against n8n and Zapier in my thesis" },
-    Liquid: { level: "familiar", note: "Shopify theme work on the proceedit site" },
-    PageFly: { level: "familiar", note: "Page builder on the proceedit site" },
-    Lottie: { level: "familiar", note: "Explored for animations on the proceedit site" },
-    Rive: { level: "familiar", note: "Explored for animations on the proceedit site" },
-    Spline: { level: "familiar", note: "Built a 3D model for the proceedit site" },
+    Liquid: { level: "familiar", note: "Shopify theme work on the Proceedit site" },
+    PageFly: { level: "familiar", note: "Page builder on the Proceedit site" },
+    Lottie: { level: "familiar", note: "Explored for animations on the Proceedit site" },
+    Rive: { level: "familiar", note: "Explored for animations on the Proceedit site" },
+    Spline: { level: "familiar", note: "Built a 3D model for the Proceedit site" },
     YouScan: { level: "familiar", note: "Media analysis at Sayara International, 2023" },
     Java: { level: "familiar", note: "Learning since October 2026; SouTools is written in Java" },
-    "Spring Boot": { level: "familiar", note: "Learning since October 2026" },
+    "Spring Boot": { level: "familiar", note: "Learning since October 2026; the SouCampus file scanner is built on it" },
     Fabric: { level: "familiar", note: "The Minecraft mod loader SouTools runs on" },
     PowerShell: { level: "familiar", note: "The Windows auto-update task of SouTools" },
     "Claude API": { level: "familiar", note: "Built into Crossdesk: the agents that check the fit" },
     Zod: { level: "familiar", note: "Validation in the Crossdesk code base" },
     Tavily: { level: "familiar", note: "Fallback website reader in Crossdesk (set up by a teammate)" },
-    "Shopify Metaobjects": { level: "familiar", note: "Structured content on the proceedit site" },
+    "Shopify Metaobjects": { level: "familiar", note: "Structured content on the Proceedit site" },
     Canva: { level: "familiar", note: "Quick graphics and presentations" },
     Excel: { level: "familiar", note: "Data analysis at Sayara International, 2023" },
     PowerPoint: { level: "familiar", note: "Presentations and reports" },
@@ -685,7 +712,7 @@ export const site = {
     "onboarding-automation": {
       title: "Hiring and onboarding automation",
       tagline:
-        "My bachelor's thesis (University of Tartu, 2026), built for proceedit: an n8n system that takes a candidate from the application email to the first working day.",
+        "My bachelor's thesis (University of Tartu, 2026), built for Proceedit: an n8n system that takes a candidate from the application email to the first working day.",
       facts: [
         { label: "Role", value: "Author: research, design, build" },
         { label: "Platform", value: "n8n, custom JavaScript" },
@@ -883,7 +910,7 @@ export const site = {
         { label: "My part", value: "Built it alone; test it in my builds" },
         { label: "Stack", value: "Java 21, Fabric, Axiom API" },
         { label: "Releases", value: "GitHub Actions, auto-update" },
-        { label: "Interest", value: "4 builders asked about it" },
+        { label: "Users", value: "10 builders" },
       ],
       sections: [
         {
@@ -937,7 +964,7 @@ export const site = {
             "One jar that works on every Minecraft and Axiom version.",
           ],
           body: [
-            "4 builders have already asked about the tools. I plan to sell SouTools once it is in good shape, and I am working out how to sell and promote it, and whether it is worth it.",
+            "10 builders already use the tools. A task that took 30 minutes now takes 2, and a full build 15-30 minutes instead of 3-4 hours. I plan to launch SouTools as a paid product once it is in good shape, and I am working out how to sell and promote it. It is not on sale yet.",
           ],
         },
       ],
@@ -946,7 +973,7 @@ export const site = {
     cmi: {
       title: "CMI mobile app",
       tagline:
-        "Continuous Market Insights: proceedit's AI market analysis on a phone. I designed and built the front end and worked out the new database with the backend developer.",
+        "Continuous Market Insights: Proceedit's AI market analysis on a phone. I designed and built the front end and worked out the new database with the backend developer.",
       facts: [
         { label: "My part", value: "Design, front end, database design" },
         { label: "Stack", value: "Flutter, FlutterFlow" },
@@ -957,7 +984,7 @@ export const site = {
         {
           heading: "The problem",
           body: [
-            "proceedit already had an AI analysis of markets: stocks, Bitcoin and more. People could only read it in a browser or wait for the email.",
+            "Proceedit already had an AI analysis of markets: stocks, Bitcoin and more. People could only read it in a browser or wait for the email.",
             "The app brings it to the phone: insights, push notifications the moment something happens, the balance and the account in one place. Buying and selling inside the app was the next step, but it needs licences, so it was not shipped.",
           ],
           diagrams: [{ id: "cmi-delivery", caption: "From browser and email to a phone app with push notifications" }],
@@ -1116,7 +1143,7 @@ export const site = {
     facts: [
       { label: "Role", value: "Founder & sole developer" },
       { label: "Timeline", value: "Jun 2026 – Present" },
-      { label: "PageSpeed", value: "100 desktop / 90 mobile" },
+      { label: "PageSpeed", value: "100 desktop / 99 mobile" },
       { label: "Status", value: "Live; payments built, not switched on yet" },
     ],
     sections: [
@@ -1124,7 +1151,7 @@ export const site = {
         heading: "The product",
         body: [
           "SouCampus is a Minecraft build business in one product. The studio side takes custom orders for maps, spawns and whole worlds, with a portfolio and client stories. The marketplace lists ready-made maps and builds. Checkout with instant download is built, but payments are not switched on yet.",
-          "So far the site has brought 3 custom-order clients, and 5 maps were sold directly.",
+          "In the first 6 months the site got 2,000+ visitors with organic traffic only, through SEO and AI-search optimization, without paid ads. So far it has brought 3 custom-order clients, and 5 maps were sold directly.",
         ],
       },
       {
@@ -1151,7 +1178,7 @@ export const site = {
       {
         heading: "Performance",
         body: [
-          "Speed is part of the product: SouCampus scores 100 on Google PageSpeed on desktop and 90 on mobile.",
+          "Speed is part of the product: SouCampus scores 100 on Google PageSpeed on desktop and 99 on mobile, and 100 for SEO.",
           "The reports below are a separate check: Lighthouse 12.8 run from my own machine on 14 November 2026. It gave 99 on desktop and 93 on mobile. Scores move a few points between runs and tools.",
         ],
       },
@@ -1206,14 +1233,14 @@ export const site = {
   },
 
   languages: [
-    { name: "English", level: "B2" },
+    { name: "English", level: "C1" },
     { name: "Estonian", level: "B2" },
     { name: "Ukrainian", level: "Native" },
     { name: "Russian", level: "Native" },
   ] satisfies Language[],
 
   contact: {
-    text: "Hiring a junior developer? Email is the fastest way to reach me.",
+    text: "Email is the fastest way to reach me.",
     email: "stavytskyiyevhenii@gmail.com",
     linkedin: "https://www.linkedin.com/in/eugenestavytskyi/",
     github: "https://github.com/SouCampusV2",
