@@ -176,59 +176,7 @@ export const site = {
   // The main CV (public/). Every home page names its own CV in content/variants.ts.
   cvHref: "/Yevhenii_Stavytskyi_Product_Engineer_CV.pdf",
 
-  // Words in the bio that become links (first occurrence only).
-  aboutLinks: {
-    SouCampus: "https://soucampus.online/marketplace",
-    Crossdesk: "https://crossdeskmatch.vercel.app/",
-  } as Record<string, string>,
-
-  about: [
-    "I got my first paid Minecraft build in 2018, and years of briefs, deadlines and revisions taught me to deliver what the client actually asked for.",
-    "Since 2025 I do the same with software: I led the front end of a mobile app that shipped to both stores at Proceedit, and I build a marketplace with payments and database-level access control on my own.",
-    "Now I'm looking for a junior developer role at a bank or fintech in Tallinn.",
-  ],
-
-  // Header links, in page order.
-  nav: [
-    { label: "Projects", href: "/#projects" },
-    { label: "Experience", href: "/#experience" },
-    { label: "Stack", href: "/#stack" },
-    { label: "Builds", href: "/#builds" },
-    { label: "About", href: "/#about" },
-    { label: "Outside", href: "/#outside" },
-    { label: "GitHub", href: "/#activity" },
-    { label: "Contact", href: "/#contact" },
-  ] satisfies Link[],
-
-  // The stamp in the hero, like the title block of a drawing.
-  heroSpec: [
-    ["Role", "Junior full-stack developer"],
-    ["Site", "Tallinn, Estonia · 59.44°N 24.75°E"],
-    ["In production", "TypeScript · PostgreSQL"],
-    ["Learning", "Java · Spring Boot"],
-  ] as [string, string][],
-
-  // Three numbers, each linked to the place that proves it.
-  metrics: [
-    {
-      label: "Automation",
-      value: "24 → 2 min",
-      context: "HR admin time per candidate, bachelor's thesis built for Proceedit",
-      href: "/projects/onboarding-automation",
-    },
-    {
-      label: "Speed",
-      value: "100 / 90",
-      context: "PageSpeed on SouCampus, desktop / mobile",
-      href: "/soucampus",
-    },
-    {
-      label: "Mobile app",
-      value: "~200 users",
-      context: "Registered in the CMI app, on the App Store and Google Play since March 2026",
-      href: "/#cmi",
-    },
-  ] satisfies Metric[],
+  // Hero, numbers, header links and the About text are per home page: content/variants.ts.
 
   projects: [
     {
@@ -973,9 +921,9 @@ export const site = {
     cmi: {
       title: "CMI mobile app",
       tagline:
-        "Continuous Market Insights: Proceedit's AI market analysis on a phone. I designed and built the front end and worked out the new database with the backend developer.",
+        "Continuous Market Insights: Proceedit's AI market analysis on a phone. I owned it on the product side, led the front-end delivery and worked out the new database with the backend developer.",
       facts: [
-        { label: "My part", value: "Design, front end, database design" },
+        { label: "My part", value: "Product side, design, front end" },
         { label: "Stack", value: "Flutter, FlutterFlow" },
         { label: "Shipped", value: "App Store and Google Play, March 2026" },
         { label: "Result", value: "~200 registered accounts" },
@@ -1000,6 +948,19 @@ export const site = {
             "Planned the product with a colleague",
             "Worked out with the backend developer how the backend and the database should work",
             "From March 2026, as Head of the Application Unit, ran the team of up to 10 people",
+          ],
+        },
+        {
+          heading: "The product side",
+          body: [
+            "Besides the screens, I decided with management what the team worked on next and made sure each release reached the stores in good shape.",
+          ],
+          bullets: [
+            "Turned requests from stakeholders and management into one prioritized backlog for a team of 6-7 developers and designers",
+            "Reviewed every design in Figma before development: iterations per design went from 4-5 to 1-2",
+            "Approved 50+ builds through TestFlight and Google Play testing and handled about half of 100+ bug reports from 30 internal and external testers",
+            "Introduced weekly progress reports: the manager's reporting time on related projects went down by about 30%",
+            "Designed and built about 50 of the 100+ screens myself, in light and dark themes",
           ],
         },
         {
