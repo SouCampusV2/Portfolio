@@ -213,7 +213,7 @@ export const site = {
         kind: "video",
         src: "/projects/soucampus-hd.mp4",
         poster: "/projects/soucampus-hd-poster.webp",
-        alt: "Screen recording: SouCampus landing page, then the portfolio, then the marketplace",
+        alt: "Screen recording in dark mode: the SouCampus home page and its recent projects, then the portfolio carousel",
       },
     },
     {
