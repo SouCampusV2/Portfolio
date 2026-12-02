@@ -1140,7 +1140,7 @@ export const site = {
         heading: "Performance",
         body: [
           "Speed is part of the product: SouCampus scores 100 on Google PageSpeed on desktop and 99 on mobile, and 100 for SEO.",
-          "The reports below are a separate check: Lighthouse 12.8 run from my own machine on 14 November 2026. It gave 99 on desktop and 93 on mobile. Scores move a few points between runs and tools.",
+          "The reports below are from PageSpeed Insights, run on 16 November 2026. Accessibility 96, best practices 100 and SEO 100 on both. Scores move a few points between runs.",
         ],
       },
       {
@@ -1163,13 +1163,13 @@ export const site = {
     lighthouse: [
       {
         src: "/projects/soucampus-lh-desktop.webp",
-        alt: "Lighthouse report for soucampus.online, desktop: performance 99, accessibility 96, best practices 100, SEO 100",
-        caption: "Desktop · Performance 99 · Accessibility 96 · Best practices 100 · SEO 100",
+        alt: "PageSpeed Insights report for soucampus.online, desktop: performance 100, accessibility 96, best practices 100, SEO 100",
+        caption: "Desktop · Performance 100 · Accessibility 96 · Best practices 100 · SEO 100",
       },
       {
         src: "/projects/soucampus-lh-mobile.webp",
-        alt: "Lighthouse report for soucampus.online, mobile: performance 93, accessibility 96, best practices 100, SEO 100",
-        caption: "Mobile · Performance 93 · Accessibility 96 · Best practices 100 · SEO 100",
+        alt: "PageSpeed Insights report for soucampus.online, mobile: performance 99, accessibility 96, best practices 100, SEO 100",
+        caption: "Mobile · Performance 99 · Accessibility 96 · Best practices 100 · SEO 100",
       },
     ],
     gallery: [
