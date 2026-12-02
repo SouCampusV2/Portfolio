@@ -398,7 +398,7 @@ export const site = {
     media: {
       src: "/projects/minecraft-hd.mp4",
       poster: "/projects/minecraft-hd-poster.webp",
-      alt: "Screen recording: the soucampus.online portfolio, from the favourites carousel down through the builds",
+      alt: "Screen recording: the soucampus.online portfolio in dark mode, from the favourites carousel down through the builds",
     },
   },
 
