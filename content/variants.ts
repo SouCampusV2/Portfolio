@@ -2,10 +2,11 @@
  * The portfolio has three home pages with the same facts and a different
  * emphasis: what comes first, which projects lead, which details are open.
  *
- *   /    product & software engineering (the main page)
- *   /e   the main page under a short path
+ *   /e   product & software engineering
  *   /p   product ownership first
  *   /f   engineering first
+ *
+ * "/" keeps the earlier home page (content/legacy-home.ts).
  *
  * Numbers come from content/facts.ts and longer texts from content/site.ts,
  * so the pages never disagree on a fact. Job titles follow the same rule as
@@ -203,7 +204,7 @@ const websiteMain: ProjectView = {
 
 const main: Variant = {
   id: "main",
-  path: "/",
+  path: "/e",
   role: "Product & Software Engineer",
   description:
     "Product engineer with Product Owner experience at a fintech startup. Roadmaps, backlog and releases, design in Figma, front end and AI automation. Tallinn, EU Remote.",
@@ -274,7 +275,7 @@ const main: Variant = {
     "Now I'm looking for a role where I own a product and help build it, in Tallinn or remote in the EU.",
   ],
   contactText: "Looking for someone who can own a product and build it? Email is the fastest way to reach me.",
-  index: true,
+  index: false,
 };
 
 const product: Variant = {
@@ -454,10 +455,7 @@ const engineering: Variant = {
   index: false,
 };
 
-/** The main page under its own short path, for links given one by one. */
-const mainCode: Variant = { ...main, path: "/e", index: false };
-
-export const variants: Record<VariantId | "mainCode", Variant> = { main, mainCode, product, engineering };
+export const variants: Record<VariantId, Variant> = { main, product, engineering };
 
 export const sectionLabels: Record<SectionId, string> = {
   numbers: "Numbers",

@@ -7,12 +7,16 @@ import {
   DownloadSimple,
 } from "@phosphor-icons/react/dist/ssr";
 import { site } from "@/content/site";
+import { legacySite } from "@/content/legacy-home";
 import { navFor, variants } from "@/content/variants";
 import { HeaderFrame } from "@/components/HeaderFrame";
 import { HomeLink } from "@/components/HomeLink";
 import { MainNav } from "@/components/MainNav";
 
-const navs = Object.fromEntries(Object.values(variants).map((v) => [v.path, navFor(v)]));
+const navs = {
+  "/": [...legacySite.nav],
+  ...Object.fromEntries(Object.values(variants).map((v) => [v.path, navFor(v)])),
+};
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { VisitorPill } from "@/components/VisitorPill";
 
