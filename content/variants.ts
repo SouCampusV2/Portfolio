@@ -172,7 +172,7 @@ const crossdeskMain: ProjectView = {
 
 const soutoolsMain: ProjectView = {
   slug: "soutools",
-  line: "I saw a gap in my own building tools and made a product for it: an add-on for the Axiom editor with about ten tools.",
+  line: "I saw a gap in my own building tools and made a product for it: an add-on for the Axiom editor with ten tools.",
   rows: [
     ["Result", `A ${f.soutools.taskBefore} task takes ${f.soutools.taskAfter}; a full build ${f.soutools.buildAfter} instead of ${f.soutools.buildBefore}`],
     ["Users", `${f.soutools.builders} builders use it`],
@@ -433,7 +433,7 @@ const engineering: Variant = {
       summary: `Maps and builds for ${f.freelance.clients} clients worldwide; first paid build in ${f.freelance.since}.`,
       highlights: [
         "Built for servers including Luckycraft, GuardiumMC, RamboMC, BreadBuilds and AstroSMP, and for studios behind MrBeast projects and Minecraft Marketplace partners.",
-        `Built SouTools, an add-on with about ten building tools in Java: a ${f.soutools.taskBefore} task takes ${f.soutools.taskAfter}; ${f.soutools.builders} builders use it.`,
+        `Built SouTools, an add-on with ${f.soutools.tools} building tools in Java: a ${f.soutools.taskBefore} task takes ${f.soutools.taskAfter}; ${f.soutools.builders} builders use it.`,
         "English has been my working language with clients since 2018.",
       ],
     },

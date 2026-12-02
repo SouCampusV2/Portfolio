@@ -226,7 +226,7 @@ export const site = {
         ["Role", "Design and front end; database design with the backend developer"],
         ["Period", "From June 2025"],
         ["Stack", "Flutter, FlutterFlow"],
-        ["Team", "About 8–10 people over time"],
+        ["Team", "6-7 developers and designers"],
         ["Pace", "First working version in 6 months"],
         ["Shipped", "App Store and Google Play, March 2026"],
         ["Result", "~200 registered users"],
@@ -342,7 +342,7 @@ export const site = {
       // TODO: screenshots or a video of the tools in the editor.
       line: "Terrain tools I built for my own building work: an add-on for the Axiom editor in Minecraft.",
       rows: [
-        ["What", "About ten tools for shaping landscape"],
+        ["What", "Ten tools for shaping landscape"],
         ["Platform", "Java add-on for the Axiom editor (Fabric)"],
         ["Releases", "Built and released through GitHub Actions, with auto-update"],
         ["Stack", "Java 21, Fabric, Axiom API, GitHub Actions"],
@@ -853,7 +853,7 @@ export const site = {
     soutools: {
       title: "SouTools",
       tagline:
-        "An add-on for the Axiom editor in Minecraft with about ten terrain tools. I built them for my own landscape work.",
+        "An add-on for the Axiom editor in Minecraft with ten terrain tools. I built them for my own landscape work.",
       facts: [
         { label: "My part", value: "Built it alone; test it in my builds" },
         { label: "Stack", value: "Java 21, Fabric, Axiom API" },
@@ -940,14 +940,14 @@ export const site = {
         {
           heading: "My role",
           body: [
-            "About 8–10 people worked on CMI over time. I was in the core of it from June 2025:",
+            "A team of 6-7 developers and designers worked on CMI. I was in the core of it from June 2025:",
           ],
           bullets: [
             "Designed the screens together with one other designer",
             "Built the front end with two other developers",
             "Planned the product with a colleague",
             "Worked out with the backend developer how the backend and the database should work",
-            "From March 2026, as Head of the Application Unit, ran the team of up to 10 people",
+            "From March 2026, as Head of the Application Unit, led the team",
           ],
         },
         {

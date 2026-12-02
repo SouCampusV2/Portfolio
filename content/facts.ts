@@ -41,7 +41,6 @@ export const facts = {
   },
   soucampus: {
     since: "Jun 2026",
-    // TODO(Yevhenii): check the visitor number in Google Analytics.
     visitors: "2,000+",
     visitorsPeriod: "first 6 months",
     orderClients: "3",
@@ -56,7 +55,7 @@ export const facts = {
   hiring: { before: "24", after: "2", cut: "91.6%" },
   crossdesk: { days: "2", team: "three", place: "4th" },
   soutools: {
-    tools: "~10",
+    tools: "10",
     builders: "10",
     taskBefore: "30 min",
     taskAfter: "2 min",
