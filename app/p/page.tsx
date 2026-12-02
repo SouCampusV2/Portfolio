@@ -6,6 +6,6 @@ export const revalidate = 86400;
 
 export const metadata = portfolioMetadata(variants.product);
 
-export default function ProductHome() {
+export default function HomeP() {
   return <Portfolio variant={variants.product} />;
 }

@@ -2,9 +2,10 @@
  * The portfolio has three home pages with the same facts and a different
  * emphasis: what comes first, which projects lead, which details are open.
  *
- *   /             product & software engineering (the main page)
- *   /product      product ownership first
- *   /engineering  engineering first
+ *   /    product & software engineering (the main page)
+ *   /e   the main page under a short path
+ *   /p   product ownership first
+ *   /f   engineering first
  *
  * Numbers come from content/facts.ts and longer texts from content/site.ts,
  * so the pages never disagree on a fact. Job titles follow the same rule as
@@ -13,6 +14,7 @@
  */
 import { facts as f } from "./facts";
 import { site, type Job, type Metric } from "./site";
+import type { HomePath } from "./homes";
 
 export type VariantId = "main" | "product" | "engineering";
 
@@ -39,7 +41,7 @@ export type ProjectView = {
 
 export type Variant = {
   id: VariantId;
-  path: "/" | "/product" | "/engineering";
+  path: HomePath;
   /** The role in the page title, social cards and the hero stamp. */
   role: string;
   description: string;
@@ -277,7 +279,7 @@ const main: Variant = {
 
 const product: Variant = {
   id: "product",
-  path: "/product",
+  path: "/p",
   role: "Product Owner",
   description:
     "Product Owner with experience at a fintech startup: backlog, stakeholders, UX reviews and releases, with hands-on design and front-end skills. Tallinn, EU Remote.",
@@ -370,7 +372,7 @@ const product: Variant = {
 
 const engineering: Variant = {
   id: "engineering",
-  path: "/engineering",
+  path: "/f",
   role: "Full-Stack Developer",
   description:
     "Full-stack developer: TypeScript, React, Next.js, Supabase and PostgreSQL in production, Flutter on mobile, learning Java and Spring Boot. Tallinn, EU Remote.",
@@ -452,7 +454,10 @@ const engineering: Variant = {
   index: false,
 };
 
-export const variants: Record<VariantId, Variant> = { main, product, engineering };
+/** The main page under its own short path, for links given one by one. */
+const mainCode: Variant = { ...main, path: "/e", index: false };
+
+export const variants: Record<VariantId | "mainCode", Variant> = { main, mainCode, product, engineering };
 
 export const sectionLabels: Record<SectionId, string> = {
   numbers: "Numbers",

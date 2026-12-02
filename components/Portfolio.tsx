@@ -45,7 +45,7 @@ export function portfolioMetadata(variant: Variant): Metadata {
 }
 
 /**
- * A home page. The three home pages (/, /product, /engineering) share this
+ * A home page. All home pages (see content/homes.ts) share this
  * component; the variant decides the texts, the order of the sections and
  * which projects lead. See content/variants.ts.
  */
