@@ -342,7 +342,7 @@ export const site = {
       // TODO: screenshots or a video of the tools in the editor.
       line: "Terrain tools I built for my own building work: an add-on for the Axiom editor in Minecraft.",
       rows: [
-        ["What", "Ten tools for shaping landscape"],
+        ["What", "12 tools for shaping landscape"],
         ["Platform", "Java add-on for the Axiom editor (Fabric)"],
         ["Releases", "Built and released through GitHub Actions, with auto-update"],
         ["Stack", "Java 21, Fabric, Axiom API, GitHub Actions"],
@@ -853,7 +853,7 @@ export const site = {
     soutools: {
       title: "SouTools",
       tagline:
-        "An add-on for the Axiom editor in Minecraft with ten terrain tools. I built them for my own landscape work.",
+        "An add-on for the Axiom editor in Minecraft with 12 terrain tools. I built them for my own landscape work.",
       facts: [
         { label: "My part", value: "Built it alone; test it in my builds" },
         { label: "Stack", value: "Java 21, Fabric, Axiom API" },

@@ -55,7 +55,7 @@ export const facts = {
   hiring: { before: "24", after: "2", cut: "91.6%" },
   crossdesk: { days: "2", team: "three", place: "4th" },
   soutools: {
-    tools: "10",
+    tools: "12",
     builders: "10",
     taskBefore: "30 min",
     taskAfter: "2 min",

@@ -173,7 +173,7 @@ const crossdeskMain: ProjectView = {
 
 const soutoolsMain: ProjectView = {
   slug: "soutools",
-  line: "I saw a gap in my own building tools and made a product for it: an add-on for the Axiom editor with ten tools.",
+  line: "I saw a gap in my own building tools and made a product for it: an add-on for the Axiom editor with 12 tools.",
   rows: [
     ["Result", `A ${f.soutools.taskBefore} task takes ${f.soutools.taskAfter}; a full build ${f.soutools.buildAfter} instead of ${f.soutools.buildBefore}`],
     ["Users", `${f.soutools.builders} builders use it`],
