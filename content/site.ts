@@ -174,7 +174,7 @@ export const site = {
   location: "Tallinn, Estonia | EU Remote",
   avatar: "/portrait.webp",
   // The main CV (public/). Every home page names its own CV in content/variants.ts.
-  cvHref: "/Yevhenii_Stavytskyi_Product_Engineer_CV.pdf",
+  cvHref: "/Yevhenii_Stavytskyi_Product_Software_Engineer_CV.pdf",
 
   // Hero, numbers, header links and the About text are per home page: content/variants.ts.
 

@@ -236,7 +236,7 @@ const main: Variant = {
       ["Build", "Figma, React, Next.js, AI"],
     ],
   },
-  cvHref: "/Yevhenii_Stavytskyi_Product_Engineer_CV.pdf",
+  cvHref: "/Yevhenii_Stavytskyi_Product_Software_Engineer_CV.pdf",
   metrics: [
     { label: "Mobile app", value: p.screens, context: `Screens in an AI analytics app on the App Store and Google Play, ${f.cmi.users} users`, href: "/projects/cmi" },
     { label: "UX reviews", value: `${p.iterationsBefore} → ${p.iterationsAfter}`, context: "Design iterations per screen after Figma reviews", href: "/projects/cmi" },
@@ -418,8 +418,7 @@ const engineering: Variant = {
       ["Learning", "Java, Spring Boot"],
     ],
   },
-  // TODO(Yevhenii): replace with Yevhenii_Stavytskyi_Software_Engineer_CV.pdf once it exists.
-  cvHref: "/CV_Yevhenii_Stavytskyi.pdf",
+  cvHref: "/Yevhenii_Stavytskyi_Full_Stack_Developer_CV.pdf",
   metrics: [
     { label: "Tests", value: s.tests, context: "Automated tests in CI on every push to SouCampus", href: "/soucampus" },
     { label: "Speed", value: s.pageSpeed, context: "PageSpeed on SouCampus, desktop / mobile; SEO 100", href: "/soucampus" },

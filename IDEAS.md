@@ -23,3 +23,4 @@ Things to add later. Not built yet.
 ## Decided against
 
 - AI chat widget ("Chat with …"): not wanted.
+- **2026-12-04: открытые задачи — docs/TASKS-2026-12.md** (роли, порядок разделов, навыки, медиа, 4-я версия позже, удалить старое 2027-01-04).
