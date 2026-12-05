@@ -130,7 +130,7 @@ const soucampusBullets = {
   growth: `Reached ${s.visitors} visitors in the ${s.visitorsPeriod} with organic traffic only (SEO and AI-search optimization), turning them into ${s.orderClients} custom-order clients and ${s.mapSales} direct map sales without any paid ads.`,
   automation: "Removed manual work and opened the marketplace to other sellers: orders run through a Discord bot, and every uploaded map is checked automatically before it goes live.",
   quality: `Designed the brand and the whole interface; about ${s.tests.replace("~", "")} automated tests run on every push, PageSpeed ${s.pageSpeed.replace(" / ", " on desktop and ")} on mobile.`,
-  stripe: "Stripe checkout is built; payments are not switched on yet.",
+  stripe: "Customers pay through Stripe; payouts to other sellers are being set up.",
 };
 
 /* ---------- Project cards ---------- */
@@ -160,7 +160,7 @@ const soucampusMain: ProjectView = {
     ["Growth", `${s.visitors} visitors in 6 months, organic only, no ads`],
     ["Result", `${s.orderClients} custom-order clients, ${s.mapSales} direct map sales`],
     ["Quality", `${s.tests} automated tests on every push, PageSpeed ${s.pageSpeed}`],
-    ["Payments", "Stripe checkout is built, not switched on yet"],
+    ["Payments", "Live Stripe payments"],
   ],
 };
 
@@ -346,7 +346,7 @@ const product: Variant = {
         ["Business", "Two revenue lines: custom orders and marketplace sales"],
         ["Growth", `${s.visitors} visitors in 6 months, organic only, no ads`],
         ["Result", `${s.orderClients} custom-order clients, ${s.mapSales} direct map sales`],
-        ["Payments", "Stripe checkout is built, not switched on yet"],
+        ["Payments", "Live Stripe payments"],
       ],
     },
     hiringMain,
@@ -370,7 +370,6 @@ const product: Variant = {
       ],
     },
     freelanceProduct,
-    sayara,
   ],
   how: [
     { title: "A backlog from real requests", text: "At Proceedit I turned requests from stakeholders and management into one prioritized backlog, so the team always knew what came next and why." },
@@ -450,7 +449,7 @@ const engineering: Variant = {
         "Put access rules in the database: row-level security in Supabase (PostgreSQL) decides who reads and changes each row, and a security audit before the relaunch checked the policies, Stripe webhook signatures and file uploads.",
         `Kept quality at production level: about ${s.tests.replace("~", "")} automated tests run in CI on every push, and the site scores PageSpeed ${s.pageSpeed.replace(" / ", " on desktop and ")} on mobile, SEO ${s.seo}.`,
         `Removed manual work around orders: built BotCampus, a Discord bot that takes an order from the first ticket to the client's review (${f.botcampus.tests} automated tests, Docker on a VPS), and a Java and Spring Boot service that scans uploaded maps (${f.scanner.tests} JUnit tests).`,
-        `Reached ${s.visitors} visitors in the ${s.visitorsPeriod} with organic traffic only, turning them into ${s.orderClients} custom-order clients and ${s.mapSales} direct map sales. Stripe checkout is built; payments are not switched on yet.`,
+        `Reached ${s.visitors} visitors in the ${s.visitorsPeriod} with organic traffic only, turning them into ${s.orderClients} custom-order clients and ${s.mapSales} direct map sales. Customers pay through Stripe.`,
       ],
     },
     // The detailed entry with every position at Proceedit lives in site.ts.

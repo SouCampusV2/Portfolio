@@ -41,7 +41,7 @@ export const facts = {
   },
   soucampus: {
     since: "Jun 2026",
-    visitors: "2,000+",
+    visitors: "3,000+",
     visitorsPeriod: "first 6 months",
     orderClients: "3",
     mapSales: "5",

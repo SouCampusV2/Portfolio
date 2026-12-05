@@ -191,7 +191,7 @@ export const site = {
         ["Checked", "Security audit: RLS policies, Stripe webhook signatures, file uploads"],
         ["Tests", "About 350 automated tests in CI on every push"],
         ["Speed", "PageSpeed 100 desktop / 99 mobile, SEO 100"],
-        ["Payments", "Stripe checkout is built, not switched on yet"],
+        ["Payments", "Live Stripe payments"],
         ["Result", "3 custom-order clients, 5 maps sold directly"],
       ],
       tags: [
@@ -414,7 +414,7 @@ export const site = {
         "Built the marketplace: categories, filters, ratings, collections, similar-map suggestions and a cart.",
         "Built the studio side: portfolio, client stories, custom orders, a wiki, changelog and support pages.",
         "Authentication and the database on Supabase (PostgreSQL), with row-level security deciding who reads each row.",
-        "Stripe checkout is built; payments are not switched on yet.",
+        "Customers pay through Stripe; payouts to other sellers are being set up.",
         "Ran a security audit before the relaunch: row-level security policies, Stripe webhook signatures and file uploads.",
         "About 350 automated tests run in CI on every push.",
         "PageSpeed 100 on desktop and 99 on mobile in production, SEO 100.",
@@ -575,7 +575,7 @@ export const site = {
     Supabase: { level: "core", note: "Auth, database and row-level security in SouCampus and Crossdesk" },
     "Supabase (PostgreSQL)": { level: "core", note: "Auth, database and row-level security in SouCampus" },
     PostgreSQL: { level: "core", note: "Through Supabase in SouCampus and Crossdesk" },
-    Stripe: { level: "core", note: "Checkout in SouCampus (built, not switched on yet)" },
+    Stripe: { level: "core", note: "Live payments and webhooks on SouCampus" },
     Flutter: { level: "core", note: "Front end of the CMI app at Proceedit, from Jun 2025" },
     FlutterFlow: { level: "core", note: "Front end of the CMI app at Proceedit, from Jun 2025" },
     n8n: { level: "core", note: "Internal automations at Proceedit and my bachelor's thesis" },
@@ -926,7 +926,7 @@ export const site = {
         { label: "My part", value: "Product side, design, front end" },
         { label: "Stack", value: "Flutter, FlutterFlow" },
         { label: "Shipped", value: "App Store and Google Play, March 2026" },
-        { label: "Result", value: "~200 registered accounts" },
+        { label: "Result", value: "~200 registered users" },
       ],
       sections: [
         {
@@ -1007,7 +1007,7 @@ export const site = {
         {
           heading: "Result",
           body: [
-            "The first working version in 6 months (June – December 2025), on the App Store and Google Play since March 2026, about 200 registered accounts.",
+            "The first working version in 6 months (June – December 2025), on the App Store and Google Play since March 2026, about 200 registered users.",
           ],
           figures: [
             {
@@ -1105,14 +1105,14 @@ export const site = {
       { label: "Role", value: "Founder & sole developer" },
       { label: "Timeline", value: "Jun 2026 – Present" },
       { label: "PageSpeed", value: "100 desktop / 99 mobile" },
-      { label: "Status", value: "Live; payments built, not switched on yet" },
+      { label: "Status", value: "Live, with Stripe payments" },
     ],
     sections: [
       {
         heading: "The product",
         body: [
-          "SouCampus is a Minecraft build business in one product. The studio side takes custom orders for maps, spawns and whole worlds, with a portfolio and client stories. The marketplace lists ready-made maps and builds. Checkout with instant download is built, but payments are not switched on yet.",
-          "In the first 6 months the site got 2,000+ visitors with organic traffic only, through SEO and AI-search optimization, without paid ads. So far it has brought 3 custom-order clients, and 5 maps were sold directly.",
+          "SouCampus is a Minecraft build business in one product. The studio side takes custom orders for maps, spawns and whole worlds, with a portfolio and client stories. The marketplace lists ready-made maps and builds. Customers pay through Stripe and download the map right away.",
+          "In the first 6 months the site got 3,000+ visitors with organic traffic only, through SEO and AI-search optimization, without paid ads. So far it has brought 3 custom-order clients, and 5 maps were sold directly.",
         ],
       },
       {
@@ -1128,7 +1128,7 @@ export const site = {
           "The whole product alone: architecture, front end, database, payments and production deployment",
           "Authentication and accounts",
           "Database-level access control with Supabase row-level security, so the database itself decides who can read or change each row",
-          "Checkout with Stripe (built, not switched on yet)",
+          "Checkout with Stripe: live payments and instant download",
           "A security audit before the relaunch: row-level security policies, Stripe webhook signatures and file uploads",
           "Marketplace browsing: categories (spawns and hubs, adventure and RPG, minigames and PvP, buildings, interiors, landscape, assets), filters, collections and free maps",
           "Listing pages with ratings, purchase and view counts, comments with moderation and a cart",
@@ -1194,7 +1194,7 @@ export const site = {
   },
 
   languages: [
-    { name: "English", level: "C1" },
+    { name: "English", level: "B2" },
     { name: "Estonian", level: "B2" },
     { name: "Ukrainian", level: "Native" },
     { name: "Russian", level: "Native" },
