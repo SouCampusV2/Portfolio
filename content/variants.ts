@@ -9,12 +9,12 @@
  * "/" keeps the earlier home page (content/legacy-home.ts).
  *
  * Numbers come from content/facts.ts and longer texts from content/site.ts,
- * so the pages never disagree on a fact. Job titles follow the same rule as
- * a CV: the headline names the function, and the official titles at
- * Proceedit are listed under it on every page.
+ * so the pages never disagree on a fact. Job titles follow the CV of each
+ * track (Facts tab in the Job Tracker sheet, decision of 04.12.2026); the
+ * official titles at Proceedit are not shown on the site.
  */
 import { facts as f } from "./facts";
-import { site, type Job, type Metric } from "./site";
+import type { Job, Metric } from "./site";
 import type { HomePath } from "./homes";
 
 export type VariantId = "main" | "product" | "engineering";
@@ -72,14 +72,11 @@ const location = "Tallinn, Estonia | EU Remote";
 
 /* ---------- Shared pieces ---------- */
 
-const proceeditPath = p.path.map((r) => r.role).join(" → ");
-
 const proceeditProduct: Job = {
   role: "Associate Product Owner",
   org: "Proceedit (fintech startup)",
   period: p.period,
   summary: `AI market analytics, ${p.place}.`,
-  path: `Official titles: ${proceeditPath}`,
   highlights: [
     `Owned the CMI mobile app (AI market analytics) on the product side, turning stakeholder and management requests into a prioritized backlog, and led front-end delivery with a team of ${p.team} developers and designers from first Figma screens to the App Store and Google Play in ${f.cmi.release}.`,
     `Ran quality from design to release: Figma UX reviews cut iterations per design from ${p.iterationsBefore} to ${p.iterationsAfter}, and I approved ${p.builds} builds through TestFlight and Google Play testing and handled about half of ${p.bugReports} bug reports from ${p.testers} internal and external testers.`,
@@ -90,11 +87,10 @@ const proceeditProduct: Job = {
 
 // The same work at Proceedit, told for a product engineering role.
 const proceeditEngineer: Job = {
-  role: "Product Engineer",
+  role: "Product & Front-End Lead",
   org: "Proceedit (fintech startup)",
   period: p.period,
   summary: `AI market analytics, ${p.place}.`,
-  path: `Official titles: ${proceeditPath}`,
   highlights: [
     `Owned the CMI mobile app (AI market analytics) on the product side and led front-end delivery with a team of ${p.team} developers and designers, from first Figma screens to the App Store and Google Play in ${f.cmi.release}.`,
     `Designed and built about ${p.screensOwn.replace("~", "")} of the app's ${p.screens} screens in light and dark themes, turning Figma designs into production screens for iOS and Android.`,
@@ -105,8 +101,55 @@ const proceeditEngineer: Job = {
   ],
 };
 
+// For the full-stack page: the same years, step by step. The last step is
+// named as in the full-stack CV, not with the official title.
+const proceeditDeveloper: Job = {
+  role: "Product & Front-End Lead",
+  org: "Proceedit (fintech startup)",
+  period: p.period,
+  summary: `AI market analytics, ${p.place}. From developer to leading the app team.`,
+  roles: [
+    {
+      role: "Product & Front-End Lead",
+      period: "Mar 2026 – Jun 2026",
+      highlights: [
+        "Led the app team of up to 10 people at a time, developers and three designers; about 20 people went through it over time.",
+        `Took the CMI app live on the App Store and Google Play in ${f.cmi.release}; it has ${f.cmi.users} registered users.`,
+        "Worked every day with designers, developers, business, marketing and the CEO to agree what the team builds next.",
+      ],
+    },
+    {
+      role: "Frontend Supervisor",
+      period: "Aug 2025 – Mar 2026",
+      highlights: [
+        `Led the front end of the CMI mobile app in Flutter and FlutterFlow with one other designer and two other developers, and reached the first working version in December 2025, ${f.cmi.firstVersion} after the start.`,
+        "Planned the new data model with the backend developer: real users, credit accounts and subscriptions instead of duplicated data; the backend code was mostly theirs.",
+        "Wrote usage docs and FlutterFlow tutorials so new interns could start on their own.",
+      ],
+    },
+    {
+      role: "Full Stack Developer",
+      period: "Jan 2025 – Aug 2025",
+      highlights: [
+        "Worked on the design and front end of the company website, then on a second app that stopped when plans changed.",
+        "From June 2025 turned Figma designs into Flutter and FlutterFlow screens for iOS and Android when CMI development started.",
+        "Taught interns to work with FlutterFlow.",
+      ],
+    },
+  ],
+  highlightsLabel: "Across the whole time",
+  highlights: [
+    `Designed and built about ${p.screensOwn.replace("~", "")} of the CMI app's ${p.screens} screens, in light and dark themes.`,
+    `Ran Figma UX reviews of every design: iterations per design went from ${p.iterationsBefore} to ${p.iterationsAfter}.`,
+    `Approved ${p.builds} builds through TestFlight and Google Play testing and handled about half of ${p.bugReports} bug reports from ${p.testers} internal and external testers.`,
+    `Co-authored the company website on Shopify (Liquid) and made it faster: desktop PageSpeed ${p.pageSpeedBefore} → ${p.pageSpeedAfter}, pages ${p.pageWeightCut} lighter.`,
+    `Created hiring test tasks and onboarding guides that cut new hires' ramp-up from ${p.rampBefore} to ${p.rampAfter.replace(" weeks", "")}, and trained about ${p.interns.replace("~", "")} interns.`,
+    `Built the hiring and onboarding automation for the company as my bachelor's thesis (n8n, OpenAI, Gmail / Google Workspace, Jira): HR admin time per candidate ${f.hiring.before} → ${f.hiring.after} minutes.`,
+  ],
+};
+
 const freelanceProduct: Job = {
-  role: "Freelance Project Lead",
+  role: "Freelance Project Lead & Level Designer",
   org: "Self-employed",
   period: `${f.freelance.since} – Present`,
   summary: "Game maps and builds for clients worldwide. Every project is a small product.",
@@ -245,13 +288,13 @@ const main: Variant = {
     { label: "Automation", value: `${f.hiring.before} → ${f.hiring.after} min`, context: `HR admin time per candidate, −${f.hiring.cut}`, href: "/projects/onboarding-automation" },
     { label: "Quality", value: s.tests, context: `Automated tests on every push to my marketplace; PageSpeed ${s.pageSpeed}`, href: "/soucampus" },
   ],
-  sections: ["numbers", "experience", "projects", "how", "skills", "about", "builds", "activity", "outside", "recommendations"],
+  sections: ["numbers", "experience", "projects", "skills", "how", "about", "builds", "activity", "outside", "recommendations"],
   titles: { how: "How I work", skills: "Skills" },
   projects: [
     {
       ...cmiProduct,
       line: "Continuous Market Insights: AI market analytics on a phone, made at Proceedit. I owned it on the product side, led the front end and built about half of its screens.",
-      rows: cmiProduct.rows!.map(([k, v]): [string, string] => (k === "Role" ? [k, "Product engineer: product side and front-end lead"] : [k, v])),
+      rows: cmiProduct.rows!.map(([k, v]): [string, string] => (k === "Role" ? [k, "Product & Front-End Lead"] : [k, v])),
     },
     soucampusMain,
     hiringMain,
@@ -334,7 +377,7 @@ const product: Variant = {
     { label: "Clients", value: f.freelance.clients, context: `Freelance client projects since ${f.freelance.since}`, href: "#experience" },
     { label: "Automation", value: `${f.hiring.before} → ${f.hiring.after} min`, context: `HR admin time per candidate, −${f.hiring.cut}`, href: "/projects/onboarding-automation" },
   ],
-  sections: ["numbers", "experience", "projects", "how", "skills", "about", "outside", "recommendations"],
+  sections: ["numbers", "experience", "projects", "skills", "how", "about", "outside", "recommendations"],
   titles: { how: "How I work", skills: "Skills" },
   projects: [
     cmiProduct,
@@ -426,7 +469,7 @@ const engineering: Variant = {
     { label: "Hackathon", value: `${f.crossdesk.days} days`, context: "From idea to a working MVP in a team of three", href: "/projects/crossdesk" },
     { label: "Automation", value: `${f.hiring.before} → ${f.hiring.after} min`, context: "HR admin time per candidate with my n8n workflow", href: "/projects/onboarding-automation" },
   ],
-  sections: ["numbers", "projects", "stack", "how", "experience", "activity", "builds", "about", "outside", "recommendations"],
+  sections: ["numbers", "experience", "projects", "stack", "how", "activity", "builds", "about", "outside", "recommendations"],
   titles: { how: "How I build" },
   projects: [
     { slug: "soucampus", flagship: true },
@@ -452,8 +495,7 @@ const engineering: Variant = {
         `Reached ${s.visitors} visitors in the ${s.visitorsPeriod} with organic traffic only, turning them into ${s.orderClients} custom-order clients and ${s.mapSales} direct map sales. Customers pay through Stripe.`,
       ],
     },
-    // The detailed entry with every position at Proceedit lives in site.ts.
-    site.experience.find((job) => job.org === "Proceedit")!,
+    proceeditDeveloper,
     {
       role: "Freelance Level Designer & Tool Developer",
       org: "Self-employed",

@@ -596,7 +596,7 @@ export const site = {
     Gmail: { level: "core", note: "Triggers and emails in my n8n onboarding system" },
     "Google Calendar": { level: "core", note: "Automatic interview booking in my n8n onboarding system" },
     "Google Drive": { level: "core", note: "Contracts and access sharing in my n8n onboarding system" },
-    "Team leadership": { level: "core", note: "Head of Application Unit at Proceedit: up to 10 people at a time" },
+    "Team leadership": { level: "core", note: "Led the app team at Proceedit: up to 10 people at a time" },
     "Stakeholder coordination": { level: "core", note: "Daily work with designers, developers, business, marketing and the CEO at Proceedit" },
     "Client support": { level: "core", note: "Years of Minecraft client work, from request to delivery" },
     "Ticket handling": { level: "core", note: "Client requests and revisions through tickets" },
@@ -947,7 +947,7 @@ export const site = {
             "Built the front end with two other developers",
             "Planned the product with a colleague",
             "Worked out with the backend developer how the backend and the database should work",
-            "From March 2026, as Head of the Application Unit, led the team",
+            "From March 2026 led the app team of up to 10 people",
           ],
         },
         {
