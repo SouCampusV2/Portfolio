@@ -39,6 +39,25 @@ LinkedIn уже переписан под эту же историю 14.11.2026.
 
 ## 3. Факты — единственный источник
 
+> **Главное правило (с 2026-12-04).** Единственный источник фактов, цифр и
+> названий должностей — Google Sheets «Job Tracker», вкладка **Facts**:
+> https://docs.google.com/spreadsheets/d/1urd4B_mwuTKq5dzf66zqwDO84z8Lx3w0Rxg56Vs6-1Q
+> Таблица ниже — история и контекст; если она или сайт расходятся с Facts,
+> права Facts.
+>
+> - Новый факт: сначала строка в Facts (с датой в колонке Updated), потом
+>   сайт (`content/facts.ts`, `content/site.ts`, `content/variants.ts`), потом
+>   CV и LinkedIn (это делает Claude из проекта «Applications»).
+> - Статусы: **Verified** — можно писать; **Estimate** — только после
+>   проверки; **Do not claim** — никогда; **Planned** — только в What's next.
+> - Колонка **Use for** говорит, где факт можно показывать: «Portfolio,
+>   interview» — на сайт можно, в CV нет; «Interview only» — нигде на сайте;
+>   PO / PM / PE / FS — только на странице этого трека (/p, /e, /f).
+> - Перед каждой правкой сайта перечитать Facts. Новые цифры, которых нет в
+>   Facts, не добавлять без «да» владельца.
+> - Официальные должности в Proceedit на сайте не показывать: на каждой
+>   версии роль называется как в CV этого трека (см. `docs/TASKS-2026-12.md`).
+
 | Тема | Формулировка |
 |---|---|
 | Кто | Yevhenii Stavytskyi, Tallinn, Estonia. BSc Information Technology Systems Development, University of Tartu (Narva College), **Sep 2022 – May 2026** |

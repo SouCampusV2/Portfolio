@@ -11,6 +11,15 @@
 
 ## Источники
 
+**Главное правило (с 2026-12-04):** факты, цифры и названия должностей берутся
+из Google Sheets «Job Tracker», вкладка **Facts**
+(https://docs.google.com/spreadsheets/d/1urd4B_mwuTKq5dzf66zqwDO84z8Lx3w0Rxg56Vs6-1Q).
+Если паспорт проекта или сайт расходятся с Facts, права Facts; паспорт после
+этого поправить. Статусы: Verified — писать; Estimate — только после проверки;
+Do not claim — никогда; Planned — только в What's next. Колонка «Use for»
+говорит, где факт можно показывать («Interview only» — нигде на сайте). Если
+доступа к таблице нет — попросить владельца выгрузить вкладку Facts в CSV.
+
 | Проект | Паспорт | Локально | На GitHub (если локальной копии нет) |
 |---|---|---|---|
 | SouCampus builds (сайт) | `PORTFOLIO.md` | `Claude/FirstTry` | `SouCampusV2/soucampusWeb`, ветка `dev` |
