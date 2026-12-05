@@ -15,11 +15,11 @@ Things to add later. Not built yet.
 
 ## Beyond the site
 
-- **SouCampus file scanner (Java 21, Spring Boot, ClamAV)**: built and security-audited (repo `soucampus-scanner`), not yet deployed in Docker on the VPS. Once it is live, move it from "What's next" on the SouCampus case study into the shipped highlights.
 - **GitHub profile README** in neofetch style (ASCII portrait + key/value info), like the TikTok example.
 
 ## Done
 
+- SouCampus file scanner (Java 21, Spring Boot, ClamAV): live in Docker on the VPS since 24.11.2026; moved from "What's next" to "What I built" on 05.12.2026.
 - Visitor pill with crystal-knight avatars in the footer (needs Upstash Redis on Vercel to show).
 
 ## Decided against

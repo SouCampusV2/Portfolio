@@ -82,6 +82,7 @@ const proceeditProduct: Job = {
     `Ran quality from design to release: Figma UX reviews cut iterations per design from ${p.iterationsBefore} to ${p.iterationsAfter}, and I approved ${p.builds} builds through TestFlight and Google Play testing and handled about half of ${p.bugReports} bug reports from ${p.testers} internal and external testers.`,
     `Introduced weekly progress reports that cut the manager's reporting time on related projects by about ${p.reportingCut.replace("~", "")}, and created hiring test tasks and onboarding guides that cut new hires' ramp-up from ${p.rampBefore} to ${p.rampAfter.replace(" weeks", "")}.`,
     `Shaped the company's web platform: co-proposed a shared design system so existing features carried over without rebuilding, defined how product and affiliate pages should work, and made the site faster (desktop PageSpeed ${p.pageSpeedBefore} to ${p.pageSpeedAfter}, ${p.pageWeightCut} lighter pages).`,
+    "Planned the next big step for the web platform: moving from FlutterFlow to React, so each platform gets the right tool. I agreed it with the company owner, and the team started building it before I left.",
   ],
 };
 
@@ -97,6 +98,7 @@ const proceeditEngineer: Job = {
     "Planned the new data model with the backend developer: real users, credit accounts and subscriptions instead of duplicated data.",
     `Ran quality from design to release: Figma UX reviews cut iterations per design from ${p.iterationsBefore} to ${p.iterationsAfter}, and I approved ${p.builds} builds through TestFlight and Google Play testing and handled about half of ${p.bugReports} bug reports from ${p.testers} internal and external testers.`,
     `Shaped the company's web platform: co-proposed a shared design system so existing features carried over without rebuilding, defined how product and affiliate pages should work, and made the site faster (desktop PageSpeed ${p.pageSpeedBefore} to ${p.pageSpeedAfter}, ${p.pageWeightCut} lighter pages).`,
+    "Planned the next big step for the web platform: moving from FlutterFlow to React, so each platform gets the right tool. I agreed it with the company owner, and the team started building it before I left.",
     `Wrote onboarding guides, FlutterFlow tutorials and hiring test tasks that cut new hires' ramp-up from ${p.rampBefore} to ${p.rampAfter.replace(" weeks", "")}, and trained about ${p.interns.replace("~", "")} interns.`,
   ],
 };
@@ -131,7 +133,7 @@ const proceeditDeveloper: Job = {
       role: "Full Stack Developer",
       period: "Jan 2025 – Aug 2025",
       highlights: [
-        "Worked on the design and front end of the company website, then on a second app that stopped when plans changed.",
+        "Worked on the design and front end of the company website, then on a second app that stopped when plans changed, and started a fuller company site and marketplace with the team.",
         "From June 2025 turned Figma designs into Flutter and FlutterFlow screens for iOS and Android when CMI development started.",
         "Taught interns to work with FlutterFlow.",
       ],
@@ -143,6 +145,7 @@ const proceeditDeveloper: Job = {
     `Ran Figma UX reviews of every design: iterations per design went from ${p.iterationsBefore} to ${p.iterationsAfter}.`,
     `Approved ${p.builds} builds through TestFlight and Google Play testing and handled about half of ${p.bugReports} bug reports from ${p.testers} internal and external testers.`,
     `Co-authored the company website on Shopify (Liquid) and made it faster: desktop PageSpeed ${p.pageSpeedBefore} → ${p.pageSpeedAfter}, pages ${p.pageWeightCut} lighter.`,
+    "Planned the next big step for the web platform: moving from FlutterFlow to React, so each platform gets the right tool. I agreed it with the company owner, and the team started building it before I left.",
     `Created hiring test tasks and onboarding guides that cut new hires' ramp-up from ${p.rampBefore} to ${p.rampAfter.replace(" weeks", "")}, and trained about ${p.interns.replace("~", "")} interns.`,
     `Built the hiring and onboarding automation for the company as my bachelor's thesis (n8n, OpenAI, Gmail / Google Workspace, Jira): HR admin time per candidate ${f.hiring.before} → ${f.hiring.after} minutes.`,
   ],
@@ -223,7 +226,7 @@ const crossdeskMain: ProjectView = {
   slug: "crossdesk",
   flagship: true,
   rows: [
-    ["My part", "Product ideas, design, front end, sign-in, onboarding, dashboard, company directory"],
+    ["My part", "Many product ideas, design, front end, Google sign-in, onboarding, dashboard; profile and company-directory back end with RLS; company-data scraper"],
     ["Event", "Vibe Sprint 2026 (Startup Garage), Sep 2026"],
     ["Team", "Three people"],
     ["Result", `Working MVP in ${f.crossdesk.days} days, ${f.crossdesk.place} in our category`],
@@ -237,7 +240,7 @@ const soutoolsMain: ProjectView = {
   rows: [
     ["Result", `A ${f.soutools.taskBefore} task takes ${f.soutools.taskAfter}; a full build ${f.soutools.buildAfter} instead of ${f.soutools.buildBefore}`],
     ["Users", `${f.soutools.builders} builders use it`],
-    ["Next", "Launch and a paid version are planned; not on sale yet"],
+    ["Next", "A public launch on Modrinth or a similar platform"],
   ],
 };
 
@@ -317,7 +320,8 @@ const main: Variant = {
       highlights: [
         freelanceProduct.highlights[0],
         freelanceProduct.highlights[1],
-        `Saw a gap in my own building tools and built SouTools, an add-on for the Axiom editor with ${f.soutools.tools} tools: a ${f.soutools.taskBefore} task now takes ${f.soutools.taskAfter}, and ${f.soutools.builders} builders already use it.`,
+        freelanceProduct.highlights[2],
+        `Saw a gap in my own building tools, then designed, tested and shipped SouTools, an add-on for the Axiom editor with ${f.soutools.tools} tools: a ${f.soutools.taskBefore} task now takes ${f.soutools.taskAfter}, and ${f.soutools.builders} builders already use it.`,
       ],
     },
     sayara,
@@ -502,8 +506,8 @@ const engineering: Variant = {
       period: `${f.freelance.since} – Present`,
       summary: `Maps and builds for ${f.freelance.clients} clients worldwide; first paid build in ${f.freelance.since}.`,
       highlights: [
-        `Built maps and structures for ${f.freelance.clients} clients worldwide, including servers such as Luckycraft, GuardiumMC, RamboMC, BreadBuilds and AstroSMP, and studios behind MrBeast projects and Minecraft Marketplace partners.`,
-        `Built SouTools in Java, an add-on for the Axiom editor with ${f.soutools.tools} building tools that updates itself after every release: a ${f.soutools.taskBefore} task now takes ${f.soutools.taskAfter}, and ${f.soutools.builders} builders use it.`,
+        `Designed, tested and shipped SouTools, an add-on for the Axiom editor with ${f.soutools.tools} building tools. Every push builds a release through GitHub Actions and the add-on updates itself: a ${f.soutools.taskBefore} task now takes ${f.soutools.taskAfter}, and ${f.soutools.builders} builders use it.`,
+        `Built maps and structures for ${f.freelance.clients} clients worldwide: server owners such as Luckycraft, GuardiumMC, RamboMC, BreadBuilds and AstroSMP, creator teams that publish on the official Minecraft Marketplace (Microsoft) and studios behind MrBeast projects.`,
         "Agreed requirements, scope, budget and timeline with each client in English, then took every project from concept to delivery and revisions.",
       ],
     },

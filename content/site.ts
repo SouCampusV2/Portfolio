@@ -205,6 +205,8 @@ export const site = {
         "Stripe",
         "Google Analytics",
         "Vercel",
+        "Java",
+        "Docker",
       ],
       link: { label: "soucampus.online", href: "https://soucampus.online" },
       caseStudy: "/soucampus",
@@ -257,7 +259,7 @@ export const site = {
       flagship: true,
       line: "B2B matching where each side's figures stay private. A working MVP in 2 days at a hackathon, in a team of three.",
       rows: [
-        ["My part", "Design and front end, sign-in, the company directory with its RLS, many product ideas"],
+        ["My part", "Many product ideas, design, front end, Google sign-in, onboarding, dashboard; profile and company-directory back end with RLS; company-data scraper"],
         ["Event", "Vibe Sprint 2026 (Startup Garage), 18–19 Sep 2026"],
         ["Team", "Three people"],
         ["Stack", "Next.js, TypeScript, Supabase, Claude API"],
@@ -347,7 +349,7 @@ export const site = {
         ["Releases", "Built and released through GitHub Actions, with auto-update"],
         ["Stack", "Java 21, Fabric, Axiom API, GitHub Actions"],
         ["Result", "A 30-minute task takes 2 minutes; a full build 15-30 min instead of 3-4 hours"],
-        ["Users", "10 builders use it; not on sale yet"],
+        ["Users", "10 builders use it"],
       ],
       tags: ["Java", "Fabric", "GitHub Actions", "Python", "PowerShell"],
       caseStudy: "/projects/soutools",
@@ -366,7 +368,7 @@ export const site = {
         ["Stack", "Java 21, Spring Boot, ClamAV"],
         ["Checked", "40 JUnit tests"],
         ["Rule", "If the service is down, the file is rejected, not let through"],
-        ["Status", "Built and audited; deploy in Docker on the VPS is next"],
+        ["Status", "Live: runs in Docker on my VPS since November 2026"],
       ],
       tags: ["Java", "Spring Boot", "Docker"],
       caseStudy: "/soucampus",
@@ -871,7 +873,7 @@ export const site = {
         {
           heading: "My role",
           body: [
-            "I built every tool alone: the shapes, the settings and their limits, the presets, and how they behave in Axiom. I test them in real builds.",
+            "I designed, tested and shipped every tool alone: the shapes, the settings and their limits, the presets, and how they behave in Axiom. I test them in real builds.",
           ],
         },
         {
@@ -883,6 +885,7 @@ export const site = {
             { title: "Ocean Floor", text: "Decorates existing water like the game does: seagrass, kelp, corals, sea pickles." },
             { title: "Water Surface and Bushes", text: "Lily pads and petals on water; layered leaf bushes with tall plants, only on the chosen ground." },
             { title: "Palette Brush", text: "Repaints a build dark to light with a block palette and keeps every stair, slab and rotation." },
+            { title: "Road Decay and Edge Grass", text: "Breaks up a road with patches of dirt and broken cobblestone; turns the rim of each terrain step into moss and the rest into grass." },
           ],
         },
         {
@@ -912,7 +915,7 @@ export const site = {
             "One jar that works on every Minecraft and Axiom version.",
           ],
           body: [
-            "10 builders already use the tools. A task that took 30 minutes now takes 2, and a full build 15-30 minutes instead of 3-4 hours. I plan to launch SouTools as a paid product once it is in good shape, and I am working out how to sell and promote it. It is not on sale yet.",
+            "10 builders already use the tools. A task that took 30 minutes now takes 2, and a full build 15-30 minutes instead of 3-4 hours. Once the tools are in good shape, I want to launch SouTools publicly.",
           ],
         },
       ],
@@ -1026,7 +1029,7 @@ export const site = {
       tagline:
         "Private B2B matching: companies describe their services in public and their problems in private, AI agents check the fit, and people meet only when the terms fit. Built in a team of three in two days.",
       facts: [
-        { label: "My part", value: "Design, front end, sign-in, directory" },
+        { label: "My part", value: "Ideas, design, front end, back end with RLS" },
         { label: "Event", value: "Vibe Sprint 2026, 18–19 Sep" },
         { label: "Team", value: "Three people" },
         { label: "Result", value: "MVP in 2 days, 4th in category" },
@@ -1048,8 +1051,8 @@ export const site = {
           bullets: [
             "Design: the look, the design system, the logo, and design labs we tried and later removed",
             "Front end: sign-in and sign-up with Google, password reset, onboarding, the dashboard, the problem screens, the landing page, terms and privacy pages",
-            "Back end: page protection and the sign-in flow, the company profile actions",
-            "The company directory: its database table with its access rule (RLS) and the website reader behind it",
+            "Back end: page protection and the Google sign-in flow, the company profile actions",
+            "The company directory: its database table with its access rule (RLS) and the scraper that reads company data from their websites",
           ],
         },
         {
@@ -1134,6 +1137,10 @@ export const site = {
           "Listing pages with ratings, purchase and view counts, comments with moderation and a cart",
           "Similar maps picked by category, type and theme, not at random",
           "A wiki that answers the questions buyers used to ask in Discord, plus a changelog and support pages",
+          "A file scanner: a separate Java 21 and Spring Boot service with ClamAV that checks every uploaded map before the listing goes live (archive safety, what is inside, antivirus). If it is down, the file is rejected, not let through. It went through a security audit and runs in Docker on my VPS, so outside creators can now upload their maps",
+          "A new design of the whole site in December 2026, with a link to the SouCampus Discord server",
+          "Free maps for members of the Discord server: people link their Discord account, and the site checks that they are on the server",
+          "A creator dashboard: maps grouped by status, search and an analytics tab",
         ],
       },
       {
@@ -1147,12 +1154,12 @@ export const site = {
         heading: "What's next",
         planned: true,
         body: [
-          "The file scanner was the first item on this list, and it is built. It is a separate Java 21 and Spring Boot service with ClamAV next to it. It checks every uploaded map before the listing goes live: archive safety, what is actually inside, antivirus. If the service is down, the file is rejected rather than quietly let through. It has been through a security audit: only exact download hosts, a cap on parallel scans, symlinks rejected. Next step: deploy it in Docker on the VPS.",
+          "Sales now depend on the catalog: there are too few maps to sell, and I have little time to build them myself. So the next step is to fill the catalog with my own maps and with maps from other creators. One creator has already confirmed they will publish on SouCampus.",
         ],
         bullets: [
-          "A design pass, a logo and a brand identity.",
-          "Live payments. Several sellers have agreed to sell on SouCampus, so Stripe goes from test mode to live, with payouts to authors.",
-          "A better creator experience: clearer pages for adding a map and sales statistics for sellers.",
+          "Payouts to other sellers through Stripe. Customers already pay through Stripe; paying the authors is being set up.",
+          "A better creator experience: clearer pages for adding a map, the creator profile and sales statistics.",
+          "A logo and a brand identity.",
           "Gamification, so people have more reasons to come back to the site.",
           "Discord bot upgrades: Stripe payment links from a ticket, 50/50 prepayment for large orders, reply templates for managers, a review reminder for clients, an early-access role for Discord members and AI-drafted showcase posts from the site's admin.",
           "Later: SouCampus Ledger, a separate Java service that keeps the marketplace's money records, and a Patreon-style subscription inside the shop.",
