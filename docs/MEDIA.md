@@ -8,7 +8,7 @@
 ## Один раз на машине
 
 ```bash
-npm install                     # playwright стоит в devDependencies
+npm i -D playwright             # один раз, если его ещё нет в devDependencies
 npx playwright install chromium # браузер для записи
 ```
 
