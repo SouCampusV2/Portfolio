@@ -111,7 +111,7 @@ const SHOTS = {
     { name: "portfolio", url: "https://soucampus.online/portfolio" },
     { name: "marketplace", url: "https://soucampus.online/marketplace" },
     { name: "listing", url: "https://soucampus.online/marketplace", follow: 'a[href^="/marketplace/"]' },
-    { name: "profile", url: "https://soucampus.online/marketplace", follow: 'a[href^="/marketplace/"]', then: 'a[href^="/u/"]' },
+    { name: "profile", url: "https://soucampus.online/marketplace", follow: 'a[href^="/marketplace/"]', then: 'a[href^="/@"]' },
     { name: "wiki", url: "https://soucampus.online/wiki" },
     { name: "update", url: "https://soucampus.online/updates", follow: 'a[href^="/updates/"]' },
   ],
@@ -272,7 +272,15 @@ await mkdir(OUT, { recursive: true });
 const browser = await chromium.launch({ args: ["--hide-scrollbars", "--force-color-profile=srgb"] });
 try {
   const videos = what === "videos" || what === "all" ? Object.keys(VIDEOS) : VIDEOS[what] ? [what] : [];
-  for (const name of videos) await recordVideo(browser, name);
+  // One site being down must not stop the rest; its old file stays in place.
+  for (const name of videos) {
+    try {
+      await recordVideo(browser, name);
+    } catch (err) {
+      console.error(`\n  ${name}: NOT recorded, the old file stays. ${err.message.split("\n")[0]}`);
+      process.exitCode = 1;
+    }
+  }
   if (what === "shots" || what === "all") await takeShots(browser);
   if (!videos.length && what !== "shots" && what !== "all") {
     console.error(`Unknown target "${what}". Try: node scripts/record-media.mjs list`);

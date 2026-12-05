@@ -8,7 +8,7 @@
 ## Один раз на машине
 
 ```bash
-npm i -D playwright             # один раз, если его ещё нет в devDependencies
+npm install                     # playwright уже в devDependencies
 npx playwright install chromium # браузер для записи
 ```
 
@@ -50,7 +50,7 @@ node scripts/record-media.mjs all         # всё
 | `soucampus-hd` | главная SouCampus с последними проектами, потом карусель портфолио |
 | `minecraft-hd` | портфолио soucampus.online: карусель избранного и вниз по постройкам |
 | `crossdesk-hd` | анимированный лендинг Crossdesk |
-| `proceedit-hd` | лендинг proceedit.shop |
+| `proceedit-hd` | лендинг proceedit.shop (на 05.12.2026 сайт не отвечает по HTTPS, осталось старое видео; скрипт пропускает недоступный сайт и не трогает его файл) |
 
 Поменять сюжет — поправить шаги в `VIDEOS` (`hold`, `scroll`, `scrollTo`,
 `goto`) и `alt` у видео в `content/site.ts`.
