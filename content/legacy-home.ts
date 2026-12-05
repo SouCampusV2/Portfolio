@@ -82,7 +82,7 @@ export const legacySite = {
         ["Stack", "Next.js, TypeScript, Supabase (PostgreSQL, RLS), Stripe, Vercel"],
         ["Checked", "Security audit: RLS policies, Stripe webhook signatures, file uploads"],
         ["Speed", "PageSpeed 100 desktop / 99 mobile"],
-        ["Payments", "Stripe checkout is built, not switched on yet"],
+        ["Payments", "Live Stripe payments"],
         ["Result", "3 custom-order clients, 5 maps sold directly"],
       ],
       tags: [
@@ -233,7 +233,7 @@ export const legacySite = {
       // TODO: screenshots or a video of the tools in the editor.
       line: "Terrain tools I built for my own building work: an add-on for the Axiom editor in Minecraft.",
       rows: [
-        ["What", "About ten tools for shaping landscape"],
+        ["What", "12 tools for shaping landscape"],
         ["Platform", "Java add-on for the Axiom editor (Fabric)"],
         ["Releases", "Built and released through GitHub Actions, with auto-update"],
         ["Stack", "Java 21, Fabric, Axiom API, GitHub Actions"],
@@ -285,7 +285,7 @@ export const legacySite = {
         "Built the marketplace: categories, filters, ratings, collections, similar-map suggestions and a cart.",
         "Built the studio side: portfolio, client stories, custom orders, a wiki, changelog and support pages.",
         "Authentication and the database on Supabase (PostgreSQL), with row-level security deciding who reads each row.",
-        "Stripe checkout is built; payments are not switched on yet.",
+        "Customers pay through Stripe; payouts to other sellers are being set up.",
         "Ran a security audit before the relaunch: row-level security policies, Stripe webhook signatures and file uploads.",
         "PageSpeed 100 on desktop and 99 on mobile in production.",
         "The site has already brought 3 custom-order clients; 5 maps sold directly.",
