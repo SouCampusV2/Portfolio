@@ -335,15 +335,15 @@ const main: Variant = {
   skills: [
     {
       title: "Product",
-      items: ["Roadmaps", "Product discovery", "User stories", "Backlog prioritization", "User testing", "MVP scoping", "Release planning", "Agile and Scrum", "Jira", "Confluence", "Google Analytics", "SQL", "SEO"],
+      items: ["Roadmaps", "Product discovery", "User stories", "Backlog prioritization", "User testing", "MVP scoping", "Release planning", "Presenting outcomes", "Agile and Scrum", "Jira", "Confluence", "Google Analytics", "SQL", "SEO"],
     },
     {
       title: "Design",
-      items: ["Figma", "Prototypes", "Design systems", "User flows", "Wireframes", "Onboarding and dashboards", "Mobile and responsive UI", "UI consistency reviews", "Accessibility", "Developer handoff"],
+      items: ["Figma", "Prototypes", "Design systems", "User flows", "Wireframes", "Onboarding and dashboards", "Mobile and responsive UI", "UI consistency reviews", "Accessibility", "Developer handoff", "UI QA"],
     },
     {
       title: "Engineering & AI",
-      items: ["TypeScript", "React", "Next.js", "Node.js", "Tailwind CSS", "Flutter", "FlutterFlow", "Supabase", "PostgreSQL", "Stripe", "REST APIs", "Vercel", "GitHub Actions", "Claude Code", "OpenAI API", "n8n", "AI agents"],
+      items: ["TypeScript", "React", "Next.js", "Node.js", "Tailwind CSS", "Supabase", "PostgreSQL", "Stripe", "Webhooks", "REST APIs", "Vercel", "GitHub Actions", "Vitest", "FlutterFlow", "Flutter", "Claude Code", "n8n", "AI agents", "Java"],
     },
   ],
   about: [
@@ -435,7 +435,7 @@ const product: Variant = {
     },
     {
       title: "Technical & AI",
-      items: ["Claude Code", "OpenAI API", "n8n", "AI agents", "AI-assisted prototyping", "TypeScript", "React", "Next.js", "Supabase", "REST APIs", "Git"],
+      items: ["Claude Code", "n8n", "AI agents", "TypeScript", "React", "Next.js", "Supabase", "SQL", "Stripe", "REST APIs", "FlutterFlow", "Shopify", "Git", "Java"],
     },
   ],
   about: [

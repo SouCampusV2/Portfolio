@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { HomeLink } from "@/components/HomeLink";
 import { site } from "@/content/site";
+import { variants } from "@/content/variants";
 import { Reveal } from "@/components/Reveal";
 import { SkillLegend, TechChip } from "@/components/TechIcon";
 import { ArrowLeft } from "@/components/ui";
@@ -11,23 +12,30 @@ export const metadata: Metadata = {
   alternates: { canonical: "/tech-stack" },
 };
 
-const RANK = { core: 0, familiar: 2 } as const;
+const RANK = { daily: 0, core: 1, familiar: 3 } as const;
 
 /** Most-used first, then unrated, then the ones only learned or touched. */
 function sortByLevel(items: string[]) {
   const rank = (n: string) => {
     const level = site.skillLevels[n]?.level;
-    return level ? RANK[level] : 1;
+    return level ? RANK[level] : 2;
   };
   return [...items].sort((a, b) => rank(a) - rank(b));
 }
 
-/** Every tag used by projects or experience that no group lists yet. */
+/** Every skill named on the site that no group lists yet: project tags, experience, the home pages' skills and stack. */
 function ungrouped() {
   const grouped = new Set(site.tech.flatMap((g) => g.items));
   const aliases = new Set(["Supabase (PostgreSQL)"]); // shown as Supabase + PostgreSQL
-  const used = [...site.projects.flatMap((p) => p.tags), ...site.experience.flatMap((j) => j.tech ?? [])];
-  return [...new Set(used)].filter((n) => !grouped.has(n) && !aliases.has(n));
+  // Model APIs stay on the projects that use them; the list shows Claude Code, not every API.
+  const hidden = new Set(["OpenAI API", "Claude API", "Tavily"]);
+  const used = [
+    ...site.projects.flatMap((p) => p.tags),
+    ...site.experience.flatMap((j) => j.tech ?? []),
+    ...Object.values(variants).flatMap((v) => (v.skills ?? []).flatMap((g) => g.items)),
+    ...site.stack.flatMap((g) => g.items),
+  ];
+  return [...new Set(used)].filter((n) => !grouped.has(n) && !aliases.has(n) && !hidden.has(n));
 }
 
 export default function TechStackPage() {

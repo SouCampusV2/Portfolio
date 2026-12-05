@@ -139,8 +139,8 @@ export type CaseStudy = {
 };
 
 export type SkillLevel = {
-  /** core = used a lot or right now; familiar = learned earlier or only touched. */
-  level: "core" | "familiar";
+  /** daily = every day in current work; core = used in real work; familiar = learning or know a little. */
+  level: "daily" | "core" | "familiar";
   /** Shown as a tooltip on hover / focus / tap. */
   note: string;
 };
@@ -495,60 +495,71 @@ export const site = {
     },
   ] satisfies Job[] as Job[],
 
-  // The stack block on the home page, three honest levels. The full list with
-  // notes is on /tech-stack (`tech` and `skillLevels` below).
+  // The stack block on the full-stack page (/f), three honest levels. The
+  // full list with notes is on /tech-stack (`tech` and `skillLevels` below).
   stack: [
     {
-      level: "In production",
-      note: "Runs in products people use",
-      items: ["TypeScript", "Next.js", "React", "PostgreSQL", "Supabase", "Stripe", "Tailwind CSS", "Vercel", "Flutter", "FlutterFlow", "Shopify", "Docker", "GitHub Actions"],
+      level: "Every day",
+      note: "SouCampus, freelance work and this site",
+      items: ["TypeScript", "JavaScript", "React", "Next.js", "Tailwind CSS", "HTML", "CSS", "Supabase", "PostgreSQL", "Vercel", "Git", "Claude Code", "Figma", "Design systems", "Mobile and responsive UI", "UI consistency reviews"],
     },
     {
       level: "Used in projects",
       note: "Built something real with it",
-      items: ["Node.js", "SQLite", "n8n", "OpenAI API", "Claude API", "REST APIs", "GraphQL", "Liquid", "Figma", "Git"],
+      items: ["Node.js", "Stripe", "Webhooks", "OAuth", "REST APIs", "SQL", "SQLite", "Zod", "Vitest", "ESLint", "GitHub Actions", "Docker", "Linux VPS", "Security audits", "Accessibility", "Motion", "FlutterFlow", "Shopify", "n8n", "AI agents", "Jira"],
     },
     {
-      level: "Learning now",
+      level: "Learning, or know a little",
       note: "Java and Spring Boot since October 2026",
-      items: ["Java", "Spring Boot", "Kubernetes"],
+      items: ["Java", "Spring Boot", "Kubernetes", "Python", "FastAPI"],
     },
   ],
 
-  // Technologies, grouped as on the /tech-stack page. Icons come from
-  // simple-icons (see components/TechIcon.tsx); add new names there too.
+  // Technologies and skills, grouped as on the /tech-stack page. Every skill
+  // named on a home page or in a CV belongs in one of these groups. Icons:
+  // components/TechIcon.tsx (simple-icons for brands, Phosphor for the rest).
   tech: [
     {
       category: "Frontend",
-      items: ["HTML", "CSS", "JavaScript", "TypeScript", "React", "Next.js", "Vue.js", "Tailwind CSS", "Motion"],
+      items: ["HTML", "CSS", "JavaScript", "TypeScript", "React", "Next.js", "Vue.js", "Tailwind CSS", "Motion", "Accessibility"],
     },
     {
       category: "Backend & Languages",
-      items: ["Node.js", "REST APIs", "GraphQL", "Zod", "Stripe", "Java", "Spring Boot", "Python", "PHP", "C#", "C++"],
+      items: ["Node.js", "REST APIs", "Webhooks", "OAuth", "GraphQL", "Zod", "Stripe", "Java", "Spring Boot", "Python", "FastAPI", "PHP", "C#", "C++"],
     },
     {
       category: "Databases",
-      items: ["Supabase", "PostgreSQL", "MySQL", "SQLite"],
+      items: ["Supabase", "PostgreSQL", "SQL", "MySQL", "SQLite"],
     },
-    { category: "Mobile", items: ["Flutter", "FlutterFlow", "Google Play", "App Store"] },
+    { category: "Mobile", items: ["FlutterFlow", "Flutter", "Google Play", "App Store"] },
+    {
+      category: "Testing & Quality",
+      items: ["Vitest", "ESLint", "Security audits", "UI QA"],
+    },
     {
       category: "AI & Automation",
-      // AI only as something built into a product, never as a list of AI tools.
-      items: ["OpenAI API", "Claude API", "Tavily", "n8n", "Make.com"],
+      // Claude Code is the tool I use; model APIs stay on the projects that use them.
+      items: ["Claude Code", "n8n", "AI agents", "Make.com"],
+    },
+    {
+      category: "Product & Delivery",
+      items: ["Roadmaps", "Product discovery", "User stories", "Backlog prioritization", "User testing", "MVP scoping", "Release planning", "Presenting outcomes", "Agile and Scrum", "Jira", "Confluence", "Team leadership", "Stakeholder coordination"],
+    },
+    {
+      category: "UX & UI Design",
+      items: ["Figma", "Prototypes", "Design systems", "User flows", "Wireframes", "Onboarding and dashboards", "Mobile and responsive UI", "UI consistency reviews", "Developer handoff", "Canva", "Lottie", "Rive", "Spline"],
     },
     {
       category: "CMS & Marketing",
-      items: ["Shopify", "Shopify Metaobjects", "Liquid", "PageFly", "SEO Optimization", "Google Analytics"],
+      items: ["Shopify", "Shopify Metaobjects", "Liquid", "PageFly", "SEO", "Google Analytics"],
     },
-    { category: "Design & Motion", items: ["Figma", "Canva", "Lottie", "Rive", "Spline"] },
     {
       category: "Workspace & Data",
       items: ["Google Sheets", "Gmail", "Google Calendar", "Google Drive", "Excel", "PowerPoint", "Word", "YouScan"],
     },
     {
-      // Delivery & support side, for coordination / governance / support roles.
-      category: "Delivery & Support",
-      items: ["Team leadership", "Stakeholder coordination", "Client support", "Ticket handling", "Client communication (English)", "Jira"],
+      category: "Clients & Support",
+      items: ["Client communication (English)", "Client support", "Ticket handling"],
     },
     {
       category: "Games & Content",
@@ -556,44 +567,80 @@ export const site = {
     },
     {
       category: "Tools & Deployment",
-      items: ["Git", "GitHub", "GitHub Actions", "npm", "Docker", "Kubernetes", "PowerShell", "Vercel"],
+      items: ["Git", "GitHub", "GitHub Actions", "npm", "Docker", "Linux VPS", "Kubernetes", "PowerShell", "Vercel"],
     },
   ] satisfies TechGroup[] as TechGroup[],
 
-  // How well each technology is known. Chips are highlighted by level and show
-  // `note` as a tooltip. Names missing here render as plain chips.
-  // DRAFT based on where each tool shows up in the projects above: correct freely.
+  // How well each skill is known. Chips are styled by level and show `note`
+  // as a tooltip. Names missing here render as plain chips.
+  //   daily    = every day in current work (SouCampus, freelance, this site)
+  //   core     = used in real work, not every day now
+  //   familiar = learning, learned earlier or know a little
   skillLevels: {
-    // Used a lot / right now
-    TypeScript: { level: "core", note: "Every day: SouCampus, Crossdesk and this site" },
-    JavaScript: { level: "core", note: "Every web project, plus custom logic in n8n" },
-    HTML: { level: "core", note: "Every web project; refactored legacy markup at Proceedit" },
-    CSS: { level: "core", note: "Every web project; refactored legacy styles at Proceedit" },
-    React: { level: "core", note: "SouCampus, Crossdesk and this site" },
-    "Next.js": { level: "core", note: "SouCampus, Crossdesk and this site (App Router)" },
-    "Node.js": { level: "core", note: "Server side of SouCampus and Crossdesk" },
-    "Tailwind CSS": { level: "core", note: "Styling in all my current web projects" },
+    // Every day
+    TypeScript: { level: "daily", note: "Every day: SouCampus, Crossdesk and this site" },
+    JavaScript: { level: "daily", note: "Every web project, plus custom logic in n8n" },
+    HTML: { level: "daily", note: "Every web project; refactored legacy markup at Proceedit" },
+    CSS: { level: "daily", note: "Every web project; refactored legacy styles at Proceedit" },
+    React: { level: "daily", note: "SouCampus, Crossdesk and this site" },
+    "Next.js": { level: "daily", note: "SouCampus, Crossdesk and this site (App Router)" },
+    "Tailwind CSS": { level: "daily", note: "Styling in all my current web projects" },
+    Supabase: { level: "daily", note: "Auth, database and row-level security in SouCampus and Crossdesk" },
+    "Supabase (PostgreSQL)": { level: "daily", note: "Auth, database and row-level security in SouCampus" },
+    PostgreSQL: { level: "daily", note: "Through Supabase in SouCampus and Crossdesk" },
+    Vercel: { level: "daily", note: "Deploys SouCampus, Crossdesk and this site" },
+    Git: { level: "daily", note: "Every project" },
+    GitHub: { level: "daily", note: "Every project; team workflow on Crossdesk" },
+    npm: { level: "daily", note: "Every JavaScript project" },
+    "Claude Code": { level: "daily", note: "Every day: SouCampus, SouTools, this site and my other projects" },
+    Figma: { level: "daily", note: "Prototypes, components and design systems: from the CMI app to SouCampus" },
+    Prototypes: { level: "daily", note: "Clickable Figma prototypes before a feature is built" },
+    "Design systems": { level: "daily", note: "Shared design system for the Proceedit site and app; my own on SouCampus and this site" },
+    "User flows": { level: "daily", note: "A new feature starts as a flow in Figma" },
+    "Mobile and responsive UI": { level: "daily", note: "CMI screens for iOS and Android; every page of SouCampus" },
+    "UI consistency reviews": { level: "daily", note: "Every CMI screen checked by hand; UX reviews cut iterations per design from 4-5 to 1-2" },
+    "Level design": { level: "daily", note: "Minecraft maps and builds for clients since 2018" },
+    "Client communication (English)": { level: "daily", note: "Requirements, scope, budget and deadlines with clients from many countries" },
+    // Used in real work
+    "Node.js": { level: "core", note: "Server side of SouCampus and Crossdesk; BotCampus" },
     Motion: { level: "core", note: "Animations on SouCampus and this site" },
-    Supabase: { level: "core", note: "Auth, database and row-level security in SouCampus and Crossdesk" },
-    "Supabase (PostgreSQL)": { level: "core", note: "Auth, database and row-level security in SouCampus" },
-    PostgreSQL: { level: "core", note: "Through Supabase in SouCampus and Crossdesk" },
     Stripe: { level: "core", note: "Live payments and webhooks on SouCampus" },
-    Flutter: { level: "core", note: "Front end of the CMI app at Proceedit, from Jun 2025" },
-    FlutterFlow: { level: "core", note: "Front end of the CMI app at Proceedit, from Jun 2025" },
-    n8n: { level: "core", note: "Internal automations at Proceedit and my bachelor's thesis" },
-    Figma: { level: "core", note: "From design concepts to the CMI app and the Proceedit site" },
-    Shopify: { level: "core", note: "Proceedit corporate website" },
-    Git: { level: "core", note: "Every project" },
-    GitHub: { level: "core", note: "Every project; team workflow on Crossdesk" },
-    npm: { level: "core", note: "Every JavaScript project" },
-    Vercel: { level: "core", note: "Deploys SouCampus, Crossdesk and this site" },
-    Jira: { level: "core", note: "Delivery tracking at Proceedit" },
-    "Google Analytics": { level: "core", note: "Set up and used on SouCampus" },
+    Webhooks: { level: "core", note: "Stripe webhooks with signature checks on SouCampus; signed requests between BotCampus and the site" },
+    OAuth: { level: "core", note: "Google sign-in in Crossdesk; Discord account linking on SouCampus" },
     "REST APIs": { level: "core", note: "SouCampus back end; integrations in n8n" },
+    SQL: { level: "core", note: "Queries and access policies in Supabase (PostgreSQL)" },
+    SQLite: { level: "core", note: "The database of BotCampus, my Discord bot" },
+    Zod: { level: "core", note: "Input validation in my TypeScript projects" },
+    Vitest: { level: "core", note: "About 350 tests on SouCampus run on every push" },
+    ESLint: { level: "core", note: "Lint checks in my TypeScript projects" },
+    "GitHub Actions": { level: "core", note: "CI on every push: ~350 tests on SouCampus, 175 on BotCampus; SouTools releases" },
+    Docker: { level: "core", note: "BotCampus and the SouCampus file scanner run in Docker on my VPS" },
+    "Linux VPS": { level: "core", note: "My own server: BotCampus and the file scanner" },
+    "Security audits": { level: "core", note: "Before the SouCampus relaunch: RLS policies, Stripe webhook signatures, file uploads" },
+    Accessibility: { level: "core", note: "Contrast, focus and labels on SouCampus and this site" },
+    FlutterFlow: { level: "core", note: "Most of my CMI screens at Proceedit, from Jun 2025" },
+    Shopify: { level: "core", note: "Proceedit corporate website" },
+    n8n: { level: "core", note: "My bachelor's thesis and automations at Proceedit" },
+    "AI agents": { level: "core", note: "The AI step that reads job applications in my n8n thesis" },
+    Jira: { level: "core", note: "Delivery tracking at Proceedit; Jira accounts in my n8n thesis" },
+    Confluence: { level: "core", note: "Team documentation" },
+    "Google Analytics": { level: "core", note: "Set up and used on SouCampus" },
+    SEO: { level: "core", note: "SEO and AI-search optimization on SouCampus; content and code on the Proceedit site" },
     "Google Play": { level: "core", note: "Published the CMI app" },
     "App Store": { level: "core", note: "Published the CMI app" },
-    "OpenAI API": { level: "core", note: "AI agent that parses job applications in my n8n thesis" },
-    "SEO Optimization": { level: "core", note: "Restructured content and code on the Proceedit site" },
+    Roadmaps: { level: "core", note: "The SouCampus roadmap; what the CMI team builds next, with management" },
+    "Product discovery": { level: "core", note: "Before SouCampus: compared prices and sales on other map platforms" },
+    "User stories": { level: "core", note: "The CMI backlog at Proceedit" },
+    "Backlog prioritization": { level: "core", note: "Stakeholder and management requests into one CMI backlog" },
+    "User testing": { level: "core", note: "30 internal and external testers on CMI builds" },
+    "MVP scoping": { level: "core", note: "Crossdesk MVP in 2 days; the first SouCampus release" },
+    "Release planning": { level: "core", note: "50+ CMI builds through TestFlight and Google Play testing" },
+    "Presenting outcomes": { level: "core", note: "Weekly progress reports at Proceedit" },
+    "Agile and Scrum": { level: "core", note: "How the CMI team worked at Proceedit" },
+    Wireframes: { level: "core", note: "First sketches of new screens before the Figma design" },
+    "Onboarding and dashboards": { level: "core", note: "Onboarding and dashboard in Crossdesk; the creator dashboard on SouCampus" },
+    "Developer handoff": { level: "core", note: "From Figma to the developers on the CMI team" },
+    "UI QA": { level: "core", note: "Built screens checked against the design before release" },
     "Google Sheets": { level: "core", note: "The data layer of my n8n onboarding system" },
     Gmail: { level: "core", note: "Triggers and emails in my n8n onboarding system" },
     "Google Calendar": { level: "core", note: "Automatic interview booking in my n8n onboarding system" },
@@ -602,23 +649,22 @@ export const site = {
     "Stakeholder coordination": { level: "core", note: "Daily work with designers, developers, business, marketing and the CEO at Proceedit" },
     "Client support": { level: "core", note: "Years of Minecraft client work, from request to delivery" },
     "Ticket handling": { level: "core", note: "Client requests and revisions through tickets" },
-    "Client communication (English)": { level: "core", note: "Daily with clients from many countries" },
-    "Level design": { level: "core", note: "Minecraft maps and builds since 2018" },
     "Multiplayer servers": { level: "core", note: "Builds for Luckycraft, GuardiumMC, RamboMC, AstroSMP and more" },
     TikTok: { level: "core", note: "Grew @soucampus to 1.8K followers and 168K likes" },
     "Content creation": { level: "core", note: "52 build videos on @soucampus" },
-    // Learned earlier / only touched
+    // Learning, learned earlier or know a little
+    Flutter: { level: "familiar", note: "The CMI app is Flutter; I worked mostly in FlutterFlow" },
     GraphQL: { level: "familiar", note: "Used in the CMI app; the API layer was mostly the team's work" },
-    Python: { level: "familiar", note: "Learned earlier; used for smaller tasks" },
+    Python: { level: "familiar", note: "Know a little: TutorWeb and college projects" },
+    FastAPI: { level: "familiar", note: "Know a little: TutorWeb and college projects" },
     PHP: { level: "familiar", note: "Learned earlier; not used in recent projects" },
     "C#": { level: "familiar", note: "University course" },
     "C++": { level: "familiar", note: "Learned earlier; not used in recent projects" },
     "Vue.js": { level: "familiar", note: "Tried it; React is my main framework" },
     MySQL: { level: "familiar", note: "Learned earlier; PostgreSQL is my main database" },
-    SQLite: { level: "familiar", note: "The database of BotCampus, my Discord bot" },
     Kubernetes: { level: "familiar", note: "Learning now" },
-    Docker: { level: "core", note: "BotCampus runs in Docker on my VPS" },
-    "GitHub Actions": { level: "core", note: "CI on every push: ~350 tests on SouCampus, 175 on BotCampus" },
+    Java: { level: "familiar", note: "Learning since October 2026; SouTools and the SouCampus file scanner are in Java" },
+    "Spring Boot": { level: "familiar", note: "Learning since October 2026; the SouCampus file scanner is built on it" },
     "Make.com": { level: "familiar", note: "Evaluated against n8n and Zapier in my thesis" },
     Liquid: { level: "familiar", note: "Shopify theme work on the Proceedit site" },
     PageFly: { level: "familiar", note: "Page builder on the Proceedit site" },
@@ -626,13 +672,8 @@ export const site = {
     Rive: { level: "familiar", note: "Explored for animations on the Proceedit site" },
     Spline: { level: "familiar", note: "Built a 3D model for the Proceedit site" },
     YouScan: { level: "familiar", note: "Media analysis at Sayara International, 2023" },
-    Java: { level: "familiar", note: "Learning since October 2026; SouTools is written in Java" },
-    "Spring Boot": { level: "familiar", note: "Learning since October 2026; the SouCampus file scanner is built on it" },
     Fabric: { level: "familiar", note: "The Minecraft mod loader SouTools runs on" },
     PowerShell: { level: "familiar", note: "The Windows auto-update task of SouTools" },
-    "Claude API": { level: "familiar", note: "Built into Crossdesk: the agents that check the fit" },
-    Zod: { level: "familiar", note: "Validation in the Crossdesk code base" },
-    Tavily: { level: "familiar", note: "Fallback website reader in Crossdesk (set up by a teammate)" },
     "Shopify Metaobjects": { level: "familiar", note: "Structured content on the Proceedit site" },
     Canva: { level: "familiar", note: "Quick graphics and presentations" },
     Excel: { level: "familiar", note: "Data analysis at Sayara International, 2023" },

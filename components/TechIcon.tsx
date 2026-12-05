@@ -2,9 +2,12 @@ import {
   siAppstore,
   siClaude,
   siCplusplus,
+  siConfluence,
   siCss,
   siDiscord,
   siDocker,
+  siEslint,
+  siFastapi,
   siFigma,
   siFlutter,
   siGit,
@@ -29,6 +32,7 @@ import {
   siOpenjdk,
   siSpringboot,
   siKubernetes,
+  siLinux,
   siNextdotjs,
   siNodedotjs,
   siNpm,
@@ -45,20 +49,46 @@ import {
   siTiktok,
   siTypescript,
   siVercel,
+  siVitest,
   siVuedotjs,
   siZod,
   type SimpleIcon,
 } from "simple-icons";
 import {
+  ArrowsClockwise,
   ArrowsLeftRight,
+  Bug,
+  Code,
+  Compass,
+  Crosshair,
+  CursorClick,
+  Database,
+  DeviceMobile,
+  Eye,
+  FlowArrow,
+  Gauge,
   Cube,
   HardDrives,
   Headset,
+  Key,
+  Layout,
+  ListNumbers,
+  MagnifyingGlass,
+  MapTrifold,
+  Notebook,
+  PresentationChart,
+  Robot,
+  RocketLaunch,
+  ShieldCheck,
+  SquaresFour,
   Ticket,
   Translate,
   TreeStructure,
+  UserFocus,
   UsersThree,
   VideoCamera,
+  WebhooksLogo,
+  Wheelchair,
 } from "@phosphor-icons/react/dist/ssr";
 import type { Icon as PhosphorIcon } from "@phosphor-icons/react";
 import { site } from "@/content/site";
@@ -76,6 +106,31 @@ const GLYPHS = {
   video: { ph: VideoCamera },
   exchange: { ph: ArrowsLeftRight },
   languages: { ph: Translate },
+  roadmap: { ph: MapTrifold },
+  discovery: { ph: Compass },
+  stories: { ph: Notebook },
+  backlog: { ph: ListNumbers },
+  testing: { ph: UserFocus },
+  scope: { ph: Crosshair },
+  release: { ph: RocketLaunch },
+  present: { ph: PresentationChart },
+  agile: { ph: ArrowsClockwise },
+  prototype: { ph: CursorClick },
+  system: { ph: SquaresFour },
+  flow: { ph: FlowArrow },
+  wireframe: { ph: Layout },
+  dashboard: { ph: Gauge },
+  mobile: { ph: DeviceMobile },
+  review: { ph: Eye },
+  a11y: { ph: Wheelchair },
+  handoff: { ph: Code },
+  bug: { ph: Bug },
+  robot: { ph: Robot },
+  shield: { ph: ShieldCheck },
+  key: { ph: Key },
+  webhook: { ph: WebhooksLogo },
+  search: { ph: MagnifyingGlass },
+  database: { ph: Database },
 } satisfies Record<string, Glyph>;
 
 /**
@@ -94,6 +149,37 @@ const ICONS: Record<string, SimpleIcon | string | Glyph> = {
   "REST APIs": GLYPHS.exchange,
   "Multiplayer servers": GLYPHS.server,
   "Content creation": GLYPHS.video,
+  Roadmaps: GLYPHS.roadmap,
+  "Product discovery": GLYPHS.discovery,
+  "User stories": GLYPHS.stories,
+  "Backlog prioritization": GLYPHS.backlog,
+  "User testing": GLYPHS.testing,
+  "MVP scoping": GLYPHS.scope,
+  "Release planning": GLYPHS.release,
+  "Presenting outcomes": GLYPHS.present,
+  "Agile and Scrum": GLYPHS.agile,
+  Prototypes: GLYPHS.prototype,
+  "Design systems": GLYPHS.system,
+  "User flows": GLYPHS.flow,
+  Wireframes: GLYPHS.wireframe,
+  "Onboarding and dashboards": GLYPHS.dashboard,
+  "Mobile and responsive UI": GLYPHS.mobile,
+  "UI consistency reviews": GLYPHS.review,
+  Accessibility: GLYPHS.a11y,
+  "Developer handoff": GLYPHS.handoff,
+  "UI QA": GLYPHS.bug,
+  "AI agents": GLYPHS.robot,
+  "Security audits": GLYPHS.shield,
+  OAuth: GLYPHS.key,
+  Webhooks: GLYPHS.webhook,
+  SEO: GLYPHS.search,
+  SQL: GLYPHS.database,
+  "Claude Code": siClaude,
+  Confluence: siConfluence,
+  Vitest: siVitest,
+  ESLint: siEslint,
+  FastAPI: siFastapi,
+  "Linux VPS": siLinux,
   TikTok: siTiktok,
   Java: siOpenjdk,
   "Spring Boot": siSpringboot,
@@ -139,7 +225,6 @@ const ICONS: Record<string, SimpleIcon | string | Glyph> = {
   "Shopify Metaobjects": siShopify,
   Liquid: "#008060",
   PageFly: "#2f54eb",
-  "SEO Optimization": "#0f9d58",
   "Google Analytics": siGoogleanalytics,
   Figma: siFigma,
   Lottie: siLottiefiles,
@@ -210,8 +295,10 @@ export function TechChip({ name, size = "sm" }: { name: string; size?: "sm" | "m
   const skill = site.skillLevels[name];
   const pad = size === "md" ? "px-3 py-1.5 text-sm" : "px-2.5 py-1 text-xs";
   const tone =
-    skill?.level === "core"
-      ? "border-accent/45 bg-accent-soft/60 text-ink"
+    skill?.level === "daily"
+      ? "border-accent bg-accent-soft text-ink font-medium"
+      : skill?.level === "core"
+      ? "border-accent/45 bg-accent-soft/40 text-ink"
       : skill?.level === "familiar"
         ? "border-dashed border-line bg-transparent text-muted"
         : "border-line bg-surface text-ink/85";
@@ -232,17 +319,21 @@ export function TechChip({ name, size = "sm" }: { name: string; size?: "sm" | "m
   );
 }
 
-/** Legend for the two skill levels. */
+/** Legend for the three skill levels. */
 export function SkillLegend() {
   return (
     <p className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-muted">
       <span className="inline-flex items-center gap-1.5">
-        <span aria-hidden="true" className="size-3 rounded-[4px] border border-accent/45 bg-accent-soft/60" />
-        Use a lot / right now
+        <span aria-hidden="true" className="size-3 rounded-[4px] border border-accent bg-accent-soft" />
+        Every day
+      </span>
+      <span className="inline-flex items-center gap-1.5">
+        <span aria-hidden="true" className="size-3 rounded-[4px] border border-accent/45 bg-accent-soft/40" />
+        Used in real work
       </span>
       <span className="inline-flex items-center gap-1.5">
         <span aria-hidden="true" className="size-3 rounded-[4px] border border-dashed border-muted/60" />
-        Learned earlier / touched
+        Learning / know a little
       </span>
       <span>Hover or tap a skill for details.</span>
     </p>
