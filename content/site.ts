@@ -189,7 +189,7 @@ export const site = {
         ["Period", "Jun 2026 – present"],
         ["Stack", "Next.js, TypeScript, Supabase (PostgreSQL, RLS), Stripe, Vercel"],
         ["Checked", "Security audit: RLS policies, Stripe webhook signatures, file uploads"],
-        ["Tests", "About 350 automated tests in CI on every push"],
+        ["Tests", "450+ automated tests in CI on every push"],
         ["Speed", "PageSpeed 100 desktop / 99 mobile, SEO 100"],
         ["Payments", "Live Stripe payments"],
         ["Result", "3 custom-order clients, 5 maps sold directly"],
@@ -366,7 +366,7 @@ export const site = {
       rows: [
         ["My part", "Built it alone; security audit done"],
         ["Stack", "Java 21, Spring Boot, ClamAV"],
-        ["Checked", "40 JUnit tests"],
+        ["Checked", "40+ JUnit tests"],
         ["Rule", "If the service is down, the file is rejected, not let through"],
         ["Status", "Live: runs in Docker on my VPS since November 2026"],
       ],
@@ -418,7 +418,7 @@ export const site = {
         "Authentication and the database on Supabase (PostgreSQL), with row-level security deciding who reads each row.",
         "Customers pay through Stripe; payouts to other sellers are being set up.",
         "Ran a security audit before the relaunch: row-level security policies, Stripe webhook signatures and file uploads.",
-        "About 350 automated tests run in CI on every push.",
+        "450+ automated tests run in CI on every push.",
         "PageSpeed 100 on desktop and 99 on mobile in production, SEO 100.",
         "The site has already brought 3 custom-order clients; 5 maps sold directly.",
       ],
@@ -506,7 +506,7 @@ export const site = {
     {
       level: "Used in projects",
       note: "Built something real with it",
-      items: ["Node.js", "Stripe", "Webhooks", "OAuth", "REST APIs", "SQL", "SQLite", "Zod", "Vitest", "ESLint", "GitHub Actions", "Docker", "Linux VPS", "Security audits", "Accessibility", "Motion", "FlutterFlow", "Shopify", "n8n", "AI agents", "Jira"],
+      items: ["Node.js", "Stripe", "Webhooks", "OAuth", "REST APIs", "SQL", "SQLite", "Vitest", "ESLint", "GitHub Actions", "Docker", "Linux VPS", "Security audits", "Accessibility", "Motion", "FlutterFlow", "Shopify", "n8n", "AI agents", "Jira"],
     },
     {
       level: "Learning, or know a little",
@@ -525,13 +525,13 @@ export const site = {
     },
     {
       category: "Backend & Languages",
-      items: ["Node.js", "REST APIs", "Webhooks", "OAuth", "GraphQL", "Zod", "Stripe", "Java", "Spring Boot", "Python", "FastAPI", "PHP", "C#", "C++"],
+      items: ["Node.js", "REST APIs", "Webhooks", "OAuth", "GraphQL", "Stripe", "Java", "Spring Boot", "Python", "FastAPI", "PHP", "C#", "C++"],
     },
     {
       category: "Databases",
       items: ["Supabase", "PostgreSQL", "SQL", "MySQL", "SQLite"],
     },
-    { category: "Mobile", items: ["FlutterFlow", "Flutter", "Google Play", "App Store"] },
+    { category: "Mobile", items: ["FlutterFlow", "Flutter", "Firebase", "Google Play", "App Store"] },
     {
       category: "Testing & Quality",
       items: ["Vitest", "ESLint", "Security audits", "UI QA"],
@@ -610,10 +610,9 @@ export const site = {
     "REST APIs": { level: "core", note: "SouCampus back end; integrations in n8n" },
     SQL: { level: "core", note: "Queries and access policies in Supabase (PostgreSQL)" },
     SQLite: { level: "core", note: "The database of BotCampus, my Discord bot" },
-    Zod: { level: "core", note: "Input validation in my TypeScript projects" },
-    Vitest: { level: "core", note: "About 350 tests on SouCampus run on every push" },
+    Vitest: { level: "core", note: "450+ tests on SouCampus run on every push" },
     ESLint: { level: "core", note: "Lint checks in my TypeScript projects" },
-    "GitHub Actions": { level: "core", note: "CI on every push: ~350 tests on SouCampus, 175 on BotCampus; SouTools releases" },
+    "GitHub Actions": { level: "core", note: "CI on every push: 450+ tests on SouCampus, 200+ on BotCampus; SouTools releases" },
     Docker: { level: "core", note: "BotCampus and the SouCampus file scanner run in Docker on my VPS" },
     "Linux VPS": { level: "core", note: "My own server: BotCampus and the file scanner" },
     "Security audits": { level: "core", note: "Before the SouCampus relaunch: RLS policies, Stripe webhook signatures, file uploads" },
@@ -666,6 +665,8 @@ export const site = {
     Java: { level: "familiar", note: "Learning since October 2026; SouTools and the SouCampus file scanner are in Java" },
     "Spring Boot": { level: "familiar", note: "Learning since October 2026; the SouCampus file scanner is built on it" },
     "Make.com": { level: "familiar", note: "Evaluated against n8n and Zapier in my thesis" },
+    Zod: { level: "familiar", note: "Seen in Crossdesk: my teammates used it, I only touched it a little" },
+    Firebase: { level: "familiar", note: "Push notifications and sign-in in the CMI app; a colleague built them, I worked on the screens around them" },
     Liquid: { level: "familiar", note: "Shopify theme work on the Proceedit site" },
     PageFly: { level: "familiar", note: "Page builder on the Proceedit site" },
     Lottie: { level: "familiar", note: "Explored for animations on the Proceedit site" },
@@ -817,7 +818,7 @@ export const site = {
       facts: [
         { label: "My part", value: "Built it alone; I run it" },
         { label: "Stack", value: "Node.js, discord.js, SQLite" },
-        { label: "Checked", value: "175 automated tests, CI" },
+        { label: "Checked", value: "200+ automated tests, CI" },
         { label: "Result", value: "3 orders handled" },
       ],
       sections: [
@@ -872,7 +873,7 @@ export const site = {
         {
           heading: "How it is checked",
           bullets: [
-            "175 automated tests run on fake Discord objects and an in-memory database; every new handler gets a test that an outsider is refused.",
+            "200+ automated tests run on fake Discord objects and an in-memory database; every new handler gets a test that an outsider is refused.",
             "GitHub Actions runs them on Node 22 and 24 on every push.",
             "Live runs on the server: the first real order went from the form to a confirmed payment in November 2026.",
           ],

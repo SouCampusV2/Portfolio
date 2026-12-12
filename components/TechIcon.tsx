@@ -52,6 +52,7 @@ import {
   siVitest,
   siVuedotjs,
   siZod,
+  siFirebase,
   type SimpleIcon,
 } from "simple-icons";
 import {
@@ -221,6 +222,7 @@ const ICONS: Record<string, SimpleIcon | string | Glyph> = {
   "Claude API": siClaude,
   Tavily: "#468bff",
   Zod: siZod,
+  Firebase: siFirebase,
   Shopify: siShopify,
   "Shopify Metaobjects": siShopify,
   Liquid: "#008060",

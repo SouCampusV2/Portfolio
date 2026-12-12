@@ -14,7 +14,7 @@
  * official titles at Proceedit are not shown on the site.
  */
 import { facts as f } from "./facts";
-import type { Job, Metric } from "./site";
+import { site, type Job, type Metric } from "./site";
 import type { HomePath } from "./homes";
 
 export type VariantId = "main" | "product" | "engineering";
@@ -144,7 +144,11 @@ const proceeditDeveloper: Job = {
     `Designed and built about ${p.screensOwn.replace("~", "")} of the CMI app's ${p.screens} screens, in light and dark themes.`,
     `Ran Figma UX reviews of every design: iterations per design went from ${p.iterationsBefore} to ${p.iterationsAfter}.`,
     `Approved ${p.builds} builds through TestFlight and Google Play testing and handled about half of ${p.bugReports} bug reports from ${p.testers} internal and external testers.`,
-    `Co-authored the company website on Shopify (Liquid) and made it faster: desktop PageSpeed ${p.pageSpeedBefore} → ${p.pageSpeedAfter}, pages ${p.pageWeightCut} lighter.`,
+    "Connected the CMI screens to the backend's REST API (JSON) and checked how each call worked.",
+    "Built the purchase screens for credits and subscriptions and connected them to Apple and Google in-app purchases.",
+    "Reviewed other developers' screens and logic against the Figma designs, pixel by pixel, before release.",
+    "Reworked large parts of the company's Shopify website: theme code (Liquid), pages and animations, and the store setup with products, collections and discounts.",
+    `Audited what every page of the existing theme loaded and removed unused code, sections and CSS: desktop PageSpeed ${p.pageSpeedBefore} → ${p.pageSpeedAfter}, pages ${p.pageWeightCut} lighter.`,
     "Planned the next big step for the web platform: moving from FlutterFlow to React, so each platform gets the right tool. I agreed it with the company owner, and the team started building it before I left.",
     `Created hiring test tasks and onboarding guides that cut new hires' ramp-up from ${p.rampBefore} to ${p.rampAfter.replace(" weeks", "")}, and trained about ${p.interns.replace("~", "")} interns.`,
     `Built the hiring and onboarding automation for the company as my bachelor's thesis (n8n, OpenAI, Gmail / Google Workspace, Jira): HR admin time per candidate ${f.hiring.before} → ${f.hiring.after} minutes.`,
@@ -175,7 +179,7 @@ const soucampusBullets = {
   offer: "Defined the offer, roadmap and two revenue lines, custom orders and marketplace sales, then designed, built and launched the product on my own.",
   growth: `Reached ${s.visitors} visitors in the ${s.visitorsPeriod} with organic traffic only (SEO and AI-search optimization), turning them into ${s.orderClients} custom-order clients and ${s.mapSales} direct map sales without any paid ads.`,
   automation: "Removed manual work and opened the marketplace to other sellers: orders run through a Discord bot, and every uploaded map is checked automatically before it goes live.",
-  quality: `Designed the brand and the whole interface; about ${s.tests.replace("~", "")} automated tests run on every push, PageSpeed ${s.pageSpeed.replace(" / ", " on desktop and ")} on mobile.`,
+  quality: `Designed the brand and the whole interface; ${s.tests} automated tests run on every push, PageSpeed ${s.pageSpeed.replace(" / ", " on desktop and ")} on mobile.`,
   stripe: "Customers pay through Stripe; payouts to other sellers are being set up.",
 };
 
@@ -456,7 +460,7 @@ const engineering: Variant = {
   hero: {
     title: "Full-stack developer",
     subtitle: "I build web and mobile products end to end, from the database to the screen, and ship them.",
-    text: `Full-stack developer with ${p.years} at a fintech startup, where I led the front end of a ${p.screens} screen mobile app from Figma to the App Store and Google Play. On my own I built and run a marketplace on Next.js, Supabase and Stripe: about ${s.tests.replace("~", "")} automated tests on every push, PageSpeed ${s.pageSpeed.replace(" / ", " on desktop and ")} on mobile.`,
+    text: `Full-stack developer with ${p.years} at a fintech startup, where I led the front end of a ${p.screens} screen mobile app from Figma to the App Store and Google Play. On my own I built and run a marketplace on Next.js, Supabase and Stripe: ${s.tests} automated tests on every push, PageSpeed ${s.pageSpeed.replace(" / ", " on desktop and ")} on mobile.`,
     spec: [
       ["Role", "Full-stack developer"],
       ["Based", location],
@@ -476,7 +480,13 @@ const engineering: Variant = {
   sections: ["numbers", "experience", "projects", "stack", "how", "activity", "builds", "about", "outside", "recommendations"],
   titles: { how: "How I build" },
   projects: [
-    { slug: "soucampus", flagship: true },
+    {
+      slug: "soucampus",
+      flagship: true,
+      rows: site.projects
+        .find((x) => x.slug === "soucampus")!
+        .rows.map(([k, v]): [string, string] => (k === "Role" ? [k, "Full-Stack Developer (own product)"] : [k, v])),
+    },
     { slug: "cmi", flagship: true },
     { slug: "crossdesk", flagship: true },
     { slug: "botcampus" },
@@ -487,15 +497,20 @@ const engineering: Variant = {
   ],
   experience: [
     {
-      role: "Founder & Full-Stack Developer",
+      role: "Full-Stack Developer (own product)",
       org: "SouCampus Builds",
       period: `${s.since} – Present`,
       summary: "Marketplace and custom-build studio for game maps, built alone from the database to production.",
       highlights: [
-        "Designed, built and launched a marketplace and studio for Minecraft maps on my own: a catalog with filters, ratings, collections and a cart, plus custom orders, a portfolio, a wiki and support pages.",
-        "Put access rules in the database: row-level security in Supabase (PostgreSQL) decides who reads and changes each row, and a security audit before the relaunch checked the policies, Stripe webhook signatures and file uploads.",
-        `Kept quality at production level: about ${s.tests.replace("~", "")} automated tests run in CI on every push, and the site scores PageSpeed ${s.pageSpeed.replace(" / ", " on desktop and ")} on mobile, SEO ${s.seo}.`,
-        `Removed manual work around orders: built BotCampus, a Discord bot that takes an order from the first ticket to the client's review (${f.botcampus.tests} automated tests, Docker on a VPS), and a Java and Spring Boot service that scans uploaded maps (${f.scanner.tests} JUnit tests).`,
+        "Built a marketplace and studio for Minecraft maps on my own with Next.js (App Router), React, TypeScript and Supabase (PostgreSQL): catalog, cart, ratings, creator profiles and custom orders.",
+        "Designed the PostgreSQL schema with versioned migrations, row-level security policies and database functions that every write goes through; rate limits are stored in the database.",
+        "Set up sign-in with email, Google and Discord (OAuth), with two-step verification for admins.",
+        "Connected Stripe Checkout with a signed webhook that records orders and handles refunds and disputes.",
+        `Integrated the Discord API, linked the site and my order bot with HMAC-signed requests and replay protection, and connected my own Spring Boot scanner service (ClamAV, Docker, ${f.scanner.tests} JUnit tests) over REST.`,
+        "Built server-side checks for uploaded files: file type by content, zip-bomb and path limits, no executables inside archives; uploaded images are re-encoded on the server.",
+        "Added live in-app notifications with Supabase Realtime, moved the home page background to a Web Worker, and fixed a layout shift on the storefront by rendering the catalog on the server.",
+        `${s.tests} automated tests (Vitest) run in CI on every push; the site scores PageSpeed ${s.pageSpeed.replace(" / ", " on desktop and ")} on mobile, SEO ${s.seo}.`,
+        `Built BotCampus, a Discord bot that runs orders from the first ticket to the client's review (${f.botcampus.tests} automated tests, Docker on a VPS).`,
         `Reached ${s.visitors} visitors in the ${s.visitorsPeriod} with organic traffic only, turning them into ${s.orderClients} custom-order clients and ${s.mapSales} direct map sales. Customers pay through Stripe.`,
       ],
     },
@@ -515,7 +530,7 @@ const engineering: Variant = {
   ],
   how: [
     { title: "Access rules in the database", text: "On SouCampus and Crossdesk the database itself decides who reads and changes each row (row-level security), not only the front end." },
-    { title: "Tests on every push", text: `${s.tests.replace("~", "About ")} automated tests on SouCampus and ${f.botcampus.tests} on BotCampus run in GitHub Actions on every push.` },
+    { title: "Tests on every push", text: `${s.tests} automated tests on SouCampus and ${f.botcampus.tests} on BotCampus, ${f.testsTotal} across my projects, run in GitHub Actions on every push.` },
     { title: "Fail closed", text: "If the file scanner is down, an upload is rejected rather than quietly let through. A double click in the bot cannot confirm a payment twice." },
     { title: "Measure after release", text: `I check PageSpeed and SEO after each release: ${s.pageSpeed} and SEO ${s.seo} on SouCampus.` },
   ],
