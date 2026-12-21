@@ -46,8 +46,8 @@ export const facts = {
     orderClients: "3",
     mapSales: "5",
     tests: "450+",
-    pageSpeed: "100 / 99",
-    seo: "100",
+    // Desktop, mobile and SEO (owner, 22.12.2026).
+    pageSpeed: "100",
   },
   botcampus: { tests: "200+", orders: "3" },
   scanner: { tests: "40+" },
@@ -58,6 +58,8 @@ export const facts = {
   crossdesk: { days: "2", team: "three", place: "4th" },
   soutools: {
     tools: "12",
+    tasks: "15",
+    timeSaved: "80%+",
     builders: "10",
     taskBefore: "30 min",
     taskAfter: "2 min",

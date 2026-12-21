@@ -190,7 +190,7 @@ export const site = {
         ["Stack", "Next.js, TypeScript, Supabase (PostgreSQL, RLS), Stripe, Vercel"],
         ["Checked", "Security audit: RLS policies, Stripe webhook signatures, file uploads"],
         ["Tests", "450+ automated tests in CI on every push"],
-        ["Speed", "PageSpeed 100 desktop / 99 mobile, SEO 100"],
+        ["Speed", "PageSpeed 100 on desktop, mobile and SEO"],
         ["Payments", "Live Stripe payments"],
         ["Result", "3 custom-order clients, 5 maps sold directly"],
       ],
@@ -223,7 +223,7 @@ export const site = {
       title: "CMI mobile app",
       flagship: true,
       // What CMI is: from its App Store / Google Play listing and proceedit.shop.
-      line: "Continuous Market Insights: market analytics on a phone, made at Proceedit. I led the front end, built about half of its screens and planned the new data model with the backend developer.",
+      line: "Continuous Market Insights: market analytics on a phone, made at Proceedit. I led the front end, built about half of its screens and created a new data model with the backend developer.",
       rows: [
         ["Role", "Design and front end; database design with the backend developer"],
         ["Period", "From June 2025"],
@@ -282,7 +282,7 @@ export const site = {
       title: "Hiring and onboarding automation",
       // Thesis "Automated System for Onboarding in a Medium-Sized Company"
       // (University of Tartu, 2026).
-      line: "My bachelor's thesis, built for Proceedit: n8n takes a candidate from the application email to the first working day.",
+      line: "My bachelor's thesis, built for Proceedit: n8n takes a candidate the whole way from the first application email to the first working day in the team.",
       rows: [
         ["Result", "HR admin time per candidate: 24 → 2 minutes (−91.6%)"],
         ["Stack", "n8n, OpenAI, Gmail / Google Workspace, Jira"],
@@ -348,7 +348,7 @@ export const site = {
         ["Platform", "Java add-on for the Axiom editor (Fabric)"],
         ["Releases", "Built and released through GitHub Actions, with auto-update"],
         ["Stack", "Java 21, Fabric, Axiom API, GitHub Actions"],
-        ["Result", "A 30-minute task takes 2 minutes; a full build 15-30 min instead of 3-4 hours"],
+        ["Result", "80%+ less time on 15 routine building tasks; for example, 30 minutes → 2"],
         ["Users", "10 builders use it"],
       ],
       tags: ["Java", "Fabric", "GitHub Actions", "Python", "PowerShell"],
@@ -419,7 +419,7 @@ export const site = {
         "Customers pay through Stripe; payouts to other sellers are being set up.",
         "Ran a security audit before the relaunch: row-level security policies, Stripe webhook signatures and file uploads.",
         "450+ automated tests run in CI on every push.",
-        "PageSpeed 100 on desktop and 99 on mobile in production, SEO 100.",
+        "PageSpeed 100 on desktop, mobile and SEO in production.",
         "The site has already brought 3 custom-order clients; 5 maps sold directly.",
       ],
       tech: ["TypeScript", "Next.js", "React", "Node.js", "Tailwind CSS", "Motion", "Supabase (PostgreSQL)", "Stripe", "Google Analytics", "REST APIs", "GitHub", "Vercel"],
@@ -444,7 +444,7 @@ export const site = {
           period: "Aug 2025 – Mar 2026",
           highlights: [
             "Led the front end of the CMI mobile app in Flutter and FlutterFlow with one other designer and two other developers, and reached the first working version in December 2025, 6 months after the start.",
-            "Planned the new data model with the backend developer: real users, credit accounts and subscriptions instead of duplicated data; the backend code was mostly theirs.",
+            "Created a new data model with the backend developer and put it into use: real users, credit accounts and subscriptions instead of duplicated data; the backend code was mostly theirs.",
             "Wrote usage docs and FlutterFlow tutorials so new interns could start on their own.",
             "Reworked many sections of the company website for legal compliance in August and September 2025.",
           ],
@@ -957,7 +957,7 @@ export const site = {
             "One jar that works on every Minecraft and Axiom version.",
           ],
           body: [
-            "10 builders already use the tools. A task that took 30 minutes now takes 2, and a full build 15-30 minutes instead of 3-4 hours. Once the tools are in good shape, I want to launch SouTools publicly.",
+            "10 builders already use the tools. They save 80%+ of the time on 15 routine building tasks: a task that took 30 minutes now takes 2, and a full build 15-30 minutes instead of 3-4 hours. Once the tools are in good shape, I want to launch SouTools publicly.",
           ],
         },
       ],
@@ -1149,7 +1149,7 @@ export const site = {
     facts: [
       { label: "Role", value: "Founder & sole developer" },
       { label: "Timeline", value: "Jun 2026 – Present" },
-      { label: "PageSpeed", value: "100 desktop / 99 mobile" },
+      { label: "PageSpeed", value: "100 desktop and mobile" },
       { label: "Status", value: "Live, with Stripe payments" },
     ],
     sections: [
@@ -1188,7 +1188,7 @@ export const site = {
       {
         heading: "Performance",
         body: [
-          "Speed is part of the product: SouCampus scores 100 on Google PageSpeed on desktop and 99 on mobile, and 100 for SEO.",
+          "Speed is part of the product: SouCampus scores 100 on Google PageSpeed on desktop, on mobile and for SEO.",
           "The reports below are from PageSpeed Insights, run on 16 November 2026. Accessibility 96, best practices 100 and SEO 100 on both. Scores move a few points between runs.",
         ],
       },

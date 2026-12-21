@@ -10,8 +10,7 @@
  *
  * Numbers come from content/facts.ts and longer texts from content/site.ts,
  * so the pages never disagree on a fact. Job titles follow the CV of each
- * track (Facts tab in the Job Tracker sheet, decision of 04.12.2026); the
- * official titles at Proceedit are not shown on the site.
+ * track (CVs of 22.12.2026).
  */
 import { facts as f } from "./facts";
 import { site, type Job, type Metric } from "./site";
@@ -70,49 +69,89 @@ const p = f.proceedit;
 const s = f.soucampus;
 const location = "Tallinn, Estonia | EU Remote";
 
+/* ---------- Experience bullets ---------- */
+
+/**
+ * The same bullets as in the CVs of 22.12.2026, one fact each, so a recruiter
+ * who opens the site after a CV reads the same facts in the same words.
+ */
+const b = {
+  // SouCampus
+  built: "Built and run a marketplace for game maps end to end with Next.js, React, TypeScript and Supabase: a catalog with filters, product pages, a cart, creator uploads, an admin panel and live Stripe payments.",
+  data: "Secured the data in PostgreSQL with row-level security, versioned migrations and rate limits.",
+  auth: "Added Google and Discord sign-in with OAuth, plus two-step verification for admins.",
+  discord: "Integrated the Discord API and an HMAC-signed bridge to my Discord order bot (Node.js, SQLite, Docker on a VPS).",
+  pay: "Made payments reliable: a signed Stripe webhook records each order and handles refunds and disputes.",
+  speed: `Scored PageSpeed ${s.pageSpeed} on desktop, mobile and SEO.`,
+  layoutShift: "Fixed a storefront layout shift by rendering the catalog on the server.",
+  uploads: "Secured file uploads with type checks by content and limits against zip bombs and unsafe paths.",
+  realtime: "Built live in-app notifications with Supabase Realtime.",
+  visitors: `Grew it to ${s.visitors} visitors in 6 months with organic traffic only.`,
+  tests: `Set up ${f.testsTotal} automated tests in CI across the marketplace and its services.`,
+  sales: `Won ${s.orderClients} custom-order clients and ${s.mapSales} direct map sales without paid ads.`,
+  orders: "Automated custom orders with a Discord bot that runs them from ticket to review.",
+  sellers: "Opened the marketplace to other sellers with an automatic check of every uploaded map.",
+  offerBuilt: "Defined the offer, roadmap and two revenue lines, custom orders and marketplace sales, then designed, built and launched the product on my own, with live Stripe payments.",
+  offerGrown: "Defined the offer, roadmap and two revenue lines, custom orders and marketplace sales, then launched and grew a marketplace and studio for Minecraft maps on my own.",
+  // Proceedit
+  screens: `Built about ${p.screensOwn.replace("~", "")} of the ${p.screens} screens of the CMI mobile app (AI market analytics) in light and dark themes, from Figma to the App Store and Google Play in ${f.cmi.release}; first working version in ${f.cmi.firstVersion}, ${f.cmi.users} registered users.`,
+  release: `Took the CMI mobile app (AI market analytics) from first Figma screens to the App Store and Google Play in ${f.cmi.release} with a team of ${p.team} developers and designers; first working version in ${f.cmi.firstVersion}, ${f.cmi.users} registered users.`,
+  api: "Connected the screens to the backend's REST API, later moved to GraphQL.",
+  purchases: "Built the in-app purchase screens for credits and subscriptions with Apple and Google payments.",
+  dataModel: "Created a new data model with the backend developer and put it into use, removing duplicated user data.",
+  review: `Reviewed other developers' screens and logic against Figma pixel by pixel, cutting design iterations from ${p.iterationsBefore} to ${p.iterationsAfter}.`,
+  uxReviews: `Ran Figma UX reviews that cut iterations per design from ${p.iterationsBefore} to ${p.iterationsAfter}.`,
+  backlog: "Owned the product side of the app, turning stakeholder and management requests into a prioritized backlog.",
+  ranked: "Ranked ~100 pre-release reports by priority with an AI-assisted workflow, so data problems were fixed first.",
+  builds: `Approved ${p.builds} test builds through TestFlight and Google Play testing.`,
+  bugs: `Handled about half of ${p.bugReports} bug reports from ${p.testers} internal and external testers.`,
+  shopify: "Reworked large parts of the company's Shopify website in theme code and set up the store.",
+  shopifySpeed: `Raised desktop PageSpeed of that site from ${p.pageSpeedBefore} to ${p.pageSpeedAfter} and made its pages ${p.pageWeightCut} lighter by auditing what each page loaded and removing unused code and CSS.`,
+  siteSpeed: `Raised desktop PageSpeed of the company's website from ${p.pageSpeedBefore} to ${p.pageSpeedAfter}, with pages ${p.pageWeightCut} lighter.`,
+  pages: "Defined how product and affiliate pages of the company's web platform should work.",
+  designSystem: "Co-proposed a shared design system for the website and the new platform, so existing features carried over.",
+  react: "Planned the move of the company's web platform from FlutterFlow to React and started it with the team.",
+  lead: `Led a team of ${p.team} developers and designers.`,
+  reports: `Cut the manager's reporting time by about ${p.reportingCut.replace("~", "")} with weekly progress reports.`,
+  rampUp: `Cut new hires' ramp-up from ${p.rampBefore} to ${p.rampAfter.replace(" weeks", "")} with onboarding guides and hiring test tasks.`,
+  // Freelance
+  tools: `Cut the time of ${f.soutools.tasks} routine building tasks by ${f.soutools.timeSaved} with SouTools, my Java add-on with ${f.soutools.tools} tools, used by ${f.soutools.builders} builders.`,
+  clients: `Ran projects for ${f.freelance.clients} clients worldwide, from requirements, scope, budget and timeline to delivery and revisions.`,
+  stakeholders: "Managed external stakeholders, including creator teams on the official Minecraft Marketplace, studios behind MrBeast projects and server owners: agreed scope, deadlines and price in English.",
+  store: "Acted as product owner for a regular client's store: advised what to build and how to present and price it.",
+};
+
 /* ---------- Shared pieces ---------- */
 
 const proceeditProduct: Job = {
-  role: "Associate Product Owner",
+  role: "Head of Application Unit",
   org: "Proceedit (fintech startup)",
   period: p.period,
-  summary: `AI market analytics, ${p.place}.`,
-  highlights: [
-    `Owned the CMI mobile app (AI market analytics) on the product side, turning stakeholder and management requests into a prioritized backlog, and led front-end delivery with a team of ${p.team} developers and designers from first Figma screens to the App Store and Google Play in ${f.cmi.release}.`,
-    `Ran quality from design to release: Figma UX reviews cut iterations per design from ${p.iterationsBefore} to ${p.iterationsAfter}, and I approved ${p.builds} builds through TestFlight and Google Play testing and handled about half of ${p.bugReports} bug reports from ${p.testers} internal and external testers.`,
-    `Introduced weekly progress reports that cut the manager's reporting time on related projects by about ${p.reportingCut.replace("~", "")}, and created hiring test tasks and onboarding guides that cut new hires' ramp-up from ${p.rampBefore} to ${p.rampAfter.replace(" weeks", "")}.`,
-    `Shaped the company's web platform: co-proposed a shared design system so existing features carried over without rebuilding, defined how product and affiliate pages should work, and made the site faster (desktop PageSpeed ${p.pageSpeedBefore} to ${p.pageSpeedAfter}, ${p.pageWeightCut} lighter pages).`,
-    "Planned the next big step for the web platform: moving from FlutterFlow to React, so each platform gets the right tool. I agreed it with the company owner, and the team started building it before I left.",
-  ],
+  summary: `AI market analytics, ${p.place}. Product ownership of the mobile app.`,
+  highlights: [b.release, b.backlog, b.ranked, b.uxReviews, b.builds, b.bugs, b.reports, b.rampUp, b.pages, b.designSystem, b.react, b.siteSpeed],
 };
 
 // The same work at Proceedit, told for a product engineering role.
 const proceeditEngineer: Job = {
-  role: "Product & Front-End Lead",
+  role: "Full Stack Developer, promoted to Head of Application Unit",
   org: "Proceedit (fintech startup)",
   period: p.period,
   summary: `AI market analytics, ${p.place}.`,
   highlights: [
-    `Owned the CMI mobile app (AI market analytics) on the product side and led front-end delivery with a team of ${p.team} developers and designers, from first Figma screens to the App Store and Google Play in ${f.cmi.release}.`,
-    `Designed and built about ${p.screensOwn.replace("~", "")} of the app's ${p.screens} screens in light and dark themes, turning Figma designs into production screens for iOS and Android.`,
-    "Planned the new data model with the backend developer: real users, credit accounts and subscriptions instead of duplicated data.",
-    `Ran quality from design to release: Figma UX reviews cut iterations per design from ${p.iterationsBefore} to ${p.iterationsAfter}, and I approved ${p.builds} builds through TestFlight and Google Play testing and handled about half of ${p.bugReports} bug reports from ${p.testers} internal and external testers.`,
-    `Shaped the company's web platform: co-proposed a shared design system so existing features carried over without rebuilding, defined how product and affiliate pages should work, and made the site faster (desktop PageSpeed ${p.pageSpeedBefore} to ${p.pageSpeedAfter}, ${p.pageWeightCut} lighter pages).`,
-    "Planned the next big step for the web platform: moving from FlutterFlow to React, so each platform gets the right tool. I agreed it with the company owner, and the team started building it before I left.",
-    `Wrote onboarding guides, FlutterFlow tutorials and hiring test tasks that cut new hires' ramp-up from ${p.rampBefore} to ${p.rampAfter.replace(" weeks", "")}, and trained about ${p.interns.replace("~", "")} interns.`,
+    b.screens, b.backlog, b.ranked, b.api, b.dataModel, b.review, b.builds, b.bugs,
+    b.shopify, b.shopifySpeed, b.designSystem, b.react, b.lead, b.reports, b.rampUp,
   ],
 };
 
-// For the full-stack page: the same years, step by step. The last step is
-// named as in the full-stack CV, not with the official title.
+// For the full-stack page: the same years, step by step.
 const proceeditDeveloper: Job = {
-  role: "Product & Front-End Lead",
+  role: "Full Stack Developer, promoted to Head of Application Unit",
   org: "Proceedit (fintech startup)",
   period: p.period,
   summary: `AI market analytics, ${p.place}. From developer to leading the app team.`,
   roles: [
     {
-      role: "Product & Front-End Lead",
+      role: "Head of Application Unit",
       period: "Mar 2026 – Jun 2026",
       highlights: [
         "Led the app team of up to 10 people at a time, developers and three designers; about 20 people went through it over time.",
@@ -125,7 +164,7 @@ const proceeditDeveloper: Job = {
       period: "Aug 2025 – Mar 2026",
       highlights: [
         `Led the front end of the CMI mobile app in Flutter and FlutterFlow with one other designer and two other developers, and reached the first working version in December 2025, ${f.cmi.firstVersion} after the start.`,
-        "Planned the new data model with the backend developer: real users, credit accounts and subscriptions instead of duplicated data; the backend code was mostly theirs.",
+        "Created a new data model with the backend developer and put it into use: real users, credit accounts and subscriptions instead of duplicated data; the backend code was mostly theirs.",
         "Wrote usage docs and FlutterFlow tutorials so new interns could start on their own.",
       ],
     },
@@ -141,16 +180,7 @@ const proceeditDeveloper: Job = {
   ],
   highlightsLabel: "Across the whole time",
   highlights: [
-    `Designed and built about ${p.screensOwn.replace("~", "")} of the CMI app's ${p.screens} screens, in light and dark themes.`,
-    `Ran Figma UX reviews of every design: iterations per design went from ${p.iterationsBefore} to ${p.iterationsAfter}.`,
-    `Approved ${p.builds} builds through TestFlight and Google Play testing and handled about half of ${p.bugReports} bug reports from ${p.testers} internal and external testers.`,
-    "Connected the CMI screens to the backend's REST API (JSON) and checked how each call worked.",
-    "Built the purchase screens for credits and subscriptions and connected them to Apple and Google in-app purchases.",
-    "Reviewed other developers' screens and logic against the Figma designs, pixel by pixel, before release.",
-    "Reworked large parts of the company's Shopify website: theme code (Liquid), pages and animations, and the store setup with products, collections and discounts.",
-    `Audited what every page of the existing theme loaded and removed unused code, sections and CSS: desktop PageSpeed ${p.pageSpeedBefore} → ${p.pageSpeedAfter}, pages ${p.pageWeightCut} lighter.`,
-    "Planned the next big step for the web platform: moving from FlutterFlow to React, so each platform gets the right tool. I agreed it with the company owner, and the team started building it before I left.",
-    `Created hiring test tasks and onboarding guides that cut new hires' ramp-up from ${p.rampBefore} to ${p.rampAfter.replace(" weeks", "")}, and trained about ${p.interns.replace("~", "")} interns.`,
+    b.screens, b.api, b.purchases, b.review, b.builds, b.bugs, b.shopify, b.shopifySpeed, b.react, b.rampUp,
     `Built the hiring and onboarding automation for the company as my bachelor's thesis (n8n, OpenAI, Gmail / Google Workspace, Jira): HR admin time per candidate ${f.hiring.before} → ${f.hiring.after} minutes.`,
   ],
 };
@@ -160,11 +190,7 @@ const freelanceProduct: Job = {
   org: "Self-employed",
   period: `${f.freelance.since} – Present`,
   summary: "Game maps and builds for clients worldwide. Every project is a small product.",
-  highlights: [
-    `Worked with ${f.freelance.clients} clients worldwide since ${f.freelance.since} and ran every project as a small product: defined the requirements, scope, budget and timeline with the client, then took it through my own flow from idea and concept to delivery and revisions.`,
-    "Managed external stakeholders, including creator teams that publish on the official Minecraft Marketplace (Microsoft), partner studios behind MrBeast projects and server owners: agreed scope, deadlines and price in English and balanced their goals with mine.",
-    "Acted as product owner for a regular client's marketplace store: advised what to build and how to present and price it, and helped set up his marketplace profile. He now sells mainly on my advice.",
-  ],
+  highlights: [b.clients, b.stakeholders, b.store, b.tools],
 };
 
 const sayara: Job = {
@@ -175,14 +201,6 @@ const sayara: Job = {
   highlights: ["Collected and organized media data in YouScan and Excel and turned it into reports."],
 };
 
-const soucampusBullets = {
-  offer: "Defined the offer, roadmap and two revenue lines, custom orders and marketplace sales, then designed, built and launched the product on my own.",
-  growth: `Reached ${s.visitors} visitors in the ${s.visitorsPeriod} with organic traffic only (SEO and AI-search optimization), turning them into ${s.orderClients} custom-order clients and ${s.mapSales} direct map sales without any paid ads.`,
-  automation: "Removed manual work and opened the marketplace to other sellers: orders run through a Discord bot, and every uploaded map is checked automatically before it goes live.",
-  quality: `Designed the brand and the whole interface; ${s.tests} automated tests run on every push, PageSpeed ${s.pageSpeed.replace(" / ", " on desktop and ")} on mobile.`,
-  stripe: "Customers pay through Stripe; payouts to other sellers are being set up.",
-};
-
 /* ---------- Project cards ---------- */
 
 const cmiProduct: ProjectView = {
@@ -190,7 +208,7 @@ const cmiProduct: ProjectView = {
   flagship: true,
   line: "Continuous Market Insights: AI market analytics on a phone, made at Proceedit. I owned it on the product side and led the front-end delivery.",
   rows: [
-    ["Role", "Associate Product Owner, front-end lead"],
+    ["Role", "Head of Application Unit, product owner of the app"],
     ["Team", `${p.team} developers and designers`],
     ["Scope", `${p.screens} screens, light and dark theme`],
     ["Reviews", `Iterations per design ${p.iterationsBefore} → ${p.iterationsAfter}`],
@@ -209,7 +227,7 @@ const soucampusMain: ProjectView = {
     ["Business", "Two revenue lines: custom orders and marketplace sales"],
     ["Growth", `${s.visitors} visitors in 6 months, organic only, no ads`],
     ["Result", `${s.orderClients} custom-order clients, ${s.mapSales} direct map sales`],
-    ["Quality", `${s.tests} automated tests on every push, PageSpeed ${s.pageSpeed}`],
+    ["Quality", `${s.tests} automated tests on every push, PageSpeed ${s.pageSpeed} on desktop and mobile`],
     ["Payments", "Live Stripe payments"],
   ],
 };
@@ -217,7 +235,7 @@ const soucampusMain: ProjectView = {
 const hiringMain: ProjectView = {
   slug: "onboarding-automation",
   flagship: true,
-  line: "My bachelor's thesis, built for Proceedit: I found the slow part of hiring and automated the path from the application email to the first working day.",
+  line: "My bachelor's thesis, built for Proceedit: I found the slow part of hiring and automated the whole path from the first application email to the first working day in the team.",
   rows: [
     ["Problem", "HR handled every candidate by hand across email, a shared sheet and Jira"],
     ["What I did", "Interviewed HR, mapped the process, chose the tool, built the workflow"],
@@ -242,7 +260,7 @@ const soutoolsMain: ProjectView = {
   slug: "soutools",
   line: "I saw a gap in my own building tools and made a product for it: an add-on for the Axiom editor with 12 tools.",
   rows: [
-    ["Result", `A ${f.soutools.taskBefore} task takes ${f.soutools.taskAfter}; a full build ${f.soutools.buildAfter} instead of ${f.soutools.buildBefore}`],
+    ["Result", `${f.soutools.timeSaved} less time on ${f.soutools.tasks} routine building tasks; for example, ${f.soutools.taskBefore} → ${f.soutools.taskAfter}`],
     ["Users", `${f.soutools.builders} builders use it`],
     ["Next", "A public launch on Modrinth or a similar platform"],
   ],
@@ -293,7 +311,7 @@ const main: Variant = {
     { label: "Own product", value: s.visitors, context: "Organic visitors to my marketplace in 6 months, no paid ads", href: "/soucampus" },
     { label: "Clients", value: f.freelance.clients, context: `Freelance client projects since ${f.freelance.since}`, href: "#experience" },
     { label: "Automation", value: `${f.hiring.before} → ${f.hiring.after} min`, context: `HR admin time per candidate, −${f.hiring.cut}`, href: "/projects/onboarding-automation" },
-    { label: "Quality", value: s.tests, context: `Automated tests on every push to my marketplace; PageSpeed ${s.pageSpeed}`, href: "/soucampus" },
+    { label: "Quality", value: s.tests, context: `Automated tests on every push to my marketplace; PageSpeed ${s.pageSpeed} on desktop and mobile`, href: "/soucampus" },
   ],
   sections: ["numbers", "experience", "projects", "skills", "how", "about", "builds", "activity", "outside", "recommendations"],
   titles: { how: "How I work", skills: "Skills" },
@@ -301,7 +319,7 @@ const main: Variant = {
     {
       ...cmiProduct,
       line: "Continuous Market Insights: AI market analytics on a phone, made at Proceedit. I owned it on the product side, led the front end and built about half of its screens.",
-      rows: cmiProduct.rows!.map(([k, v]): [string, string] => (k === "Role" ? [k, "Product & Front-End Lead"] : [k, v])),
+      rows: cmiProduct.rows!.map(([k, v]): [string, string] => (k === "Role" ? [k, "Head of Application Unit, front end and product"] : [k, v])),
     },
     soucampusMain,
     hiringMain,
@@ -317,17 +335,9 @@ const main: Variant = {
       org: "SouCampus Builds",
       period: `${s.since} – Present`,
       summary: "Marketplace and custom-build studio for game maps.",
-      highlights: [soucampusBullets.offer, soucampusBullets.growth, soucampusBullets.automation, soucampusBullets.quality, soucampusBullets.stripe],
+      highlights: [b.offerBuilt, b.visitors, b.sales, b.orders, b.pay, b.speed, b.tests],
     },
-    {
-      ...freelanceProduct,
-      highlights: [
-        freelanceProduct.highlights[0],
-        freelanceProduct.highlights[1],
-        freelanceProduct.highlights[2],
-        `Saw a gap in my own building tools, then designed, tested and shipped SouTools, an add-on for the Axiom editor with ${f.soutools.tools} tools: a ${f.soutools.taskBefore} task now takes ${f.soutools.taskAfter}, and ${f.soutools.builders} builders already use it.`,
-      ],
-    },
+    freelanceProduct,
     sayara,
   ],
   how: [
@@ -413,12 +423,7 @@ const product: Variant = {
       org: "SouCampus Builds",
       period: `${s.since} – Present`,
       summary: "Marketplace and custom-build studio for game maps.",
-      highlights: [
-        "Defined the offer, roadmap and two revenue lines, custom orders and marketplace sales, then launched and grew a marketplace and studio for Minecraft maps on my own.",
-        soucampusBullets.growth,
-        soucampusBullets.automation,
-        soucampusBullets.stripe,
-      ],
+      highlights: [b.offerGrown, b.visitors, b.sales, b.orders, b.sellers],
     },
     freelanceProduct,
   ],
@@ -460,7 +465,7 @@ const engineering: Variant = {
   hero: {
     title: "Full-stack developer",
     subtitle: "I build web and mobile products end to end, from the database to the screen, and ship them.",
-    text: `Full-stack developer with ${p.years} at a fintech startup, where I led the front end of a ${p.screens} screen mobile app from Figma to the App Store and Google Play. On my own I built and run a marketplace on Next.js, Supabase and Stripe: ${s.tests} automated tests on every push, PageSpeed ${s.pageSpeed.replace(" / ", " on desktop and ")} on mobile.`,
+    text: `Full-stack developer with ${p.years} at a fintech startup, where I led the front end of a ${p.screens} screen mobile app from Figma to the App Store and Google Play. On my own I built and run a marketplace on Next.js, Supabase and Stripe: ${f.testsTotal} automated tests in CI, PageSpeed ${s.pageSpeed} on desktop and mobile.`,
     spec: [
       ["Role", "Full-stack developer"],
       ["Based", location],
@@ -471,7 +476,7 @@ const engineering: Variant = {
   cvHref: "/Yevhenii_Stavytskyi_Full_Stack_Developer_CV.pdf",
   metrics: [
     { label: "Tests", value: s.tests, context: "Automated tests in CI on every push to SouCampus", href: "/soucampus" },
-    { label: "Speed", value: s.pageSpeed, context: "PageSpeed on SouCampus, desktop / mobile; SEO 100", href: "/soucampus" },
+    { label: "Speed", value: s.pageSpeed, context: "PageSpeed on SouCampus: desktop, mobile and SEO", href: "/soucampus" },
     { label: "Discord bot", value: f.botcampus.tests, context: "Automated tests in BotCampus, which runs orders in Docker on my VPS", href: "/projects/botcampus" },
     { label: "Mobile app", value: p.screensOwn, context: `Screens I built myself in Flutter, out of ${p.screens}; on both stores, ${f.cmi.users} users`, href: "/projects/cmi" },
     { label: "Hackathon", value: `${f.crossdesk.days} days`, context: "From idea to a working MVP in a team of three", href: "/projects/crossdesk" },
@@ -501,18 +506,7 @@ const engineering: Variant = {
       org: "SouCampus Builds",
       period: `${s.since} – Present`,
       summary: "Marketplace and custom-build studio for game maps, built alone from the database to production.",
-      highlights: [
-        "Built a marketplace and studio for Minecraft maps on my own with Next.js (App Router), React, TypeScript and Supabase (PostgreSQL): catalog, cart, ratings, creator profiles and custom orders.",
-        "Designed the PostgreSQL schema with versioned migrations, row-level security policies and database functions that every write goes through; rate limits are stored in the database.",
-        "Set up sign-in with email, Google and Discord (OAuth), with two-step verification for admins.",
-        "Connected Stripe Checkout with a signed webhook that records orders and handles refunds and disputes.",
-        `Integrated the Discord API, linked the site and my order bot with HMAC-signed requests and replay protection, and connected my own Spring Boot scanner service (ClamAV, Docker, ${f.scanner.tests} JUnit tests) over REST.`,
-        "Built server-side checks for uploaded files: file type by content, zip-bomb and path limits, no executables inside archives; uploaded images are re-encoded on the server.",
-        "Added live in-app notifications with Supabase Realtime, moved the home page background to a Web Worker, and fixed a layout shift on the storefront by rendering the catalog on the server.",
-        `${s.tests} automated tests (Vitest) run in CI on every push; the site scores PageSpeed ${s.pageSpeed.replace(" / ", " on desktop and ")} on mobile, SEO ${s.seo}.`,
-        `Built BotCampus, a Discord bot that runs orders from the first ticket to the client's review (${f.botcampus.tests} automated tests, Docker on a VPS).`,
-        `Reached ${s.visitors} visitors in the ${s.visitorsPeriod} with organic traffic only, turning them into ${s.orderClients} custom-order clients and ${s.mapSales} direct map sales. Customers pay through Stripe.`,
-      ],
+      highlights: [b.built, b.data, b.auth, b.discord, b.pay, b.speed, b.layoutShift, b.uploads, b.realtime, b.visitors, b.sales, b.tests],
     },
     proceeditDeveloper,
     {
@@ -521,7 +515,7 @@ const engineering: Variant = {
       period: `${f.freelance.since} – Present`,
       summary: `Maps and builds for ${f.freelance.clients} clients worldwide; first paid build in ${f.freelance.since}.`,
       highlights: [
-        `Designed, tested and shipped SouTools, an add-on for the Axiom editor with ${f.soutools.tools} building tools. Every push builds a release through GitHub Actions and the add-on updates itself: a ${f.soutools.taskBefore} task now takes ${f.soutools.taskAfter}, and ${f.soutools.builders} builders use it.`,
+        b.tools,
         `Built maps and structures for ${f.freelance.clients} clients worldwide: server owners such as Luckycraft, GuardiumMC, RamboMC, BreadBuilds and AstroSMP, creator teams that publish on the official Minecraft Marketplace (Microsoft) and studios behind MrBeast projects.`,
         "Agreed requirements, scope, budget and timeline with each client in English, then took every project from concept to delivery and revisions.",
       ],
@@ -532,7 +526,7 @@ const engineering: Variant = {
     { title: "Access rules in the database", text: "On SouCampus and Crossdesk the database itself decides who reads and changes each row (row-level security), not only the front end." },
     { title: "Tests on every push", text: `${s.tests} automated tests on SouCampus and ${f.botcampus.tests} on BotCampus, ${f.testsTotal} across my projects, run in GitHub Actions on every push.` },
     { title: "Fail closed", text: "If the file scanner is down, an upload is rejected rather than quietly let through. A double click in the bot cannot confirm a payment twice." },
-    { title: "Measure after release", text: `I check PageSpeed and SEO after each release: ${s.pageSpeed} and SEO ${s.seo} on SouCampus.` },
+    { title: "Measure after release", text: `I check PageSpeed and SEO after each release: ${s.pageSpeed} on desktop, mobile and SEO on SouCampus.` },
   ],
   about: [
     "I got my first paid Minecraft build in 2018, and years of briefs, deadlines and revisions taught me to deliver what the client actually asked for.",
