@@ -49,10 +49,8 @@ export const facts = {
     orderClients: "9",
     mapSales: "5",
     tests: "450+",
-    // PageSpeed Insights, 22.12.2026, after the home page got faster (soucampusWeb docs/PERF.md).
+    // Desktop, mobile and SEO: PageSpeed Insights, 22.12.2026 15:26, screenshots on /soucampus.
     pageSpeed: "100",
-    pageSpeedMobile: "99",
-    seo: "100",
   },
   botcampus: { tests: "200+", orders: "3" },
   scanner: { tests: "40+" },

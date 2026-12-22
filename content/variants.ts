@@ -85,7 +85,7 @@ const b = {
   auth: "Added sign-in with email, Google and Discord (OAuth), plus two-step verification for admins.",
   discord: "Integrated the Discord API and linked the site to my Discord order bot (Node.js, SQLite, Docker on a Linux VPS) through an HMAC-signed bridge with replay protection.",
   pay: "Made payments reliable with Stripe Checkout: a signed webhook records each order and handles refunds and disputes.",
-  speed: `Scored PageSpeed ${s.pageSpeed} on desktop, ${s.pageSpeedMobile} on mobile and ${s.seo} for SEO.`,
+  speed: `Scored PageSpeed ${s.pageSpeed} on desktop, mobile and SEO.`,
   uploads: "Secured file uploads with type checks by content and limits against zip bombs and unsafe paths.",
   realtime: "Built live in-app notifications with Supabase Realtime.",
   visitors: `Grew it to ${s.visitors} visitors in 6 months with organic traffic only (SEO and AI-search optimization), plus ${s.orderClients} custom-order clients and ${s.mapSales} direct map sales.`,
@@ -228,7 +228,7 @@ const soucampusMain: ProjectView = {
     ["Business", "Two revenue lines: custom orders and marketplace sales"],
     ["Growth", `${s.visitors} visitors in 6 months, organic only, no ads`],
     ["Result", `${s.orderClients} custom-order clients, ${s.mapSales} direct map sales`],
-    ["Quality", `${s.tests} automated tests on every push, PageSpeed ${s.pageSpeed} on desktop, ${s.pageSpeedMobile} on mobile`],
+    ["Quality", `${s.tests} automated tests on every push, PageSpeed ${s.pageSpeed} on desktop and mobile`],
     ["Payments", "Live Stripe payments"],
   ],
 };
@@ -312,7 +312,7 @@ const main: Variant = {
     { label: "Own product", value: s.visitors, context: "Organic visitors to my marketplace in 6 months, no paid ads", href: "/soucampus" },
     { label: "Clients", value: f.freelance.clients, context: `Freelance clients worldwide since ${f.freelance.since}`, href: "#experience" },
     { label: "Automation", value: `${f.hiring.before} → ${f.hiring.after} min`, context: `HR admin time per candidate, −${f.hiring.cut}`, href: "/projects/onboarding-automation" },
-    { label: "Quality", value: s.tests, context: `Automated tests on every push to my marketplace; PageSpeed ${s.pageSpeed} on desktop, ${s.pageSpeedMobile} on mobile`, href: "/soucampus" },
+    { label: "Quality", value: s.tests, context: `Automated tests on every push to my marketplace; PageSpeed ${s.pageSpeed} on desktop and mobile`, href: "/soucampus" },
   ],
   sections: ["numbers", "experience", "projects", "skills", "how", "about", "builds", "activity", "outside", "recommendations"],
   titles: { how: "How I work", skills: "Skills" },
@@ -466,7 +466,7 @@ const engineering: Variant = {
   hero: {
     title: "Full-stack developer",
     subtitle: "I build web and mobile products end to end, from the database to the screen, and ship them.",
-    text: `Full-stack developer with ${p.years} at a fintech startup, where I built about ${p.screensOwn.replace("~", "")} screens of a mobile app now on the App Store and Google Play and connected them to a REST API. I built and run my own marketplace end to end with Next.js, TypeScript, PostgreSQL and Stripe: ${f.testsTotal} automated tests in CI, PageSpeed ${s.pageSpeed} on desktop and ${s.pageSpeedMobile} on mobile.`,
+    text: `Full-stack developer with ${p.years} at a fintech startup, where I built about ${p.screensOwn.replace("~", "")} screens of a mobile app now on the App Store and Google Play and connected them to a REST API. I built and run my own marketplace end to end with Next.js, TypeScript, PostgreSQL and Stripe: ${f.testsTotal} automated tests in CI, PageSpeed ${s.pageSpeed} on desktop and mobile.`,
     spec: [
       ["Role", "Full-stack developer"],
       ["Based", location],
@@ -477,7 +477,7 @@ const engineering: Variant = {
   cvHref: "/Yevhenii_Stavytskyi_Full_Stack_Developer_CV.pdf",
   metrics: [
     { label: "Tests", value: s.tests, context: "Automated tests in CI on every push to SouCampus", href: "/soucampus" },
-    { label: "Speed", value: `${s.pageSpeed} / ${s.pageSpeedMobile}`, context: `PageSpeed on SouCampus, desktop / mobile; SEO ${s.seo}`, href: "/soucampus" },
+    { label: "Speed", value: s.pageSpeed, context: "PageSpeed on SouCampus: desktop, mobile and SEO", href: "/soucampus" },
     { label: "Discord bot", value: f.botcampus.tests, context: "Automated tests in BotCampus, which runs orders in Docker on my VPS", href: "/projects/botcampus" },
     { label: "Mobile app", value: p.screensOwn, context: `Screens I built myself in Flutter, out of ${p.screens}; on both stores, ${f.cmi.users} users`, href: "/projects/cmi" },
     { label: "Hackathon", value: `${f.crossdesk.days} days`, context: "From idea to a working MVP in a team of three", href: "/projects/crossdesk" },
@@ -527,7 +527,7 @@ const engineering: Variant = {
     { title: "Access rules in the database", text: "On SouCampus and Crossdesk the database itself decides who reads and changes each row (row-level security), not only the front end." },
     { title: "Tests on every push", text: `${s.tests} automated tests on SouCampus and ${f.botcampus.tests} on BotCampus, ${f.testsTotal} across my projects, run in GitHub Actions on every push.` },
     { title: "Fail closed", text: "If the file scanner is down, an upload is rejected rather than quietly let through. A double click in the bot cannot confirm a payment twice." },
-    { title: "Measure after release", text: `I check PageSpeed and SEO after each release: SouCampus has ${s.pageSpeed} on desktop, ${s.pageSpeedMobile} on mobile and ${s.seo} for SEO.` },
+    { title: "Measure after release", text: `I check PageSpeed and SEO after each release: ${s.pageSpeed} on desktop, mobile and SEO on SouCampus.` },
   ],
   about: [
     "I got my first paid Minecraft build in 2018, and years of briefs, deadlines and revisions taught me to deliver what the client actually asked for.",

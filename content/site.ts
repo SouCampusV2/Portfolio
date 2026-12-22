@@ -190,7 +190,7 @@ export const site = {
         ["Stack", "Next.js, TypeScript, Supabase (PostgreSQL, RLS), Stripe, Vercel"],
         ["Checked", "Security audit: RLS policies, Stripe webhook signatures, file uploads"],
         ["Tests", "450+ automated tests in CI on every push"],
-        ["Speed", "PageSpeed 100 on desktop, 99 on mobile, SEO 100"],
+        ["Speed", "PageSpeed 100 on desktop, mobile and SEO"],
         ["Payments", "Live Stripe payments"],
         ["Result", "9 custom-order clients, 5 maps sold directly"],
       ],
@@ -419,7 +419,7 @@ export const site = {
         "Customers pay through Stripe; payouts to other sellers are being set up.",
         "Ran a security audit before the relaunch: row-level security policies, Stripe webhook signatures and file uploads.",
         "450+ automated tests run in CI on every push.",
-        "PageSpeed 100 on desktop, 99 on mobile and 100 for SEO in production.",
+        "PageSpeed 100 on desktop, mobile and SEO in production.",
         "9 custom-order clients in the first 6 months; 5 maps sold directly.",
       ],
       tech: ["TypeScript", "Next.js", "React", "Node.js", "Tailwind CSS", "Motion", "Supabase (PostgreSQL)", "Stripe", "Google Analytics", "REST APIs", "GitHub", "Vercel"],
@@ -1167,7 +1167,7 @@ export const site = {
     facts: [
       { label: "Role", value: "Founder & sole developer" },
       { label: "Timeline", value: "Jun 2026 – Present" },
-      { label: "PageSpeed", value: "100 desktop, 99 mobile" },
+      { label: "PageSpeed", value: "100 desktop and mobile" },
       { label: "Status", value: "Live, with Stripe payments" },
     ],
     sections: [
@@ -1209,8 +1209,8 @@ export const site = {
       {
         heading: "Performance",
         body: [
-          "Speed is part of the product: SouCampus scores 100 on desktop, 99 on mobile and 100 for SEO on Google PageSpeed, last checked on 22 December 2026.",
-          "The reports below are from an earlier run, on 16 November 2026, with the same scores. Accessibility 96, best practices 100 and SEO 100 on both. Scores move a few points between runs.",
+          "Speed is part of the product: SouCampus scores 100 on Google PageSpeed on desktop, on mobile and for SEO.",
+          "The reports below are from PageSpeed Insights, run on 22 December 2026. Accessibility 96, best practices 100 and SEO 100 on both. Scores move a few points between runs.",
         ],
       },
       {
@@ -1235,14 +1235,14 @@ export const site = {
     // Proof for the Performance section. Re-shoot when the site changes.
     lighthouse: [
       {
-        src: "/projects/soucampus-lh-desktop.webp",
+        src: "/projects/soucampus-lh-desktop-2026-12.webp",
         alt: "PageSpeed Insights report for soucampus.online, desktop: performance 100, accessibility 96, best practices 100, SEO 100",
         caption: "Desktop · Performance 100 · Accessibility 96 · Best practices 100 · SEO 100",
       },
       {
-        src: "/projects/soucampus-lh-mobile.webp",
-        alt: "PageSpeed Insights report for soucampus.online, mobile: performance 99, accessibility 96, best practices 100, SEO 100",
-        caption: "Mobile · Performance 99 · Accessibility 96 · Best practices 100 · SEO 100",
+        src: "/projects/soucampus-lh-mobile-2026-12.webp",
+        alt: "PageSpeed Insights report for soucampus.online, mobile: performance 100, accessibility 96, best practices 100, SEO 100",
+        caption: "Mobile · Performance 100 · Accessibility 96 · Best practices 100 · SEO 100",
       },
     ],
     gallery: [
