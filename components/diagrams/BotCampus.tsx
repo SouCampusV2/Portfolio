@@ -25,7 +25,7 @@ import { Chain, Frame, Lane, Module, TriggerNote } from "./parts";
 /** The path of one order. Tags are the real ticket statuses in the database. */
 export function BotCampusOrderFlow() {
   return (
-    <Frame label="The path of one order in Discord. The client opens a ticket and fills the order form; status form. Submit order opens it to builders; status open. Builders send quotes; the client accepts one; status assigned. A manager confirms the payment; status paid. The work is marked complete; status completed. The client leaves one review. Closing archives the channel and deletes it after 48 hours; status closed.">
+    <Frame label="The path of one order in Discord. The client opens a ticket and fills the order form; status form. Submit order opens it to builders; status open. Builders send quotes; the client accepts one; status assigned. A manager confirms the payment; status paid. The work is marked complete; status completed. The client has two days to post a review. Closing archives the channel and deletes it after 48 hours; status closed.">
       <div className="space-y-3">
         <Module index="01" title="Order" note="Client · builders · manager">
           <Chain
@@ -44,7 +44,7 @@ export function BotCampusOrderFlow() {
               { label: "Manager confirms payment", icon: CreditCard, tag: "paid" },
               { label: "Builder works; deadline reminders", icon: Hammer },
               { label: "Marked complete", icon: CheckCircle, tag: "completed" },
-              { label: "Client leaves one review", icon: Star },
+              { label: "Client has 2 days to post a review", icon: Star },
               { label: "Closed: archived, deleted after 48 h", icon: Archive, tag: "closed" },
             ]}
           />
@@ -61,7 +61,7 @@ export function BotCampusOrderFlow() {
 /** What happens on one button press, and what reacts to it. */
 export function BotCampusSystem() {
   return (
-    <Frame label="What happens on one button press. Discord sends the click; the router finds the handler by the button's ID. The handler checks who pressed it, moves the ticket to the next status with one database update, answers within three seconds and only then does the slow work. A status change is an event: the order card, the staff log, the transcript and the client roles react to it. With the client's consent, reviews and portfolio drafts go to soucampus.online through a signed queue with retries; the website posts new maps back to Discord.">
+    <Frame label="What happens on one button press. Discord sends the click; the router finds the handler by the button's ID. The handler checks who pressed it, moves the ticket to the next status with one database update, answers within three seconds and only then does the slow work. A status change is an event: the order card, the staff log, the transcript and the client roles react to it. Every two minutes the bot sends the list of server members to soucampus.online in a signed request, and people with a linked account get the Verified role; the website posts new maps back to Discord.">
       <div className="space-y-3">
         <Module index="01" title="One button press" note="Every button is a public door: the check comes first">
           <Chain
@@ -95,10 +95,10 @@ export function BotCampusSystem() {
             <Lane label="To the site">
               <Chain
                 nodes={[
-                  { label: "Client agrees to share", icon: CheckCircle, trigger: true },
-                  { label: "Queued in the database", tech: "SQLite" },
-                  { label: "Signed request, retries with back-off", icon: ShieldCheck },
-                  { label: "Review or portfolio draft on the site", tech: "Next.js" },
+                  { label: "Who is on the server, every 2 minutes", tech: "Discord", trigger: true },
+                  { label: "Signed request with a time stamp", icon: ShieldCheck },
+                  { label: "Site finds linked accounts", tech: "Next.js" },
+                  { label: "Verified role and free maps", icon: UserCheck },
                 ]}
               />
             </Lane>
