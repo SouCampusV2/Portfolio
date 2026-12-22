@@ -1188,7 +1188,7 @@ export const site = {
       {
         heading: "Performance",
         body: [
-          "Speed is part of the product: SouCampus scores 100 on Google PageSpeed on desktop, on mobile and for SEO.",
+          "Speed is part of the product: SouCampus scores 100 on Google PageSpeed on desktop and 100 for SEO.",
           "The reports below are from PageSpeed Insights, run on 16 November 2026. Accessibility 96, best practices 100 and SEO 100 on both. Scores move a few points between runs.",
         ],
       },
