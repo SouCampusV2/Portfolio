@@ -95,7 +95,7 @@ const b = {
   // Proceedit
   screens: `Built about ${p.screensOwn.replace("~", "")} of the ${p.screens} screens of the CMI mobile app (AI market analytics) in light and dark themes, from Figma to the App Store and Google Play in ${f.cmi.release}; first working version in ${f.cmi.firstVersion}, ${f.cmi.users} registered users.`,
   release: `Took the CMI mobile app (AI market analytics) from first Figma screens to the App Store and Google Play in ${f.cmi.release} with a team of ${p.team} developers and designers; first working version in ${f.cmi.firstVersion}, ${f.cmi.users} registered users.`,
-  api: "Connected the screens to the backend's REST API, later moved to GraphQL.",
+  api: "Connected the app's screens to the backend's REST API, later moved to GraphQL.",
   purchases: "Built the in-app purchase screens for credits and subscriptions with Apple and Google payments.",
   dataModel: "Created a new data model with the backend developer and put it into use, removing duplicated user data.",
   review: `Reviewed other developers' screens and logic against Figma pixel by pixel, cutting design iterations from ${p.iterationsBefore} to ${p.iterationsAfter}.`,
@@ -108,11 +108,11 @@ const b = {
   shopifySpeed: `Raised desktop PageSpeed of that site from ${p.pageSpeedBefore} to ${p.pageSpeedAfter} and made its pages ${p.pageWeightCut} lighter by auditing what each page loaded and removing unused code and CSS.`,
   siteSpeed: `Raised desktop PageSpeed of the company's website from ${p.pageSpeedBefore} to ${p.pageSpeedAfter}, with pages ${p.pageWeightCut} lighter.`,
   pages: "Defined how product and affiliate pages of the company's web platform should work.",
-  designSystem: "Co-proposed a shared design system for the website and the new platform, so existing features carried over.",
+  designSystem: "Co-proposed one shared design system for the company's future website, its social media posts and the AI fintech app.",
   react: "Planned the move of the company's web platform from FlutterFlow to React and started it with the team.",
-  lead: `Led a team of ${p.team} developers and designers.`,
+  lead: `Led a team of ${p.team} developers and designers, worked directly with up to 10 people at a time and coordinated the work with other units.`,
   reports: `Cut the manager's reporting time by about ${p.reportingCut.replace("~", "")} with weekly progress reports.`,
-  rampUp: `Cut new hires' ramp-up from ${p.rampBefore} to ${p.rampAfter.replace(" weeks", "")} with onboarding guides and hiring test tasks.`,
+  rampUp: `Cut new hires' ramp-up from ${p.rampBefore} to ${p.rampAfter.replace(" weeks", "")} with FlutterFlow tutorials, onboarding guides and hiring test tasks.`,
   // Freelance
   tools: `Cut the time of ${f.soutools.tasks} routine building tasks by ${f.soutools.timeSaved} with SouTools, my Java add-on with ${f.soutools.tools} tools, used by ${f.soutools.builders} builders.`,
   clients: `Ran projects for ${f.freelance.clients} clients worldwide, from requirements, scope, budget and timeline to delivery and revisions.`,
@@ -127,7 +127,7 @@ const proceeditProduct: Job = {
   org: "Proceedit (fintech startup)",
   period: p.period,
   summary: `AI market analytics, ${p.place}. Product ownership of the mobile app.`,
-  highlights: [b.release, b.backlog, b.ranked, b.uxReviews, b.builds, b.bugs, b.reports, b.rampUp, b.pages, b.designSystem, b.react, b.siteSpeed],
+  highlights: [b.release, b.backlog, b.uxReviews, b.reports, b.ranked, b.rampUp, b.builds, b.bugs, b.pages, b.react, b.designSystem, b.siteSpeed],
 };
 
 // The same work at Proceedit, told for a product engineering role.
@@ -137,8 +137,8 @@ const proceeditEngineer: Job = {
   period: p.period,
   summary: `AI market analytics, ${p.place}.`,
   highlights: [
-    b.screens, b.backlog, b.ranked, b.api, b.dataModel, b.review, b.builds, b.bugs,
-    b.shopify, b.shopifySpeed, b.designSystem, b.react, b.lead, b.reports, b.rampUp,
+    b.screens, b.backlog, b.lead, b.review, b.dataModel, b.api, b.ranked, b.react,
+    b.shopify, b.shopifySpeed, b.designSystem, b.builds, b.bugs, b.reports, b.rampUp,
   ],
 };
 
@@ -179,7 +179,7 @@ const proceeditDeveloper: Job = {
   ],
   highlightsLabel: "Across the whole time",
   highlights: [
-    b.screens, b.api, b.purchases, b.review, b.builds, b.bugs, b.shopify, b.shopifySpeed, b.react, b.rampUp,
+    b.screens, b.api, b.purchases, b.review, b.shopify, b.shopifySpeed, b.react, b.builds, b.bugs, b.rampUp,
     `Built the hiring and onboarding automation for the company as my bachelor's thesis (n8n, OpenAI, Gmail / Google Workspace, Jira): HR admin time per candidate ${f.hiring.before} → ${f.hiring.after} minutes.`,
   ],
 };
@@ -334,7 +334,7 @@ const main: Variant = {
       org: "SouCampus Builds",
       period: `${s.since} – Present`,
       summary: "Marketplace and custom-build studio for game maps.",
-      highlights: [b.offerBuilt, b.visitors, b.orders, b.pay, b.speed, b.tests],
+      highlights: [b.offerBuilt, b.visitors, b.speed, b.tests, b.pay, b.orders],
     },
     freelanceProduct,
     sayara,
@@ -505,7 +505,7 @@ const engineering: Variant = {
       org: "SouCampus Builds",
       period: `${s.since} – Present`,
       summary: "Marketplace and custom-build studio for game maps, built alone from the database to production.",
-      highlights: [b.built, b.data, b.auth, b.discord, b.pay, b.speed, b.layoutShift, b.uploads, b.realtime, b.visitors, b.tests],
+      highlights: [b.built, b.data, b.pay, b.speed, b.tests, b.visitors, b.discord, b.auth, b.layoutShift, b.uploads, b.realtime],
     },
     proceeditDeveloper,
     {
