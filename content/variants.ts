@@ -1,10 +1,11 @@
 /**
- * The portfolio has three home pages with the same facts and a different
+ * The portfolio has four home pages with the same facts and a different
  * emphasis: what comes first, which projects lead, which details are open.
  *
  *   /e   product & software engineering
  *   /p   product ownership first
  *   /f   engineering first
+ *   /s   technical and customer support
  *
  * "/" keeps the earlier home page (content/legacy-home.ts).
  *
@@ -13,10 +14,10 @@
  * track (CVs of 22.12.2026).
  */
 import { facts as f } from "./facts";
-import { site, type Job, type Metric } from "./site";
+import { site, type Job, type Language, type Metric } from "./site";
 import type { HomePath } from "./homes";
 
-export type VariantId = "main" | "product" | "engineering";
+export type VariantId = "main" | "product" | "engineering" | "support";
 
 export type SectionId =
   | "numbers"
@@ -60,6 +61,8 @@ export type Variant = {
   how?: { title: string; text: string }[];
   skills?: { title: string; items: string[] }[];
   about: string[];
+  /** Only where the levels differ from site.languages. */
+  languages?: Language[];
   contactText: string;
   /** Only the main page is listed for search engines. */
   index: boolean;
@@ -150,12 +153,11 @@ const proceeditDeveloper: Job = {
   summary: `AI market analytics, ${p.place}. From developer to leading the app team.`,
   roles: [
     {
-      role: "Product & Front-End Lead",
+      role: "Head of Application Unit",
       period: "Mar 2026 – Jun 2026",
       highlights: [
-        "Led the app team of up to 10 people at a time, developers and three designers; about 20 people went through it over time.",
+        b.lead,
         `Took the CMI app live on the App Store and Google Play in ${f.cmi.release}; it has ${f.cmi.users} registered users.`,
-        "Worked every day with designers, developers, business, marketing and the CEO to agree what the team builds next.",
       ],
     },
     {
@@ -197,7 +199,7 @@ const sayara: Job = {
   org: "Sayara International",
   period: "Apr 2023 – Oct 2023",
   summary: "Remote. Reports on narratives about the war in Ukraine, from media data.",
-  highlights: ["Collected and organized media data in YouScan and Excel and turned it into reports."],
+  highlights: ["Collected, cleaned and organized media data in Excel and YouScan and turned it into regular reports."],
 };
 
 /* ---------- Project cards ---------- */
@@ -277,14 +279,14 @@ const botcampusMain: ProjectView = {
 
 const websiteMain: ProjectView = {
   slug: "proceedit-website",
-  line: "The company website on Shopify, made with the team: a shared design system with the new platform, product and affiliate page logic, and a faster site.",
+  line: "The company website on Shopify, made with the team: one shared design system, product and affiliate page logic, and a faster site.",
   rows: [
     ["Role", "Co-author: design system idea, page logic, front end"],
     ["Result", `Desktop PageSpeed ${p.pageSpeedBefore} → ${p.pageSpeedAfter}, page weight −${p.pageWeightCut}`],
   ],
 };
 
-/* ---------- The three pages ---------- */
+/* ---------- The four pages ---------- */
 
 const main: Variant = {
   id: "main",
@@ -308,7 +310,7 @@ const main: Variant = {
     { label: "Mobile app", value: p.screens, context: `Screens in an AI analytics app on the App Store and Google Play, ${f.cmi.users} users`, href: "/projects/cmi" },
     { label: "UX reviews", value: `${p.iterationsBefore} → ${p.iterationsAfter}`, context: "Design iterations per screen after Figma reviews", href: "/projects/cmi" },
     { label: "Own product", value: s.visitors, context: "Organic visitors to my marketplace in 6 months, no paid ads", href: "/soucampus" },
-    { label: "Clients", value: f.freelance.clients, context: `Freelance client projects since ${f.freelance.since}`, href: "#experience" },
+    { label: "Clients", value: f.freelance.clients, context: `Freelance clients worldwide since ${f.freelance.since}`, href: "#experience" },
     { label: "Automation", value: `${f.hiring.before} → ${f.hiring.after} min`, context: `HR admin time per candidate, −${f.hiring.cut}`, href: "/projects/onboarding-automation" },
     { label: "Quality", value: s.tests, context: `Automated tests on every push to my marketplace; PageSpeed ${s.pageSpeed} on desktop and mobile`, href: "/soucampus" },
   ],
@@ -348,7 +350,7 @@ const main: Variant = {
   skills: [
     {
       title: "Product",
-      items: ["Roadmaps", "Product discovery", "User stories", "Backlog prioritization", "User testing", "MVP scoping", "Release planning", "Presenting outcomes", "Agile and Scrum", "Jira", "Confluence", "Google Analytics", "SQL", "SEO"],
+      items: ["Roadmaps", "Product discovery", "User stories", "Backlog prioritization", "User testing", "A/B testing", "MVP scoping", "Release planning", "Presenting outcomes", "Agile and Scrum", "Jira", "Confluence", "Slack", "Notion", "Linear", "Google Analytics", "SQL", "SEO"],
     },
     {
       title: "Design",
@@ -356,7 +358,7 @@ const main: Variant = {
     },
     {
       title: "Engineering & AI",
-      items: ["TypeScript", "React", "Next.js", "Node.js", "Tailwind CSS", "Supabase", "PostgreSQL", "Stripe", "Webhooks", "REST APIs", "Vercel", "GitHub Actions", "Vitest", "FlutterFlow", "Flutter", "Claude Code", "n8n", "AI agents", "Java"],
+      items: ["TypeScript", "React", "Next.js", "Node.js", "Tailwind CSS", "Supabase", "PostgreSQL", "Stripe", "Webhooks", "REST APIs", "GraphQL", "Docker", "Vercel", "GitHub Actions", "Vitest", "FlutterFlow", "Flutter", "Claude Code", "n8n", "AI agents", "Java"],
     },
   ],
   about: [
@@ -377,7 +379,7 @@ const product: Variant = {
   hero: {
     title: "Product Owner",
     subtitle: "I turn stakeholder requests into a clear backlog and take the product from first Figma screens to release.",
-    text: `Product Owner with ${p.years} at a fintech startup and hands-on design and front-end skills. Led front-end delivery of a ${p.screens} screen AI analytics app from Figma to the App Store and Google Play, cutting design iterations from ${p.iterationsBefore} to ${p.iterationsAfter} through UX reviews. Launched my own marketplace solo and delivered ${f.freelance.clients} freelance client projects.`,
+    text: `Product Owner with ${p.years} at a fintech startup and hands-on design and front-end skills. Led front-end delivery of a ${p.screens} screen AI analytics app from Figma to the App Store and Google Play, cutting design iterations from ${p.iterationsBefore} to ${p.iterationsAfter} through UX reviews. Launched my own marketplace solo and delivered projects for ${f.freelance.clients} freelance clients.`,
     spec: [
       ["Role", "Product Owner"],
       ["Based", location],
@@ -391,7 +393,7 @@ const product: Variant = {
     { label: "UX reviews", value: `${p.iterationsBefore} → ${p.iterationsAfter}`, context: "Design iterations per screen after Figma reviews", href: "/projects/cmi" },
     { label: "Onboarding", value: `${p.rampBefore.replace(" weeks", "")} → ${p.rampAfter.replace(" weeks", "")}`, context: "Weeks until new hires work on their own, after the test tasks and guides I made", href: "#experience" },
     { label: "Own product", value: s.visitors, context: "Organic visitors to my marketplace in 6 months, no paid ads", href: "/soucampus" },
-    { label: "Clients", value: f.freelance.clients, context: `Freelance client projects since ${f.freelance.since}`, href: "#experience" },
+    { label: "Clients", value: f.freelance.clients, context: `Freelance clients worldwide since ${f.freelance.since}`, href: "#experience" },
     { label: "Automation", value: `${f.hiring.before} → ${f.hiring.after} min`, context: `HR admin time per candidate, −${f.hiring.cut}`, href: "/projects/onboarding-automation" },
   ],
   sections: ["numbers", "experience", "projects", "skills", "how", "about", "outside", "recommendations"],
@@ -435,7 +437,7 @@ const product: Variant = {
   skills: [
     {
       title: "Product & delivery",
-      items: ["Roadmaps", "Product discovery", "User stories", "Backlog prioritization", "User testing", "MVP scoping", "Release planning", "Presenting outcomes", "Agile and Scrum", "Jira", "Confluence", "Google Analytics", "SQL", "SEO"],
+      items: ["Roadmaps", "Product discovery", "User stories", "Backlog prioritization", "User testing", "A/B testing", "MVP scoping", "Release planning", "Presenting outcomes", "Agile and Scrum", "Jira", "Confluence", "Slack", "Notion", "Linear", "Google Analytics", "SQL", "SEO"],
     },
     {
       title: "UX & UI design",
@@ -464,7 +466,7 @@ const engineering: Variant = {
   hero: {
     title: "Full-stack developer",
     subtitle: "I build web and mobile products end to end, from the database to the screen, and ship them.",
-    text: `Full-stack developer with ${p.years} at a fintech startup, where I led the front end of a ${p.screens} screen mobile app from Figma to the App Store and Google Play. On my own I built and run a marketplace on Next.js, Supabase and Stripe: ${f.testsTotal} automated tests in CI, PageSpeed ${s.pageSpeed} on desktop and mobile.`,
+    text: `Full-stack developer with ${p.years} at a fintech startup, where I built about ${p.screensOwn.replace("~", "")} screens of a mobile app now on the App Store and Google Play and connected them to a REST API. I built and run my own marketplace end to end with Next.js, TypeScript, PostgreSQL and Stripe: ${f.testsTotal} automated tests in CI, PageSpeed ${s.pageSpeed} on desktop and mobile.`,
     spec: [
       ["Role", "Full-stack developer"],
       ["Based", location],
@@ -536,7 +538,153 @@ const engineering: Variant = {
   index: false,
 };
 
-export const variants: Record<VariantId, Variant> = { main, product, engineering };
+/** Bullets, titles and skills follow the support CV of 22.12.2026. */
+const support: Variant = {
+  id: "support",
+  path: "/s",
+  role: "Technical & Customer Support Specialist",
+  description: `Technical and customer support specialist: ${f.freelance.years} years of working with clients, ticket handling, bug reports, logs and databases. Tallinn, EU Remote.`,
+  hero: {
+    title: "Technical & customer support specialist",
+    subtitle: `${f.freelance.years} years of working with clients. I find the technical cause of a problem myself.`,
+    text: `I have worked with ${f.freelance.clients} clients worldwide and as a manager in ${f.freelance.studios} Minecraft studios. At a fintech startup I handled about half of ${p.bugReports} bug reports for a mobile app. I also built and run my own online shop, so I can follow a problem from the customer's message to the logs and the database.`,
+    spec: [
+      ["Role", "Technical & customer support"],
+      ["Based", location],
+      ["Support", "Tickets, chat, bug reports, guides"],
+      ["Technical", "Logs, SQL, REST APIs, DevTools"],
+    ],
+  },
+  cvHref: "/Yevhenii_Stavytskyi_Technical_Customer_Support_CV.pdf",
+  metrics: [
+    { label: "Clients", value: f.freelance.clients, context: `Clients worldwide since ${f.freelance.since}, all in English`, href: "#experience" },
+    { label: "Reply time", value: f.freelance.replyTime, context: "Average time to answer a client's message", href: "#experience" },
+    { label: "Studios", value: f.freelance.studios, context: "Minecraft studios where I worked as a manager, my own included", href: "#experience" },
+    { label: "Bug reports", value: "About half", context: `Of ${p.bugReports} bug reports from ${p.testers} testers of a mobile app, handled by me`, href: "/projects/cmi" },
+    { label: "Testing", value: p.builds, context: "Builds tested and approved on iOS and Android before release", href: "/projects/cmi" },
+    { label: "Training", value: `${p.rampBefore.replace(" weeks", "")} → ${p.rampAfter}`, context: `Ramp-up of new hires with my guides; about ${p.interns.replace("~", "")} interns trained`, href: "#experience" },
+    { label: "Automation", value: `${f.hiring.before} → ${f.hiring.after} min`, context: "HR time per candidate, in testing", href: "/projects/onboarding-automation" },
+  ],
+  sections: ["numbers", "experience", "projects", "skills", "how", "about"],
+  titles: { how: "How I work", skills: "Skills" },
+  projects: [
+    {
+      slug: "botcampus",
+      flagship: true,
+      line: "A ticket system in Discord. It takes each custom order from the first ticket to the client's review.",
+      rows: [
+        ["My part", "Built it alone and run it on my own server"],
+        ["Flow", "Ticket → order form → builder quotes → client picks a builder → payment confirmed → delivery → review"],
+        ["Status", "Every ticket has one clear status"],
+        ["Access", "Each button checks who pressed it: the client of this ticket or a manager"],
+        ["Result", `${f.botcampus.orders} orders handled through the bot so far`],
+      ],
+    },
+    {
+      slug: "soucampus",
+      flagship: true,
+      line: "My own online shop for game maps. I built it alone and support its customers myself.",
+      rows: [
+        ["Role", "Founder & Customer Support"],
+        ["Support", "Questions about orders, sign-in, payments, downloads and delivery"],
+        ["Accounts", "Email, Google and Discord sign-in; two-step verification for admins"],
+        ["Payments", "Live Stripe payments; a signed webhook records each order"],
+        ["Refunds", "Refunds and disputes handled through Stripe"],
+        ["Result", `${s.orderClients} custom-order clients, ${s.mapSales} direct map sales`],
+      ],
+    },
+    {
+      slug: "onboarding-automation",
+      line: "My bachelor's thesis, built for Proceedit: a workflow that takes a candidate from the first application email to the first working day in the team.",
+      rows: [
+        ["Problem", "HR handled every candidate by hand across email, a shared sheet and Jira"],
+        ["Result", `HR time per candidate ${f.hiring.before} → ${f.hiring.after} minutes in testing`],
+        ["Built with", "n8n, OpenAI, Gmail, Calendar, Drive, Sheets, Jira"],
+      ],
+    },
+    {
+      slug: "cmi",
+      line: "Continuous Market Insights: AI market analytics on a phone, made at Proceedit. I tested the builds and handled bug reports.",
+      rows: [
+        ["Testing", `${p.builds} builds tested and approved on iOS and Android`],
+        ["Bug reports", `About half of ${p.bugReports} reports from ${p.testers} internal and external testers`],
+        ["Priorities", "Set in Jira: I fixed bugs and passed the rest to the right developer"],
+        ["Shipped", `App Store and Google Play, ${f.cmi.release}`],
+      ],
+    },
+  ],
+  experience: [
+    {
+      role: "Client & Project Manager",
+      org: "Minecraft Studios and Freelance",
+      period: `${f.freelance.since} – Present`,
+      summary: "Game maps and builds for clients worldwide.",
+      highlights: [
+        `Worked with ${f.freelance.clients} clients worldwide in English: found out what each one needed, agreed scope, price, discounts and deadlines, and stayed in touch until delivery and revisions.`,
+        `Answered client messages in ${f.freelance.replyTime.replace("~", "about ")} on average, on a flexible schedule without fixed shifts.`,
+        `Worked as a manager in ${f.freelance.studios} Minecraft studios, including my own: managed client tickets, negotiated with customers and kept orders on deadline.`,
+        "Solved problems with unhappy clients calmly in chat, by finding out what was wrong and agreeing on a fix.",
+        "Worked with demanding customers, including creator teams on the official Minecraft Marketplace, studios behind MrBeast projects and server owners.",
+        "Advised a regular client on their store: what to sell and how to present and price it; the client now sells mainly on this advice.",
+      ],
+    },
+    {
+      role: "Founder & Customer Support",
+      org: "SouCampus Builds",
+      period: `${s.since} – Present`,
+      summary: "My own online shop for game maps.",
+      highlights: [
+        "Support the shop's customers myself: questions about orders, sign-in, payments, downloads and delivery.",
+        "Built a Discord ticket system that takes each custom order from the first ticket and builder quotes to delivery and the client's review.",
+        `Grew the shop to ${s.visitors} visitors in 6 months with organic traffic only, plus ${s.orderClients} custom-order clients and ${s.mapSales} direct map sales.`,
+        "Take live payments with Stripe Checkout: a signed webhook records each order and handles refunds and disputes.",
+        "Find the cause of technical problems in server logs, browser DevTools and the PostgreSQL database, and fix them myself.",
+        "Keep documentation of how the shop works, with a log of problems found and decisions made.",
+        "Set up user roles and access rights on the site and the Discord server, with email, Google and Discord sign-in and two-step verification for admins.",
+      ],
+    },
+    {
+      role: "Head of Application Unit",
+      org: "Proceedit (fintech startup)",
+      period: p.period,
+      summary: `AI market analytics, ${p.place}.`,
+      highlights: [
+        `Handled about half of ${p.bugReports} bug reports from ${p.testers} internal and external testers of the CMI mobile app (AI market analytics): set the priority in Jira, fixed bugs and passed the rest to the right developer.`,
+        b.ranked,
+        `Tested and approved ${p.builds} builds on iOS and Android through TestFlight and Google Play testing before release.`,
+        `Wrote onboarding guides, tutorials and Confluence instructions and trained about ${p.interns.replace("~", "")} interns, cutting new hires' ramp-up from ${p.rampBefore} to ${p.rampAfter.replace(" weeks", "")}.`,
+        b.lead,
+        "Connected the app's screens to the backend's REST API and checked how each call worked.",
+        "Set up the company's Shopify store: products, collections, discounts and connected apps.",
+        b.reports,
+      ],
+    },
+    sayara,
+  ],
+  how: [
+    { title: "Understand what the client needs", text: `I ask questions first, then agree on the fix, the price and the deadline. That is how I have worked with ${f.freelance.clients} clients, unhappy ones too: calmly, in chat.` },
+    { title: "Find the cause", text: "When something breaks in my shop, I check the server logs, the browser DevTools and the PostgreSQL database until I see the real cause. Then I fix it." },
+    { title: "Set the priority and pass it on", text: "At Proceedit I set the priority of each bug in Jira, fixed bugs myself and passed the rest to the right developer. Delayed and missing data came first, new charts later." },
+    { title: "Write it down", text: `I turn answers into guides. At Proceedit my guides and Confluence instructions cut ramp-up from ${p.rampBefore} to ${p.rampAfter.replace(" weeks", "")}. In my shop I keep a log of problems found and decisions made.` },
+  ],
+  // Only what the support CV lists.
+  skills: [
+    { title: "Support", items: ["Ticket handling", "Chat support", "Troubleshooting", "Bug reports", "Prioritization", "Escalation", "Refunds", "User guides"] },
+    { title: "Tools", items: ["Jira", "Confluence", "Slack", "Notion", "Linear", "Discord tickets", "Microsoft Teams", "Google Workspace", "Excel", "Stripe", "Shopify"] },
+    { title: "Technical", items: ["REST APIs", "JSON", "Webhooks", "SQL", "PostgreSQL", "Logs", "Browser DevTools", "Python", "Linux", "Docker", "Git", "OAuth"] },
+  ],
+  about: [
+    "I like to solve a client's problem to the end: hear the person, find the cause, fix it.",
+    `I have worked with clients since ${f.freelance.since}: tickets, terms, deadlines and revisions, all in English. At Proceedit, a fintech startup, I handled bug reports, tested builds and wrote guides for the team. In 2026 I opened my own online shop, SouCampus, and I support its customers myself.`,
+    "Now I'm looking for a technical or customer support role, in Tallinn or remote in the EU.",
+  ],
+  // C1 on this page only (owner, 22.12.2026); the other pages keep B2.
+  languages: site.languages.map((l) => (l.name === "English" ? { ...l, level: "C1" } : l)),
+  contactText: "Looking for someone for technical or customer support? Email is the fastest way to reach me.",
+  index: false,
+};
+
+export const variants: Record<VariantId, Variant> = { main, product, engineering, support };
 
 export const sectionLabels: Record<SectionId, string> = {
   numbers: "Numbers",

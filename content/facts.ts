@@ -56,7 +56,8 @@ export const facts = {
   scanner: { tests: "40+" },
   // Site, bot and scanner together (479 + 210 + 41, counted 12.12.2026).
   testsTotal: "700+",
-  freelance: { since: "2018", clients: "85+" },
+  // Clients, not projects (owner, 22.12.2026).
+  freelance: { since: "2018", clients: "103", years: "8+", replyTime: "~1 hour", studios: "6" },
   hiring: { before: "24", after: "2", cut: "91.6%" },
   crossdesk: { days: "2", team: "three", place: "4th" },
   soutools: {

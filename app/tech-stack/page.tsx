@@ -26,7 +26,7 @@ function sortByLevel(items: string[]) {
 /** Every skill named on the site that no group lists yet: project tags, experience, the home pages' skills and stack. */
 function ungrouped() {
   const grouped = new Set(site.tech.flatMap((g) => g.items));
-  const aliases = new Set(["Supabase (PostgreSQL)"]); // shown as Supabase + PostgreSQL
+  const aliases = new Set(["Supabase (PostgreSQL)", "Linux", "Google Workspace"]); // shown as Supabase + PostgreSQL, Linux VPS, and the Google apps one by one
   // Model APIs stay on the projects that use them; the list shows Claude Code, not every API.
   const hidden = new Set(["OpenAI API", "Claude API", "Tavily"]);
   const used = [

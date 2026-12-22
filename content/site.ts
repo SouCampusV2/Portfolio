@@ -434,7 +434,7 @@ export const site = {
           role: "Head of Application Unit",
           period: "Mar 2026 – Jun 2026",
           highlights: [
-            "Led the application unit of up to 10 people at a time, developers and three designers; about 20 people went through it over time.",
+            "Led a team of 7 developers and designers and worked directly with about 15 people across the company's units.",
             "Took the CMI app live on the App Store and Google Play in March 2026; it reached about 200 registered users.",
             "Worked every day with designers, developers, business, marketing and the CEO to agree what the team builds next.",
           ],
@@ -477,14 +477,14 @@ export const site = {
       org: "Sayara International",
       period: "Apr 2023 – Oct 2023",
       summary: "Remote. Reports on narratives about the war in Ukraine, from media data.",
-      highlights: ["Collected and organized media data in YouScan and Excel and turned it into reports."],
+      highlights: ["Collected, cleaned and organized media data in Excel and YouScan and turned it into regular reports."],
       tech: ["YouScan", "Excel", "Word"],
     },
     {
       role: "Freelance Minecraft Level Designer & Tool Developer",
       org: "Self-employed",
       period: "2018 – Present",
-      summary: "Maps and structures for 85+ clients worldwide; first paid build in 2018.",
+      summary: "Maps and structures for 103 clients worldwide; first paid build in 2018.",
       // TODO: confirm/extend: pricing & scoping orders, deadlines, leading other builders, Discord community.
       highlights: [
         "English has been my working language with clients since 2018.",
@@ -506,12 +506,12 @@ export const site = {
     {
       level: "Used in projects",
       note: "Built something real with it",
-      items: ["Node.js", "Stripe", "Webhooks", "OAuth", "REST APIs", "SQL", "SQLite", "Vitest", "ESLint", "GitHub Actions", "Docker", "Linux VPS", "Security audits", "Accessibility", "Motion", "FlutterFlow", "Shopify", "n8n", "AI agents", "Jira"],
+      items: ["Node.js", "Stripe", "Webhooks", "OAuth", "REST APIs", "SQL", "SQLite", "Vitest", "ESLint", "GitHub Actions", "Docker", "Linux VPS", "Security audits", "Accessibility", "Motion", "FlutterFlow", "Shopify", "n8n", "AI agents", "GraphQL", "MySQL", "Python", "Jira", "Slack", "Notion", "Linear"],
     },
     {
       level: "Learning, or know a little",
       note: "Java and Spring Boot since October 2026",
-      items: ["Java", "Spring Boot", "Kubernetes", "Python", "FastAPI"],
+      items: ["Java", "Spring Boot", "Kubernetes", "FastAPI"],
     },
   ],
 
@@ -525,7 +525,7 @@ export const site = {
     },
     {
       category: "Backend & Languages",
-      items: ["Node.js", "REST APIs", "Webhooks", "OAuth", "GraphQL", "Stripe", "Java", "Spring Boot", "Python", "FastAPI", "PHP", "C#", "C++"],
+      items: ["Node.js", "REST APIs", "JSON", "Webhooks", "OAuth", "GraphQL", "Stripe", "Java", "Spring Boot", "Python", "FastAPI", "PHP", "C#", "C++"],
     },
     {
       category: "Databases",
@@ -543,7 +543,7 @@ export const site = {
     },
     {
       category: "Product & Delivery",
-      items: ["Roadmaps", "Product discovery", "User stories", "Backlog prioritization", "User testing", "MVP scoping", "Release planning", "Presenting outcomes", "Agile and Scrum", "Jira", "Confluence", "Team leadership", "Stakeholder coordination"],
+      items: ["Roadmaps", "Product discovery", "User stories", "Backlog prioritization", "User testing", "A/B testing", "MVP scoping", "Release planning", "Presenting outcomes", "Agile and Scrum", "Jira", "Confluence", "Slack", "Notion", "Linear", "Microsoft Teams", "Team leadership", "Stakeholder coordination"],
     },
     {
       category: "UX & UI Design",
@@ -559,7 +559,7 @@ export const site = {
     },
     {
       category: "Clients & Support",
-      items: ["Client communication (English)", "Client support", "Ticket handling"],
+      items: ["Client communication (English)", "Client support", "Ticket handling", "Discord tickets", "Chat support", "Troubleshooting", "Bug reports", "Prioritization", "Escalation", "Refunds", "User guides"],
     },
     {
       category: "Games & Content",
@@ -567,7 +567,7 @@ export const site = {
     },
     {
       category: "Tools & Deployment",
-      items: ["Git", "GitHub", "GitHub Actions", "npm", "Docker", "Linux VPS", "Kubernetes", "PowerShell", "Vercel"],
+      items: ["Git", "GitHub", "GitHub Actions", "npm", "Docker", "Linux VPS", "Logs", "Browser DevTools", "Kubernetes", "PowerShell", "Vercel"],
     },
   ] satisfies TechGroup[] as TechGroup[],
 
@@ -606,7 +606,7 @@ export const site = {
     Motion: { level: "core", note: "Animations on SouCampus and this site" },
     Stripe: { level: "core", note: "Live payments and webhooks on SouCampus" },
     Webhooks: { level: "core", note: "Stripe webhooks with signature checks on SouCampus; signed requests between BotCampus and the site" },
-    OAuth: { level: "core", note: "Google sign-in in Crossdesk; Discord account linking on SouCampus" },
+    OAuth: { level: "core", note: "Google and Discord sign-in on SouCampus; Google sign-in in Crossdesk" },
     "REST APIs": { level: "core", note: "SouCampus back end; integrations in n8n" },
     SQL: { level: "core", note: "Queries and access policies in Supabase (PostgreSQL)" },
     SQLite: { level: "core", note: "The database of BotCampus, my Discord bot" },
@@ -644,23 +644,35 @@ export const site = {
     Gmail: { level: "core", note: "Triggers and emails in my n8n onboarding system" },
     "Google Calendar": { level: "core", note: "Automatic interview booking in my n8n onboarding system" },
     "Google Drive": { level: "core", note: "Contracts and access sharing in my n8n onboarding system" },
-    "Team leadership": { level: "core", note: "Led the app team at Proceedit: up to 10 people at a time" },
+    "Team leadership": { level: "core", note: "Led a team of 7 developers and designers at Proceedit" },
     "Stakeholder coordination": { level: "core", note: "Daily work with designers, developers, business, marketing and the CEO at Proceedit" },
     "Client support": { level: "core", note: "Years of Minecraft client work, from request to delivery" },
     "Ticket handling": { level: "core", note: "Client requests and revisions through tickets" },
     "Multiplayer servers": { level: "core", note: "Builds for Luckycraft, GuardiumMC, RamboMC, AstroSMP and more" },
     TikTok: { level: "core", note: "Grew @soucampus to 1.8K followers and 168K likes" },
     "Content creation": { level: "core", note: "52 build videos on @soucampus" },
+    Python: { level: "core", note: "TutorWeb, SouTools and college projects" },
+    GraphQL: { level: "core", note: "The CMI app's API; also through Supabase" },
+    MySQL: { level: "core", note: "Used in one of my projects; PostgreSQL is my main database" },
+    Excel: { level: "core", note: "Formulas and charts; media data at Sayara International" },
+    "A/B testing": { level: "core", note: "A/B tests at Proceedit" },
+    "Discord tickets": { level: "core", note: "BotCampus, my ticket system for SouCampus orders" },
+    "Chat support": { level: "core", note: "Client messages answered in about 1 hour on average" },
+    Troubleshooting: { level: "core", note: "From a customer's message to the logs and the database on SouCampus" },
+    "Bug reports": { level: "core", note: "About half of 100+ reports on the CMI app" },
+    Prioritization: { level: "core", note: "Bug priorities in Jira on the CMI app" },
+    Escalation: { level: "core", note: "CMI bugs passed to the right developer" },
+    Refunds: { level: "core", note: "Stripe refunds and disputes on SouCampus" },
+    "User guides": { level: "core", note: "Onboarding guides, tutorials and Confluence instructions at Proceedit" },
+    Logs: { level: "core", note: "Server logs on SouCampus and BotCampus" },
+    "Browser DevTools": { level: "core", note: "Finding the cause of problems on SouCampus" },
     // Learning, learned earlier or know a little
     Flutter: { level: "familiar", note: "The CMI app is Flutter; I worked mostly in FlutterFlow" },
-    GraphQL: { level: "familiar", note: "Used in the CMI app; the API layer was mostly the team's work" },
-    Python: { level: "familiar", note: "Know a little: TutorWeb and college projects" },
     FastAPI: { level: "familiar", note: "Know a little: TutorWeb and college projects" },
     PHP: { level: "familiar", note: "Learned earlier; not used in recent projects" },
     "C#": { level: "familiar", note: "University course" },
     "C++": { level: "familiar", note: "Learned earlier; not used in recent projects" },
     "Vue.js": { level: "familiar", note: "Tried it; React is my main framework" },
-    MySQL: { level: "familiar", note: "Learned earlier; PostgreSQL is my main database" },
     Kubernetes: { level: "familiar", note: "Learning now" },
     Java: { level: "familiar", note: "Learning since October 2026; SouTools and the SouCampus file scanner are in Java" },
     "Spring Boot": { level: "familiar", note: "Learning since October 2026; the SouCampus file scanner is built on it" },
@@ -677,7 +689,6 @@ export const site = {
     PowerShell: { level: "familiar", note: "The Windows auto-update task of SouTools" },
     "Shopify Metaobjects": { level: "familiar", note: "Structured content on the Proceedit site" },
     Canva: { level: "familiar", note: "Quick graphics and presentations" },
-    Excel: { level: "familiar", note: "Data analysis at Sayara International, 2023" },
     PowerPoint: { level: "familiar", note: "Presentations and reports" },
     Word: { level: "familiar", note: "Reports at Sayara International, 2023" },
   } as Record<string, SkillLevel>,
@@ -992,7 +1003,7 @@ export const site = {
             "Built the front end with two other developers",
             "Planned the product with a colleague",
             "Worked out with the backend developer how the backend and the database should work",
-            "From March 2026 led the app team of up to 10 people",
+            "Led the team of 7 as Head of Application Unit from March 2026",
           ],
         },
         {

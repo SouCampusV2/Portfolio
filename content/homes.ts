@@ -3,7 +3,7 @@
  * portfolio with a different emphasis (see content/variants.ts). Kept apart
  * from variants.ts so client components can read it without the page texts.
  */
-export const homePaths = ["/", "/e", "/p", "/f"] as const;
+export const homePaths = ["/", "/e", "/p", "/f", "/s"] as const;
 export type HomePath = (typeof homePaths)[number];
 
 export function isHomePath(path: string): path is HomePath {

@@ -170,8 +170,9 @@ function Numbers({ variant }: { variant: Variant }) {
   return (
     <section aria-label="In numbers" className="py-10 sm:py-14">
       <ul className="grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
-        {variant.metrics.map((metric) => (
-          <li key={metric.label}>
+        {variant.metrics.map((metric, i) => (
+          // Seven numbers: the first one takes the whole row, so no cell stays empty.
+          <li key={metric.label} className={i === 0 && variant.metrics.length % 6 === 1 ? "sm:col-span-2 lg:col-span-3" : undefined}>
             <Link href={metric.href} className="group flex h-full flex-col bg-surface p-6 transition-colors hover:bg-accent-soft/40 sm:p-7">
               <span className={`${mono} text-accent`}>{metric.label}</span>
               <span className="mt-6 whitespace-nowrap text-[clamp(2.2rem,4.4vw,3.4rem)] font-semibold leading-none tracking-[-0.045em] tabular-nums">
@@ -566,7 +567,8 @@ function Builds({ index }: { index: string }) {
 }
 
 function About({ variant, index }: { variant: Variant; index: string }) {
-  const { education, languages } = site;
+  const { education } = site;
+  const languages = variant.languages ?? site.languages;
   const [first, ...others] = variant.about;
   return (
     <Block id="about" index={index} title="About">

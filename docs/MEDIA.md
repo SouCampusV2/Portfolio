@@ -61,5 +61,5 @@ node scripts/record-media.mjs all         # всё
    светлой темы там, где ждали тёмную.
 2. `ffprobe -v error -select_streams v:0 -show_entries stream=avg_frame_rate public/projects/<name>-hd.mp4`
    должно дать `60/1`.
-3. `npm run build`, открыть карточки на `/e`, `/p`, `/f`.
+3. `npm run build`, открыть карточки на `/e`, `/p`, `/f`, `/s`.
 4. Коммит: «Re-record <name> with scripts/record-media.mjs».
