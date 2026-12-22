@@ -228,7 +228,7 @@ export const site = {
         ["Role", "Design and front end; database design with the backend developer"],
         ["Period", "From June 2025"],
         ["Stack", "Flutter, FlutterFlow"],
-        ["Team", "6-7 developers and designers"],
+        ["Team", "7 developers and designers"],
         ["Pace", "First working version in 6 months"],
         ["Shipped", "App Store and Google Play, March 2026"],
         ["Result", "~200 registered users"],
@@ -985,7 +985,7 @@ export const site = {
         {
           heading: "My role",
           body: [
-            "A team of 6-7 developers and designers worked on CMI. I was in the core of it from June 2025:",
+            "A team of 7 developers and designers worked on CMI. I was in the core of it from June 2025:",
           ],
           bullets: [
             "Designed the screens together with one other designer",
@@ -1001,7 +1001,7 @@ export const site = {
             "Besides the screens, I decided with management what the team worked on next and made sure each release reached the stores in good shape.",
           ],
           bullets: [
-            "Turned requests from stakeholders and management into one prioritized backlog for a team of 6-7 developers and designers",
+            "Turned requests from stakeholders and management into one prioritized backlog for a team of 7 developers and designers",
             "Reviewed every design in Figma before development: iterations per design went from 4-5 to 1-2",
             "Approved 50+ builds through TestFlight and Google Play testing and handled about half of 100+ bug reports from 30 internal and external testers",
             "Introduced weekly progress reports: the manager's reporting time on related projects went down by about 30%",

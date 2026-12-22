@@ -105,18 +105,17 @@ const b = {
   builds: `Approved ${p.builds} test builds through TestFlight and Google Play testing.`,
   bugs: `Handled about half of ${p.bugReports} bug reports from ${p.testers} internal and external testers.`,
   shopify: "Reworked large parts of the company's Shopify website in theme code and set up the store.",
-  shopifySpeed: `Raised desktop PageSpeed of that site from ${p.pageSpeedBefore} to ${p.pageSpeedAfter} and made its pages ${p.pageWeightCut} lighter by auditing what each page loaded and removing unused code and CSS.`,
-  siteSpeed: `Raised desktop PageSpeed of the company's website from ${p.pageSpeedBefore} to ${p.pageSpeedAfter}, with pages ${p.pageWeightCut} lighter.`,
-  pages: "Defined how product and affiliate pages of the company's web platform should work.",
+  shopifySpeed: `Raised desktop PageSpeed of that site from ${p.pageSpeedBefore} to ${p.pageSpeedAfter} by removing unused code and CSS, with pages ${p.pageWeightCut} lighter.`,
+  siteSpeed: `Raised PageSpeed of the Shopify website from ${p.pageSpeedBefore} to ${p.pageSpeedAfter} by cutting unused code and CSS, with pages ${p.pageWeightCut} lighter.`,
   designSystem: "Co-proposed one shared design system for the company's future website, its social media posts and the AI fintech app.",
   react: "Planned the move of the company's web platform from FlutterFlow to React and started it with the team.",
-  lead: `Led a team of ${p.team} developers and designers, worked directly with up to 10 people at a time and coordinated the work with other units.`,
+  lead: `Led a team of ${p.team} developers and designers and worked directly with about ${p.colleagues} people across the company's units.`,
   reports: `Cut the manager's reporting time by about ${p.reportingCut.replace("~", "")} with weekly progress reports.`,
   rampUp: `Cut new hires' ramp-up from ${p.rampBefore} to ${p.rampAfter.replace(" weeks", "")} with FlutterFlow tutorials, onboarding guides and hiring test tasks.`,
   // Freelance
   tools: `Cut the time of ${f.soutools.tasks} routine building tasks by ${f.soutools.timeSaved} with SouTools, my Java add-on with ${f.soutools.tools} tools, used by ${f.soutools.builders} builders.`,
   clients: `Ran projects for ${f.freelance.clients} clients worldwide, from requirements, scope, budget and timeline to delivery and revisions.`,
-  stakeholders: "Managed external stakeholders, including creator teams on the official Minecraft Marketplace, studios behind MrBeast projects and server owners: agreed scope, deadlines and price in English.",
+  stakeholders: "Managed stakeholders: Minecraft Marketplace creator teams, studios behind MrBeast projects and server owners.",
   store: "Acted as product owner for a regular client's store: advised what to build and how to present and price it.",
 };
 
@@ -127,7 +126,7 @@ const proceeditProduct: Job = {
   org: "Proceedit (fintech startup)",
   period: p.period,
   summary: `AI market analytics, ${p.place}. Product ownership of the mobile app.`,
-  highlights: [b.release, b.backlog, b.uxReviews, b.reports, b.ranked, b.rampUp, b.builds, b.bugs, b.pages, b.react, b.designSystem, b.siteSpeed],
+  highlights: [b.release, b.backlog, b.uxReviews, b.reports, b.ranked, b.rampUp, b.builds, b.bugs, b.react, b.designSystem],
 };
 
 // The same work at Proceedit, told for a product engineering role.
@@ -138,7 +137,7 @@ const proceeditEngineer: Job = {
   summary: `AI market analytics, ${p.place}.`,
   highlights: [
     b.screens, b.backlog, b.lead, b.review, b.dataModel, b.api, b.ranked, b.react,
-    b.shopify, b.shopifySpeed, b.designSystem, b.builds, b.bugs, b.reports, b.rampUp,
+    b.siteSpeed, b.designSystem,
   ],
 };
 
@@ -179,7 +178,7 @@ const proceeditDeveloper: Job = {
   ],
   highlightsLabel: "Across the whole time",
   highlights: [
-    b.screens, b.api, b.purchases, b.review, b.shopify, b.shopifySpeed, b.react, b.builds, b.bugs, b.rampUp,
+    b.screens, b.api, b.purchases, b.review, b.shopify, b.shopifySpeed, b.react,
     `Built the hiring and onboarding automation for the company as my bachelor's thesis (n8n, OpenAI, Gmail / Google Workspace, Jira): HR admin time per candidate ${f.hiring.before} → ${f.hiring.after} minutes.`,
   ],
 };

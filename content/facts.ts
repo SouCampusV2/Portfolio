@@ -18,7 +18,9 @@ export const facts = {
       { role: "Frontend Supervisor", period: "Aug 2025 – Mar 2026" },
       { role: "Head of Application Unit", period: "Mar – Jun 2026" },
     ],
-    team: "6-7",
+    team: "7",
+    // People he worked with directly, other units included (owner, 22.12.2026).
+    colleagues: "15",
     screens: "100+",
     screensOwn: "~50",
     iterationsBefore: "4-5",
