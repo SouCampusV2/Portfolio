@@ -192,7 +192,7 @@ export const site = {
         ["Tests", "450+ automated tests in CI on every push"],
         ["Speed", "PageSpeed 100 on desktop, mobile and SEO"],
         ["Payments", "Live Stripe payments"],
-        ["Result", "3 custom-order clients, 5 maps sold directly"],
+        ["Result", "9 custom-order clients, 5 maps sold directly"],
       ],
       tags: [
         "TypeScript",
@@ -420,7 +420,7 @@ export const site = {
         "Ran a security audit before the relaunch: row-level security policies, Stripe webhook signatures and file uploads.",
         "450+ automated tests run in CI on every push.",
         "PageSpeed 100 on desktop, mobile and SEO in production.",
-        "The site has already brought 3 custom-order clients; 5 maps sold directly.",
+        "9 custom-order clients in the first 6 months; 5 maps sold directly.",
       ],
       tech: ["TypeScript", "Next.js", "React", "Node.js", "Tailwind CSS", "Motion", "Supabase (PostgreSQL)", "Stripe", "Google Analytics", "REST APIs", "GitHub", "Vercel"],
     },
@@ -1157,7 +1157,7 @@ export const site = {
         heading: "The product",
         body: [
           "SouCampus is a Minecraft build business in one product. The studio side takes custom orders for maps, spawns and whole worlds, with a portfolio and client stories. The marketplace lists ready-made maps and builds. Customers pay through Stripe and download the map right away.",
-          "In the first 6 months the site got 3,000+ visitors with organic traffic only, through SEO and AI-search optimization, without paid ads. So far it has brought 3 custom-order clients, and 5 maps were sold directly.",
+          "In the first 6 months the site got 3,000+ visitors with organic traffic only, through SEO and AI-search optimization, without paid ads. In the same time I had 9 custom-order clients, and 5 maps were sold directly.",
         ],
       },
       {

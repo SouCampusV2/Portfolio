@@ -43,7 +43,8 @@ export const facts = {
     since: "Jun 2026",
     visitors: "3,000+",
     visitorsPeriod: "first 6 months",
-    orderClients: "3",
+    // All clients of the last 6 months, not only those from the site (owner, 22.12.2026).
+    orderClients: "9",
     mapSales: "5",
     tests: "450+",
     // Desktop, mobile and SEO (owner, 22.12.2026).

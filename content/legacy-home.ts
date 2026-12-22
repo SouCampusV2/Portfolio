@@ -83,7 +83,7 @@ export const legacySite = {
         ["Checked", "Security audit: RLS policies, Stripe webhook signatures, file uploads"],
         ["Speed", "PageSpeed 100 desktop / 99 mobile"],
         ["Payments", "Live Stripe payments"],
-        ["Result", "3 custom-order clients, 5 maps sold directly"],
+        ["Result", "9 custom-order clients, 5 maps sold directly"],
       ],
       tags: [
         "TypeScript",
@@ -288,7 +288,7 @@ export const legacySite = {
         "Customers pay through Stripe; payouts to other sellers are being set up.",
         "Ran a security audit before the relaunch: row-level security policies, Stripe webhook signatures and file uploads.",
         "PageSpeed 100 on desktop and 99 on mobile in production.",
-        "The site has already brought 3 custom-order clients; 5 maps sold directly.",
+        "9 custom-order clients in the first 6 months; 5 maps sold directly.",
       ],
       tech: ["TypeScript", "Next.js", "React", "Node.js", "Tailwind CSS", "Motion", "Supabase (PostgreSQL)", "Stripe", "Google Analytics", "REST APIs", "GitHub", "Vercel"],
     },

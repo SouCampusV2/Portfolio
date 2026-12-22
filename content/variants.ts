@@ -86,7 +86,7 @@ const b = {
   layoutShift: "Fixed a storefront layout shift by rendering the catalog on the server.",
   uploads: "Secured file uploads with type checks by content and limits against zip bombs and unsafe paths.",
   realtime: "Built live in-app notifications with Supabase Realtime.",
-  visitors: `Grew it to ${s.visitors} visitors in 6 months with organic traffic only, winning ${s.orderClients} custom-order clients and ${s.mapSales} direct map sales.`,
+  visitors: `Grew it to ${s.visitors} visitors in 6 months with organic traffic only, plus ${s.orderClients} custom-order clients and ${s.mapSales} direct map sales.`,
   tests: `Set up ${f.testsTotal} automated tests in CI across the marketplace and its services.`,
   orders: "Automated custom orders with a Discord bot that runs them from ticket to review.",
   sellers: "Opened the marketplace to other sellers with an automatic check of every uploaded map.",

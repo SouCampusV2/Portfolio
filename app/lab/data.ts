@@ -55,14 +55,14 @@ export const projects: LabProject[] = [
     facts: [
       "Row-level security in PostgreSQL decides who reads each row",
       "Security audit before the relaunch",
-      "3 custom-order clients, 5 maps sold directly",
+      "9 custom-order clients, 5 maps sold directly",
     ],
     rows: [
       ["Role", "Sole engineer"],
       ["Period", "Jun 2026 – present"],
       ["Stack", "Next.js, TypeScript, Supabase, Stripe"],
       ["Checked", "Security audit: RLS, Stripe webhooks, uploads"],
-      ["Result", "3 clients, 5 maps sold"],
+      ["Result", "9 clients, 5 maps sold"],
     ],
     link: { label: "soucampus.online", href: "https://soucampus.online" },
     media: {
