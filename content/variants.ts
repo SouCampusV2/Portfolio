@@ -622,7 +622,7 @@ const support: Variant = {
       highlights: [
         `Worked with ${f.freelance.clients} clients worldwide in English: found out what each one needed, agreed scope, price, discounts and deadlines, and stayed in touch until delivery and revisions.`,
         `Answered client messages in ${f.freelance.replyTime.replace("~", "about ")} on average, on a flexible schedule without fixed shifts.`,
-        `Worked as a manager in ${f.freelance.studios} Minecraft studios, including my own: managed client tickets, negotiated with customers and kept orders on deadline.`,
+        `Worked as a manager in ${f.freelance.studios} Minecraft studios, including my own: oversaw the tickets of ${f.freelance.studioClients} studio clients a month to make sure everything went well, negotiated with customers and kept orders on deadline.`,
         "Solved problems with unhappy clients calmly in chat, by finding out what was wrong and agreeing on a fix.",
         "Worked with demanding customers, including creator teams on the official Minecraft Marketplace, studios behind MrBeast projects and server owners.",
         "Advised a regular client on their store: what to sell and how to present and price it; the client now sells mainly on this advice.",
